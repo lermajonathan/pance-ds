@@ -9,7 +9,7 @@ let m = null
 try { m = await import('../src/components/command-palette-logic.ts') } catch (e) { check(false, `src/components/command-palette-logic.ts cannot be imported: ${e.message.split('\n')[0]}`) }
 
 if (m) {
-  const { normalizeText, filterCommandGroups, flattenCommandItems, isMacPlatform, matchesShortcut, shortcutKeys, spokenShortcut } = m
+  const { normalizeText, filterCommandGroups, flattenCommandItems, isMacPlatform, matchesShortcut, shortcutKeys, ariaKeyShortcut, spokenShortcut } = m
 
   // normalizeText: case and accents do not matter
   eq(normalizeText('Botón'), 'boton', 'accents and case are dropped')
@@ -78,6 +78,11 @@ if (m) {
   eq(shortcutKeys('mod+k', false), ['Ctrl', 'K'], 'Windows and Linux show Ctrl K')
   eq(shortcutKeys('mod+shift+p', true), ['⌘', '⇧', 'P'], 'shift shows as ⇧ on a Mac')
   eq(shortcutKeys('mod+shift+p', false), ['Ctrl', 'Shift', 'P'], 'shift is written out elsewhere')
+
+  // ariaKeyShortcut: the names aria-keyshortcuts expects
+  eq(ariaKeyShortcut('mod+k', true), 'Meta+K', 'Mac names ⌘ as Meta')
+  eq(ariaKeyShortcut('mod+k', false), 'Control+K', 'Windows and Linux name Ctrl as Control')
+  eq(ariaKeyShortcut('mod+shift+p', false), 'Control+Shift+P', 'shift is included')
 
   // spokenShortcut: screen readers hear names, not symbols
   const names = { '⌘': 'Command', '⇧': 'Shift', '⌥': 'Option', '⌃': 'Control', Ctrl: 'Control' }
