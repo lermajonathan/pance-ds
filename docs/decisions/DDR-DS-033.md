@@ -19,6 +19,7 @@ In forced colours (Windows contrast themes, `forced-colors: active`) the browser
 ## Tests (written first)
 
 - `tests/forced-colors.mjs` (Playwright with `forcedColors: 'active'`): tabs through six docs pages and fails when a focused control draws no outline, when a switch has no edge or thumb colour, when a checked checkbox or radio keeps no colour of its own, or when a chart plot, a ranked or diverging bar, a meter or a progress bar loses its colours. It runs in CI after axe.
+- `tests/focus-appearance.mjs`: tabs through the same pages in light, dark, high contrast and forced colours, takes a picture of each control focused and unfocused, and fails when the pixels that change by 3:1 or more cover less than most of a 1 px line around the control. It checks what is drawn, so a ring in a colour too close to the page or a ring clipped by its container fails too. It runs in CI after the forced-colours test.
 
 ## Consequences
 

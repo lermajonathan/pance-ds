@@ -60,6 +60,7 @@ jobs:
           pnpm test:axe http://localhost:4173/en
           pnpm test:axe http://localhost:4173/en --dir=rtl
           pnpm test:forced http://localhost:4173/en
+          pnpm test:focus http://localhost:4173/en
 
   # Visual regression without committed screenshots: build the previous commit (or the PR base),
   # screenshot it, build this commit and compare. Both run on the same machine, so fonts and
