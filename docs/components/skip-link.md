@@ -32,6 +32,7 @@ Source: [`src/components/utility.tsx`](../../src/components/utility.tsx) · Figm
 ## Content
 
 - Keep the default name, "Skip to content", unless the target is not the main content.
+- It shows as a box with the focus ring and no underline: it appears on its own, only while focused, so nothing around it needs telling apart (chosen on 21 Dec 2026).
 
 ## Related
 
