@@ -62,6 +62,14 @@
     border-color: Highlight;
     color: HighlightText;
   }
+  /* Segmented control and tabs: the chosen segment or tab is filled with the highlight, because its own fill
+     or underline is dropped. */
+  [data-pance-segment][aria-checked='true'],
+  [role='tab'][aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
   /* Radio and radio card: the dot keeps the highlight. */
   [aria-checked='true'] [data-pance-mark] {
     forced-color-adjust: none;

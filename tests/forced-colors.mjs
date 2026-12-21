@@ -30,7 +30,9 @@ for (const pg of PAGES) {
   const seen = new Set()
   for (let i = 0; i < TABS_PER_PAGE; i++) {
     await page.keyboard.press('Tab')
-    const f = await focusPaint()
+    // Components animate their focus in (transition-all), so read the outline once it has finished growing.
+    let f = await focusPaint()
+    for (let t = 0; f && f.style !== 'none' && !(f.width >= 2) && t < 12; t++) { await page.waitForTimeout(50); f = await focusPaint() }
     if (!f || seen.has(f.what)) continue
     seen.add(f.what)
     checked++

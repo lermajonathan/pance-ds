@@ -363,6 +363,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
+            data-pance-segment=""
             tabIndex={active ? 0 : -1}
             onKeyDown={(e) => {
               const next = listKeyNav(e.key, i, options.length, () => false, 'both', isRtl(e.currentTarget))
