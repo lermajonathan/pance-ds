@@ -49,8 +49,10 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(SkipLink, { href: '#content' }),
   h(VisuallyHidden, null, 'Read by screen readers only'),
   h(PanceProvider, { labels: { skipToContent: 'Saltar al contenido' } }, h(SkipLink)),
+  h(ThemeProvider, null, h(ThemeToggle, { showContrast: true })),
 ))
 console.log(html)
+console.log('INIT:' + themeInitScript())
 `)
 const html = sh('node render.mjs')
 check('components render on the server', html.includes('Create') && html.includes('role="tablist"'))
@@ -66,6 +68,8 @@ check('Spinner is a labelled status', html.includes('role="status"') && html.inc
 check('EmptyState renders a heading', html.includes('<h3') && html.includes('Nothing yet'))
 check('external Link is safe and announced', html.includes('rel="noopener noreferrer"') && html.includes('opens in a new tab'))
 check('ThemeToggle renders a radio group', html.includes('aria-label="Theme"') && html.includes('Dark') && html.includes('System'))
+check('ThemeToggle offers more contrast as a switch named by its visible text', /<span id="([^"]+)"[^>]*>More contrast<\/span>[\s\S]*?role="switch"[^>]*aria-labelledby="\1"/.test(html) || /role="switch"[^>]*aria-labelledby="([^"]+)"[\s\S]*?<span id="\1"[^>]*>More contrast<\/span>/.test(html))
+check('themeInitScript also restores the contrast choice before the first paint', /INIT:.*pance-contrast/.test(html) && /INIT:.*data-contrast/.test(html))
 check('themeInitScript is exported', /themeInitScript/.test(fs.readFileSync(path.join(tmp, 'node_modules/@pance/react/dist/index.js'), 'utf8')))
 check('ScatterChart is a focusable group with a table alternative', html.includes('Latency vs throughput') && html.includes('View as table'))
 check('Meter exposes role=meter with status text', html.includes('role="meter"') && html.includes('aria-valuetext="91% / 100%, Critical"'))

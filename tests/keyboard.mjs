@@ -44,6 +44,21 @@ await test('SkipLink: the first Tab shows it, Enter moves focus to the main cont
 })
 
 
+await test('ThemeToggle: the More contrast switch sets data-contrast and remembers it', async () => {
+  const sw = page.getByRole('switch', { name: /more contrast|más contraste/i }).first()
+  await sw.focus()
+  const before = await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))
+  assert(before === null, `data-contrast is "${before}" before any choice; it should follow the system`)
+  await page.keyboard.press('Space')
+  assert((await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))) === 'more', 'Space did not turn more contrast on')
+  assert((await sw.getAttribute('aria-checked')) === 'true', 'the switch is not checked after turning more contrast on')
+  await page.keyboard.press('Space')
+  assert((await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))) === 'normal', 'Space again did not set data-contrast="normal"')
+  await page.reload({ waitUntil: 'networkidle' })
+  assert((await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))) === 'normal', 'the contrast choice was not remembered after a reload')
+  await page.evaluate(() => { localStorage.removeItem('pance-contrast'); document.documentElement.removeAttribute('data-contrast') })
+})
+
 await test('Modal: focus moves in, Tab is trapped, Escape closes and focus returns', async () => {
   const opener = page.locator('main button', { hasText: /delete|eliminar/i }).first()
   await opener.focus()
