@@ -412,6 +412,60 @@
         "11": {
           "$value": "#c2410c"
         }
+      },
+      "categorical-hc": {
+        "$description": "High-contrast replacements for the categorical slots (DDR-DS-032): same OKLCH hue and chroma, lightness lowered until each reaches 4.5:1 on white.",
+        "1": {
+          "$value": "#007f9f"
+        },
+        "2": {
+          "$value": "#cb4b0c"
+        },
+        "3": {
+          "$value": "#008654"
+        },
+        "4": {
+          "$value": "#ab6300"
+        },
+        "5": {
+          "$value": "#b8507a"
+        },
+        "6": {
+          "$value": "#008300"
+        },
+        "7": {
+          "$value": "#4a3aa7"
+        },
+        "8": {
+          "$value": "#d53b3c"
+        }
+      },
+      "categorical-hc-dark": {
+        "$description": "High-contrast dark replacements for the categorical slots (DDR-DS-032): same OKLCH hue and chroma, lightness raised until each reaches 4.5:1 on slate-950.",
+        "1": {
+          "$value": "#0891b2"
+        },
+        "2": {
+          "$value": "#eb6834"
+        },
+        "3": {
+          "$value": "#1baf7a"
+        },
+        "4": {
+          "$value": "#eda100"
+        },
+        "5": {
+          "$value": "#e87ba4"
+        },
+        "6": {
+          "$value": "#178c14"
+        },
+        "7": {
+          "$value": "#736adb"
+        },
+        "8": {
+          "$value": "#e34948"
+        }
       }
     }
   },

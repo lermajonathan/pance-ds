@@ -34,7 +34,8 @@ function walk(node, path, inheritedType, tier) {
   if ('$value' in node) {
     const key = path.join('.')
     if (tokens.has(key)) throw new Error(`Duplicate token "${key}" (${tokens.get(key).tier} and ${tier})`)
-    tokens.set(key, { path, value: node.$value, type, tier, description: node.$description, dark: node.$extensions?.['pance.modes']?.dark })
+    const modes = node.$extensions?.['pance.modes'] ?? {}
+    tokens.set(key, { path, value: node.$value, type, tier, description: node.$description, dark: modes.dark, highContrast: modes['high-contrast'], highContrastDark: modes['high-contrast-dark'] })
     return
   }
   for (const [k, v] of Object.entries(node)) {
@@ -133,6 +134,20 @@ for (const tier of TIERS) {
 const darkToks = [...tokens.values()].filter((t) => t.dark !== undefined)
 css += `\n/* ── dark (draft, opt-in with data-theme="dark" — ships in v1.1) ${'─'.repeat(8)} */\n:root[data-theme='dark'] {\n`
 for (const tok of darkToks) css += `  ${cssName(tok.path)}: ${valueCss(tok.dark, finalType(tok))};\n`
+css += '}\n'
+// High contrast (DDR-DS-032): data-contrast="more" turns it on, data-contrast="normal" turns it off, and with neither
+// the system's prefers-contrast: more decides. A token with no high-contrast-dark value keeps its dark value.
+const block = (selector, key, indent = '') => {
+  let out = `${indent}${selector} {\n`
+  for (const tok of tokens.values()) if (tok[key] !== undefined) out += `${indent}  ${cssName(tok.path)}: ${valueCss(tok[key], finalType(tok))};\n`
+  return out + `${indent}}\n`
+}
+css += `\n/* ── high contrast (data-contrast="more", or prefers-contrast: more when data-contrast is not set) ${'─'.repeat(4)} */\n`
+css += block(":root[data-contrast='more']:not([data-theme='dark'])", 'highContrast')
+css += block(":root[data-contrast='more'][data-theme='dark']", 'highContrastDark')
+css += '@media (prefers-contrast: more) {\n'
+css += block(":root:not([data-contrast]):not([data-theme='dark'])", 'highContrast', '  ')
+css += block(":root:not([data-contrast])[data-theme='dark']", 'highContrastDark', '  ')
 css += '}\n'
 write('src/styles/tokens.css', css)
 

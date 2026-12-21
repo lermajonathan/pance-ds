@@ -11,18 +11,25 @@ const read = (f) => JSON.parse(fs.readFileSync(new URL(`../tokens/${f}.json`, im
 const tokens = new Map()
 const walk = (node, path) => {
   if (node && typeof node === 'object' && '$value' in node) {
-    tokens.set(path.join('.'), { value: node.$value, dark: node.$extensions?.['pance.modes']?.dark, deprecated: node.$deprecated })
+    const modes = node.$extensions?.['pance.modes']
+    tokens.set(path.join('.'), { value: node.$value, dark: modes?.dark, modes, deprecated: node.$deprecated })
     return
   }
   for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && v && typeof v === 'object') walk(v, [...path, k])
 }
 for (const tier of ['primitives', 'semantic', 'components']) walk(read(tier), [])
 
+// High-contrast modes fall back to their base mode when a token has no value of its own (DDR-DS-032).
+const MODES = { light: [], dark: ['dark'], 'high-contrast': ['high-contrast'], 'high-contrast-dark': ['high-contrast-dark', 'dark'] }
+const modeValue = (t, mode) => {
+  for (const m of MODES[mode]) if (t.modes?.[m] !== undefined) return t.modes[m]
+  return t.value
+}
 const resolve = (path, mode, depth = 0) => {
   const t = tokens.get(path)
   if (!t) throw new Error(`Unknown token ${path}`)
   if (depth > 20) throw new Error(`Alias loop at ${path}`)
-  const raw = mode === 'dark' && t.dark !== undefined ? t.dark : t.value
+  const raw = modeValue(t, mode)
   const m = typeof raw === 'string' && raw.match(/^\{([^}]+)\}$/)
   return m ? resolve(m[1], mode, depth + 1) : raw
 }
@@ -140,7 +147,7 @@ const gradientChecks = (mode) => {
   const out = []
   for (const [name, texts] of Object.entries(GRADIENT_TEXT)) {
     const t = tokens.get(`gradient.${name}`)
-    const layers = mode === 'dark' && t.dark !== undefined ? t.dark : t.value
+    const layers = modeValue(t, mode)
     const bases = layers.at(-1).stops.map((st) => stopColour(st.color, mode)).filter(Boolean)
     for (const layer of layers) for (const st of layer.stops) {
       const c = stopColour(st.color, mode)
@@ -227,9 +234,13 @@ const statusChecks = (mode) => {
 /* ── Run ── */
 let blocking = 0
 const report = {}
-for (const mode of ['light', 'dark']) {
+// High contrast raises every promise: text to 7:1 (WCAG 1.4.6 AAA) and controls, focus and data marks to 4.5:1.
+const HIGH = { [TEXT]: 7, [UI]: 4.5 }
+const isHigh = (mode) => mode.startsWith('high-contrast')
+for (const mode of Object.keys(MODES)) {
   const fails = []
-  for (const [fg, bg, min, what] of pairs) {
+  for (const [fg, bg, base, what] of pairs) {
+    const min = isHigh(mode) ? HIGH[base] : base
     const r = ratio(fg, bg, mode)
     if (r + 1e-9 < min) fails.push({ what, r, min, fg: resolve(fg, mode), bg: resolve(bg, mode) })
   }
@@ -243,7 +254,7 @@ for (const mode of ['light', 'dark']) {
   for (const c of status) if (!c.ok) fails.push({ what: c.what, r: 0, min: 0, fg: '', bg: 'status', band: true })
   const total = pairs.length + gc.length + bands.length + diverging.length + status.length
   report[mode] = fails
-  const blocks = mode === 'light' || STRICT
+  const blocks = mode === 'light' || isHigh(mode) || STRICT
   if (blocks) blocking += fails.length
   console.log(`\n${mode.toUpperCase()} · ${total - fails.length}/${total} pairs pass${fails.length && !blocks ? ' (draft mode, not blocking)' : ''}`)
   for (const f of fails) {

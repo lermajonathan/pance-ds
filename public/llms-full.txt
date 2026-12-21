@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 73 components, 955 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 73 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -3424,11 +3424,11 @@ Source: [`src/components/overlays.tsx`](https://github.com/lermajonathan/pance-d
 
 ## Tokens
 
-955 tokens in three tiers. CSS variable = `--pance-` + the token path in kebab-case (`color.intent.primary.solid` becomes `--pance-color-intent-primary-solid`). Product code reads semantic and component tokens; primitives are raw values. Every token with its value is in https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md.
+971 tokens in three tiers. CSS variable = `--pance-` + the token path in kebab-case (`color.intent.primary.solid` becomes `--pance-color-intent-primary-solid`). Product code reads semantic and component tokens; primitives are raw values. Every token with its value is in https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md.
 
 ## Tokens: primitives
 
-- `color.*` — 121 tokens
+- `color.*` — 137 tokens
 - `fontFamily.*` — 3 tokens
 - `fontWeight.*` — 6 tokens
 - `fontSize.*` — 15 tokens
@@ -3524,3 +3524,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-029 (Accepted, 2026-11-02): Agent access through llms.txt, a read-only MCP server and a skill
 - DDR-DS-030 (Accepted, 2026-11-02): Motion system and reduced motion
 - DDR-DS-031 (Accepted, 2026-11-02): Right-to-left support with logical properties
+- DDR-DS-032 (Proposed, 2026-12-21): High-contrast mode in light and dark

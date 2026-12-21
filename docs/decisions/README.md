@@ -41,3 +41,4 @@ Owned by Design (Jonathan Lerma). The DDR-DS series records decisions about the 
 | [DDR-DS-029](DDR-DS-029.md) | Agent access through llms.txt, a read-only MCP server and a skill | 2026-11-02 | Accepted |
 | [DDR-DS-030](DDR-DS-030.md) | Motion system and reduced motion | 2026-11-02 | Accepted |
 | [DDR-DS-031](DDR-DS-031.md) | Right-to-left support with logical properties | 2026-11-02 | Accepted |
+| [DDR-DS-032](DDR-DS-032.md) | High-contrast mode in light and dark | 2026-12-21 | Proposed |

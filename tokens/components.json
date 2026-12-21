@@ -1326,7 +1326,13 @@
     "color": {
       "$type": "color",
       "track": {
-        "$value": "{color.border.default}"
+        "$value": "{color.border.default}",
+        "$extensions": {
+          "pance.modes": {
+            "high-contrast": "{color.slate.300}",
+            "high-contrast-dark": "{color.slate.700}"
+          }
+        }
       },
       "primary": {
         "$value": "{color.intent.primary.solid}",
@@ -1623,7 +1629,13 @@
     },
     "track": {
       "$value": "{color.border.default}",
-      "$type": "color"
+      "$type": "color",
+      "$extensions": {
+        "pance.modes": {
+          "high-contrast": "{color.slate.300}",
+          "high-contrast-dark": "{color.slate.700}"
+        }
+      }
     },
     "radius": {
       "$value": "{radius.full}",
@@ -2117,7 +2129,13 @@
     },
     "track": {
       "$value": "{color.border.default}",
-      "$type": "color"
+      "$type": "color",
+      "$extensions": {
+        "pance.modes": {
+          "high-contrast": "{color.slate.300}",
+          "high-contrast-dark": "{color.slate.700}"
+        }
+      }
     }
   },
   "empty-state": {
@@ -2172,7 +2190,13 @@
     "color": {
       "$type": "color",
       "track": {
-        "$value": "{color.border.default}"
+        "$value": "{color.border.default}",
+        "$extensions": {
+          "pance.modes": {
+            "high-contrast": "{color.slate.300}",
+            "high-contrast-dark": "{color.slate.700}"
+          }
+        }
       },
       "default": {
         "$value": "{color.intent.primary.solid}",
