@@ -528,9 +528,9 @@ export const tokens = {
     "hover-lift": "0px 1px 2px 0px rgba(15,23,42,0.04), 0px 16px 32px -16px rgba(15,23,42,0.28)"
   },
   "focus": {
-    "ring": "0px 0px 0px 4px #cffafe, 0px 0px 0px 2px #0891b2",
-    "ring-danger": "0px 0px 0px 3px #fff1f2, 0px 0px 0px 1.5px #e11d48",
-    "ring-success": "0px 0px 0px 3px rgba(5,150,105,0.1), 0px 0px 0px 1.5px rgba(5,150,105,0.7)"
+    "ring": "0px 0px 0px 2px #0891b2, 0px 0px 0px 4px #cffafe",
+    "ring-danger": "0px 0px 0px 1.5px #e11d48, 0px 0px 0px 3px #fff1f2",
+    "ring-success": "0px 0px 0px 1.5px #047857, 0px 0px 0px 3px rgba(5,150,105,0.1)"
   },
   "typography": {
     "display": {

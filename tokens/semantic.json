@@ -1127,10 +1127,12 @@
       },
       "inner": {
         "$value": "{color.aqua.600}",
-        "$description": "Inner 2px ring. 3.68:1 on white.",
+        "$description": "Focus ring line, drawn on top of the halo. 3.68:1 on white (non-text ≥ 3:1); 4.5:1 or more in high contrast.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}"
+            "dark": "{color.aqua.400}",
+            "high-contrast": "{color.aqua.800}",
+            "high-contrast-dark": "{color.aqua.300}"
           }
         }
       }
@@ -1560,60 +1562,62 @@
     "ring": {
       "$value": [
         {
-          "color": "{color.focus.ring}",
-          "offsetX": "0px",
-          "offsetY": "0px",
-          "blur": "0px",
-          "spread": "4px"
-        },
-        {
           "color": "{color.focus.inner}",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "2px"
+        },
+        {
+          "color": "{color.focus.ring}",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "4px"
         }
       ],
       "$type": "shadow",
-      "$description": "Applied via the `.pance-focus` class on :focus-visible. 2px inner line at 3.68:1 + 4px halo."
+      "$description": "Applied via the `.pance-focus` class on :focus-visible. A 2px line in color.focus.inner, drawn on top, and a 4px halo behind it."
     },
     "ring-danger": {
       "$value": [
+        {
+          "color": "{color.intent.danger.solid}",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1.5px"
+        },
         {
           "color": "{color.rose.50}",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "3px"
-        },
+        }
+      ],
+      "$type": "shadow",
+      "$description": "Focus on a field in error: a 1.5px line in the danger solid colour on top of a soft halo."
+    },
+    "ring-success": {
+      "$value": [
         {
-          "color": "{color.rose.600}",
+          "color": "{color.intent.success.solid}",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "1.5px"
-        }
-      ],
-      "$type": "shadow"
-    },
-    "ring-success": {
-      "$value": [
+        },
         {
           "color": "rgba(5,150,105,0.1)",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "3px"
-        },
-        {
-          "color": "rgba(5,150,105,0.7)",
-          "offsetX": "0px",
-          "offsetY": "0px",
-          "blur": "0px",
-          "spread": "1.5px"
         }
       ],
-      "$type": "shadow"
+      "$type": "shadow",
+      "$description": "Focus on a field marked valid: a 1.5px line in the success solid colour on top of a soft halo."
     }
   },
   "typography": {

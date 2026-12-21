@@ -533,7 +533,7 @@ Purpose-based aliases (surface, text, intent, elevation, typography roles). Use 
 | Token | Value | Resolved | Dark | Notes |
 |---|---|---|---|---|
 | `color.focus.ring` | {color.aqua.100} | ![](https://placehold.co/14x14/cffafe/cffafe.png) #cffafe | ![](https://placehold.co/14x14/164e63/164e63.png) #164e63 | Outer 4px halo. |
-| `color.focus.inner` | {color.aqua.600} | ![](https://placehold.co/14x14/0891b2/0891b2.png) #0891b2 | ![](https://placehold.co/14x14/22d3ee/22d3ee.png) #22d3ee | Inner 2px ring. 3.68:1 on white. |
+| `color.focus.inner` | {color.aqua.600} | ![](https://placehold.co/14x14/0891b2/0891b2.png) #0891b2 | ![](https://placehold.co/14x14/22d3ee/22d3ee.png) #22d3ee | Focus ring line, drawn on top of the halo. 3.68:1 on white (non-text ≥ 3:1); 4.5:1 or more in high contrast. |
 
 ### `color`
 
@@ -611,9 +611,9 @@ Purpose-based aliases (surface, text, intent, elevation, typography roles). Use 
 
 | Token | Value | Resolved | Dark | Notes |
 |---|---|---|---|---|
-| `focus.ring` | _composite_ | 0px 0px 0px 4px #cffafe, 0px 0px 0px 2px #0891b2 |  | Applied via the `.pance-focus` class on :focus-visible. 2px inner line at 3.68:1 + 4px halo. |
-| `focus.ring-danger` | _composite_ | 0px 0px 0px 3px #fff1f2, 0px 0px 0px 1.5px #e11d48 |  |  |
-| `focus.ring-success` | _composite_ | 0px 0px 0px 3px rgba(5,150,105,0.1), 0px 0px 0px 1.5px rgba(5,150,105,0.7) |  |  |
+| `focus.ring` | _composite_ | 0px 0px 0px 2px #0891b2, 0px 0px 0px 4px #cffafe |  | Applied via the `.pance-focus` class on :focus-visible. A 2px line in color.focus.inner, drawn on top, and a 4px halo behind it. |
+| `focus.ring-danger` | _composite_ | 0px 0px 0px 1.5px #e11d48, 0px 0px 0px 3px #fff1f2 |  | Focus on a field in error: a 1.5px line in the danger solid colour on top of a soft halo. |
+| `focus.ring-success` | _composite_ | 0px 0px 0px 1.5px #047857, 0px 0px 0px 3px rgba(5,150,105,0.1) |  | Focus on a field marked valid: a 1.5px line in the success solid colour on top of a soft halo. |
 
 ### `typography`
 

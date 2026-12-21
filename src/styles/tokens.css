@@ -418,9 +418,9 @@
   --pance-shadow-menu: 0px 16px 40px -16px rgba(15,23,42,0.35);
   --pance-shadow-toast: 0px 8px 24px -8px rgba(15,23,42,0.25);
   --pance-shadow-hover-lift: 0px 1px 2px 0px rgba(15,23,42,0.04), 0px 16px 32px -16px rgba(15,23,42,0.28);
-  --pance-focus-ring: 0px 0px 0px 4px var(--pance-color-focus-ring), 0px 0px 0px 2px var(--pance-color-focus-inner);
-  --pance-focus-ring-danger: 0px 0px 0px 3px var(--pance-color-rose-50), 0px 0px 0px 1.5px var(--pance-color-rose-600);
-  --pance-focus-ring-success: 0px 0px 0px 3px rgba(5,150,105,0.1), 0px 0px 0px 1.5px rgba(5,150,105,0.7);
+  --pance-focus-ring: 0px 0px 0px 2px var(--pance-color-focus-inner), 0px 0px 0px 4px var(--pance-color-focus-ring);
+  --pance-focus-ring-danger: 0px 0px 0px 1.5px var(--pance-color-intent-danger-solid), 0px 0px 0px 3px var(--pance-color-rose-50);
+  --pance-focus-ring-success: 0px 0px 0px 1.5px var(--pance-color-intent-success-solid), 0px 0px 0px 3px rgba(5,150,105,0.1);
   --pance-typography-display-font-family: var(--pance-font-family-jakarta);
   --pance-typography-display-font-size: var(--pance-font-size-48);
   --pance-typography-display-font-weight: var(--pance-font-weight-extrabold);
@@ -1253,6 +1253,7 @@
   --pance-color-intent-danger-border-strong: var(--pance-color-rose-800);
   --pance-color-intent-danger-fg: var(--pance-color-rose-900);
   --pance-color-intent-danger-dot: var(--pance-color-rose-700);
+  --pance-color-focus-inner: var(--pance-color-aqua-800);
   --pance-color-dataviz-surface: var(--pance-color-white);
   --pance-color-dataviz-grid: var(--pance-color-slate-300);
   --pance-color-dataviz-axis: var(--pance-color-slate-600);
@@ -1360,6 +1361,7 @@
   --pance-color-intent-danger-border-strong: var(--pance-color-rose-200);
   --pance-color-intent-danger-fg: var(--pance-color-rose-300);
   --pance-color-intent-danger-dot: var(--pance-color-rose-300);
+  --pance-color-focus-inner: var(--pance-color-aqua-300);
   --pance-color-dataviz-surface: var(--pance-color-slate-950);
   --pance-color-dataviz-grid: var(--pance-color-slate-700);
   --pance-color-dataviz-axis: var(--pance-color-slate-400);
@@ -1454,6 +1456,7 @@
     --pance-color-intent-danger-border-strong: var(--pance-color-rose-800);
     --pance-color-intent-danger-fg: var(--pance-color-rose-900);
     --pance-color-intent-danger-dot: var(--pance-color-rose-700);
+    --pance-color-focus-inner: var(--pance-color-aqua-800);
     --pance-color-dataviz-surface: var(--pance-color-white);
     --pance-color-dataviz-grid: var(--pance-color-slate-300);
     --pance-color-dataviz-axis: var(--pance-color-slate-600);
@@ -1561,6 +1564,7 @@
     --pance-color-intent-danger-border-strong: var(--pance-color-rose-200);
     --pance-color-intent-danger-fg: var(--pance-color-rose-300);
     --pance-color-intent-danger-dot: var(--pance-color-rose-300);
+    --pance-color-focus-inner: var(--pance-color-aqua-300);
     --pance-color-dataviz-surface: var(--pance-color-slate-950);
     --pance-color-dataviz-grid: var(--pance-color-slate-700);
     --pance-color-dataviz-axis: var(--pance-color-slate-400);
