@@ -28,7 +28,7 @@ import {
   IconSun,
   type IconType as IconComp,
 } from '../icons'
-import { Badge, Button, PanceProvider, ThemeToggle, useTheme, type PanceLabels } from '../components'
+import { Badge, Button, PanceProvider, SkipLink, ThemeToggle, useTheme, type PanceLabels } from '../components'
 import {
   BadgesPage,
   ButtonsPage,
@@ -226,6 +226,7 @@ function Shell() {
 
   return (
     <NavContext.Provider value={navigate}>
+      <SkipLink />
       <div className="flex min-h-[100dvh] bg-ground text-ink">
         {/* Mobile drawer backdrop */}
         {mobileOpen && (
@@ -298,7 +299,7 @@ function Shell() {
               </a>
             </div>
           </header>
-          <main className={isHome ? 'flex-1 overflow-y-auto' : 'mx-auto w-full max-w-[1200px] flex-1 overflow-x-clip px-5 py-6 sm:px-8 sm:py-10'}>
+          <main id="main" tabIndex={-1} className={`outline-none ${isHome ? 'flex-1 overflow-y-auto' : 'mx-auto w-full max-w-[1200px] flex-1 overflow-x-clip px-5 py-6 sm:px-8 sm:py-10'}`}>
             <CurrentPage />
           </main>
         </div>
@@ -354,7 +355,7 @@ function SiteLabels({ children }: { children: ReactNode }) {
     nextMonth: t('ui.date.nextMonth'), chooseDate: t('ui.date.chooseDate'), chooseDateRange: t('ui.date.chooseRange'),
     today: t('ui.date.today'), clearDate: t('ui.date.clear'), rangeStart: t('ui.date.rangeStart'), rangeEnd: t('ui.date.rangeEnd'),
     calendarKeyboardHint: t('ui.date.keyboardHint'), rangeValue: (from: string, to: string) => t('ui.date.rangeValue', { from, to }),
-    opensInNewTab: t('ui.opensInNewTab'), theme: t('ui.theme'), themeLight: t('ui.theme.light'), themeDark: t('ui.theme.dark'), themeSystem: t('ui.theme.system'),
+    opensInNewTab: t('ui.opensInNewTab'), theme: t('ui.theme'), themeLight: t('ui.theme.light'), themeDark: t('ui.theme.dark'), themeSystem: t('ui.theme.system'), skipToContent: t('ui.skipToContent'),
   }), [t])
   return <PanceProvider labels={labels}>{children}</PanceProvider>
 }

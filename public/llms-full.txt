@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 73 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 75 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -25,7 +25,7 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 
 ## Components
 
-73 components. Props are generated from the TypeScript source.
+75 components. Props are generated from the TypeScript source.
 
 ### Accordion
 
@@ -2665,6 +2665,53 @@ Source: [`src/components/feedback.tsx`](https://github.com/lermajonathan/pance-d
 <div aria-busy="true"><Skeleton className="h-4 w-40" /></div>
 ```
 
+### SkipLink
+
+> A link that stays hidden until the first Tab and jumps past the header to the main content.
+
+```tsx
+import { SkipLink } from '@pance/react'
+```
+
+Source: [`src/components/utility.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/utility.tsx) · Figma: `Skip link`
+
+#### When to use
+
+- Once per page, as the first focusable element, pointing at the `main` landmark.
+
+#### When not to use
+
+- Several skip links in a row: one to the main content is enough for most pages.
+- Pointing it at an element that does not exist.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | `'#main'` |  |
+| `children` | `ReactNode` |  |  |
+
+#### Accessibility
+
+- Bypasses repeated blocks (WCAG 2.4.1). Visible on focus, so sighted keyboard users see where they are (WCAG 2.4.7).
+- Enter moves focus to the target, so the next Tab continues inside the main content. Defaults to `#main`; the name comes from `labels.skipToContent`.
+
+#### Content
+
+- Keep the default name, "Skip to content", unless the target is not the main content.
+
+#### Related
+
+[`VisuallyHidden`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/visually-hidden.md) · [`NavMenu`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/nav-menu.md)
+
+#### Example
+
+```tsx
+<SkipLink />
+<header>…</header>
+<main id="main" tabIndex={-1}>…</main>
+```
+
 ### Sparkline
 
 > A tiny line or bar chart for trends inside other components.
@@ -3420,6 +3467,46 @@ Source: [`src/components/overlays.tsx`](https://github.com/lermajonathan/pance-d
 
 ```tsx
 <Tooltip label="Copy link"><IconButton Icon={IconCopy} label="Copy link" /></Tooltip>
+```
+
+### VisuallyHidden
+
+> Text that screen readers announce and the screen does not show.
+
+```tsx
+import { VisuallyHidden } from '@pance/react'
+```
+
+Source: [`src/components/utility.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/utility.tsx)
+
+#### When to use
+
+- Context the layout already gives visually, such as a table caption or the meaning of an icon next to a number.
+
+#### When not to use
+
+- Hiding content that sighted people need.
+- Naming a button: use `aria-label` on the button.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | **required** |  |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- Stays in the accessibility tree and in the reading order, unlike `display: none` or `hidden`.
+
+#### Related
+
+[`SkipLink`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/skip-link.md)
+
+#### Example
+
+```tsx
+<p>12 <VisuallyHidden>new messages</VisuallyHidden></p>
 ```
 
 ## Tokens

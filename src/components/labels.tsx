@@ -104,6 +104,8 @@ export type PanceLabels = {
   themeLight: string
   themeDark: string
   themeSystem: string
+  /** SkipLink's default name. */
+  skipToContent: string
 }
 
 export const defaultLabels: PanceLabels = {
@@ -188,6 +190,7 @@ export const defaultLabels: PanceLabels = {
   themeLight: 'Light',
   themeDark: 'Dark',
   themeSystem: 'System',
+  skipToContent: 'Skip to content',
 }
 
 const LabelsContext = createContext<PanceLabels>(defaultLabels)
