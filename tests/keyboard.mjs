@@ -30,6 +30,20 @@ const active = () => page.evaluate(() => {
 
 await page.goto(`${BASE}/overlays`, { waitUntil: 'networkidle' })
 
+await test('SkipLink: the first Tab shows it, Enter moves focus to the main content', async () => {
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0) })
+  await page.locator('body').focus()
+  await page.keyboard.press('Tab')
+  const first = await active()
+  assert(first.tag === 'A' && /skip to content|saltar al contenido/i.test(first.text ?? ''), `first Tab reached ${first.tag} "${first.text}", not the skip link`)
+  const box = await page.evaluate(() => document.activeElement.getBoundingClientRect().width)
+  assert(box > 40, 'the skip link is not visible when focused')
+  await page.keyboard.press('Enter')
+  const target = await settled((a) => a.tag === 'MAIN')
+  assert(target.tag === 'MAIN', `Enter moved focus to ${target.tag}, not to main`)
+})
+
+
 await test('Modal: focus moves in, Tab is trapped, Escape closes and focus returns', async () => {
   const opener = page.locator('main button', { hasText: /delete|eliminar/i }).first()
   await opener.focus()

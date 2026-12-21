@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -46,6 +46,9 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(ConfirmDialog, { open: true, onClose() {}, onConfirm() {}, title: 'Delete?', confirmLabel: 'Delete', requireText: 'checkout' }),
   h(DataTable, { caption: 'Events', columns: [{ key: 'name', header: 'Name' }, { key: 'region', header: 'Region' }], rows: [{ name: 'x', region: 'y' }], rowKey: (r) => r.name, rowLabel: (r) => r.name, renderExpanded: () => 'Detail', columnToggle: true }),
   h(RangeCalendar, { value: { start: '2026-10-05', end: '2026-10-08' }, onChange() {}, months: 2 }),
+  h(SkipLink, { href: '#content' }),
+  h(VisuallyHidden, null, 'Read by screen readers only'),
+  h(PanceProvider, { labels: { skipToContent: 'Saltar al contenido' } }, h(SkipLink)),
 ))
 console.log(html)
 `)
@@ -70,6 +73,9 @@ check('NotificationCenter bell announces unread count', html.includes('Notificat
 check('ConfirmDialog asks for the phrase', html.includes('Type checkout to confirm') && html.includes('disabled'))
 check('DataTable has expand and Columns controls', html.includes('Show details for x') && html.includes('>Columns<'))
 check('PanceProvider translates built-in strings', html.includes('aria-label="Cerrar"'))
+check('SkipLink points at the main content and has a default name', html.includes('href="#content"') && html.includes('>Skip to content</a>'))
+check('SkipLink defaults to #main and takes a translated name', html.includes('href="#main"') && html.includes('>Saltar al contenido</a>'))
+check('VisuallyHidden keeps its text for screen readers', /<span class="[^"]*sr-only[^"]*">Read by screen readers only<\/span>/.test(html))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))
 
 // Stylesheets
