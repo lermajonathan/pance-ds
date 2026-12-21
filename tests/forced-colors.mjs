@@ -1,5 +1,6 @@
 // Forced colours (Windows contrast themes, WCAG 1.4.11 and 2.4.7): with the author's colours, backgrounds and
-// shadows replaced by the system's, every focused control must still show its focus, and a switch must still be seen.
+// shadows replaced by the system's, every focused control must still show its focus, a switch must still be seen,
+// and a checked checkbox or radio must still look checked.
 // Run against a built preview:  pnpm build && pnpm preview --port 4173  then  node tests/forced-colors.mjs [baseUrl]
 import { chromium } from 'playwright'
 
@@ -48,6 +49,16 @@ for (const pg of PAGES) {
     if (!r.edge) failures.push(`${pg}: a switch has no edge in forced colours, so its track disappears`)
     if (!r.thumb) failures.push(`${pg}: a switch thumb has no colour of its own in forced colours, so it disappears`)
     break
+  }
+
+  // A checked checkbox or radio is told apart by its fill, which forced colours remove: it must keep a system
+  // colour fill of its own (forced-color-adjust: none) so checked and unchecked still look different.
+  for (const role of ['checkbox', 'radio']) {
+    const el = page.locator(`main [role="${role}"][aria-checked="true"]`).first()
+    if (!(await el.count())) continue
+    checked++
+    const keeps = await el.evaluate((n) => getComputedStyle(n).forcedColorAdjust === 'none' || [...n.querySelectorAll('*')].some((c) => getComputedStyle(c).forcedColorAdjust === 'none'))
+    if (!keeps) failures.push(`${pg}: a checked ${role} looks the same as an unchecked one in forced colours`)
   }
 }
 await browser.close()
