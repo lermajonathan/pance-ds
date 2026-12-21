@@ -1,6 +1,6 @@
 // Forced colours (Windows contrast themes, WCAG 1.4.11 and 2.4.7): with the author's colours, backgrounds and
 // shadows replaced by the system's, every focused control must still show its focus, a switch must still be seen,
-// and a checked checkbox or radio must still look checked.
+// a checked checkbox or radio must still look checked, and charts, meters and progress bars keep their colours.
 // Run against a built preview:  pnpm build && pnpm preview --port 4173  then  node tests/forced-colors.mjs [baseUrl]
 import { chromium } from 'playwright'
 
@@ -60,6 +60,26 @@ for (const pg of PAGES) {
     const keeps = await el.evaluate((n) => getComputedStyle(n).forcedColorAdjust === 'none' || [...n.querySelectorAll('*')].some((c) => getComputedStyle(c).forcedColorAdjust === 'none'))
     if (!keeps) failures.push(`${pg}: a checked ${role} looks the same as an unchecked one in forced colours`)
   }
+}
+
+// Data marks are told apart only by colour. Charts keep their own colours inside the plot (chosen on 21 Dec 2026),
+// and meters and progress bars keep their fill, so nothing a chart, meter or bar shows turns into one system colour.
+for (const pg of ['dataviz', 'metrics', 'feedback']) {
+  await page.goto(`${BASE}/${pg}`, { waitUntil: 'networkidle' })
+  const lost = await page.evaluate(() => {
+    const keeps = (el) => { for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).forcedColorAdjust === 'none') return true; return false }
+    const out = []
+    const main = document.querySelector('main')
+    for (const svg of main.querySelectorAll('svg')) {
+      if (svg.querySelectorAll('path, rect, circle, line, polyline').length < 4) continue // icons
+      if (!keeps(svg)) out.push(`a chart plot (${svg.getAttribute('width') ?? 'svg'})`)
+    }
+    for (const bar of main.querySelectorAll('li span[style*="width"]')) if (!keeps(bar)) { out.push('a ranked or diverging bar'); break }
+    for (const m of main.querySelectorAll('[role="meter"], [role="progressbar"]')) if (!keeps(m) && ![...m.querySelectorAll('*')].some(keeps)) { out.push(`a ${m.getAttribute('role')}`); break }
+    return [...new Set(out)]
+  })
+  for (const what of lost) { failures.push(`${pg}: ${what} loses its colours in forced colours`) }
+  checked++
 }
 await browser.close()
 
