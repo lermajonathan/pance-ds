@@ -34,8 +34,8 @@ Component pages are generated from the repo data (guidance, props and snippets f
 
 | Collection | Modes | Count | Notes |
 |---|---|---|---|
-| Primitives | Value | 224 | Ramps, type, space, radius, size, opacity, breakpoints. Colors are hidden from pickers (`scopes: []`) |
-| Semantic | Light · Dark | 147 | `color/bg/*`, `color/fg/*`, `color/border/*`, `color/intent/{8}/*`, focus, status, dataviz (series 1–8, no-data), radius, icon. Dark values are complete and checked: 178 token pairs pass WCAG 2.2 AA in light and dark |
+| Primitives | Value | 240 | Ramps, type, space, radius, size, opacity, breakpoints, and the high-contrast chart colours (`color/viz/categorical-hc/*`, `color/viz/categorical-hc-dark/*`). Colors are hidden from pickers (`scopes: []`) |
+| Semantic | Light · Dark · High contrast · High contrast dark | 147 | `color/bg/*`, `color/fg/*`, `color/border/*`, `color/intent/{8}/*`, focus, status, dataviz (series 1–8, no-data), radius, icon. Every pair is checked in the repo: WCAG 2.2 AA in light and dark, 7:1 for text and 4.5:1 for everything else in both high-contrast modes (DDR-DS-032). A token with no high-contrast value keeps its Light or Dark value |
 | Components | Value | 507 | Button, Badge, Input, Toggle, Checkbox… alias Semantic, never hex |
 
 Every variable has a scope and WEB code syntax matching `src/styles/tokens.css` (`var(--pance-color-intent-primary-solid)`).

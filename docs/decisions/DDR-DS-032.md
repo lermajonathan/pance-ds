@@ -26,7 +26,7 @@ Pance has one theme in light and dark that meets WCAG 2.2 AA (text 4.5:1, contro
 - `tests/high-contrast.mjs` also checks the edge rules in `components.css`, which components carry `data-pance-edge`, and that `border.strong` is 10:1 or more on the page and on surfaces in both high-contrast modes.
 - `tests/high-contrast-edges.mjs` (browser, CI): in light and dark, every edged surface and button draws no edge without high contrast, draws a 2 px inset edge at 10:1 with it, and keeps the same size.
 - `tests/packages.mjs`: the switch is named by its visible text and `themeInitScript()` restores the choice. `tests/keyboard.mjs` (browser, CI): Space turns it on and off, the attribute follows, and the choice survives a reload.
-- Later step: Figma variables.
+- Figma: the Semantic collection has the two modes (High contrast, High contrast dark), aliased to primitives, and the Primitives collection has the 16 high-contrast chart colours.
 
 ## Consequences
 
