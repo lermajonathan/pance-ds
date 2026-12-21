@@ -21,6 +21,12 @@
   box-shadow: var(--pance-focus-ring);
   border-color: var(--pance-color-focus-inner);
 }
+/* For a scroll area that fills a clipped container (a table's scroll region): the ring is drawn inside,
+   where the container cannot clip it. */
+.pance-focus-inset:focus-visible {
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--pance-color-focus-inner);
+}
 
 /* Forced colours (Windows contrast themes): backgrounds and shadows are replaced by the system's, so the
    pieces that only a fill or a shadow showed get a system colour of their own (DDR-DS-033). */
@@ -28,6 +34,9 @@
   :focus-visible {
     outline: 2px solid Highlight !important;
     outline-offset: 2px !important;
+  }
+  .pance-focus-inset:focus-visible {
+    outline-offset: -2px !important;
   }
   /* Switch: an inset edge for the track, a thumb in the text colour; on, the track takes the highlight. */
   [role='switch'] {

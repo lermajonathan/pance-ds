@@ -200,7 +200,7 @@ export function DataTable<T>({
       </header>
 
       {/* md and up: real table */}
-      <div ref={tableScroll} tabIndex={tableTab} role={tableTab === 0 ? 'region' : undefined} aria-label={tableTab === 0 ? caption : undefined} className={`hidden min-h-0 overflow-auto md:block ${focus}`}>
+      <div ref={tableScroll} tabIndex={tableTab} role={tableTab === 0 ? 'region' : undefined} aria-label={tableTab === 0 ? caption : undefined} className={`hidden min-h-0 overflow-auto md:block ${focus} pance-focus-inset`}>
         <table aria-label={caption} aria-busy={loading || undefined} className="w-full border-collapse whitespace-nowrap text-start text-sm">
           <thead className="sticky top-0 z-10">
             <tr className="[&>*]:border-b [&>*]:border-(--pance-data-table-border) [&>*]:bg-(--pance-data-table-header-bg)">
@@ -263,7 +263,7 @@ export function DataTable<T>({
       </div>
 
       {/* below md: one labelled card per row */}
-      <ul ref={listScroll} tabIndex={listTab} className={`min-h-0 space-y-3 overflow-auto p-4 md:hidden ${focus}`} aria-label={caption} aria-busy={loading || undefined}>
+      <ul ref={listScroll} tabIndex={listTab} className={`min-h-0 space-y-3 overflow-auto p-4 md:hidden ${focus} pance-focus-inset`} aria-label={caption} aria-busy={loading || undefined}>
         {loading ? Array.from({ length: 3 }, (_, i) => <li key={i}><Skeleton className="h-28 w-full" /></li>) : view.length === 0 ? <li>{emptyState}</li> : view.map((r) => {
           const id = rowKey(r), on = selected.has(id), open = expanded.has(id)
           const [first, ...rest] = visible

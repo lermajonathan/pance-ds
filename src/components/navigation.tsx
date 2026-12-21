@@ -117,7 +117,8 @@ export function Tabs({
   )
 
   if (variant === 'pills') return list
-  return <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{list}</div>
+  // -m-1 p-1 gives the focus ring room inside the scroll area, which would clip it, without moving anything.
+  return <div className="-m-1 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{list}</div>
 }
 
 /** Panel linked to a tab of <Tabs id={tabsId}>. Render only the selected one. */
