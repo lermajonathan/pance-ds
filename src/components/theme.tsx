@@ -35,7 +35,7 @@ export function ThemeProvider({ defaultMode = 'system', storageKey = DEFAULT_KEY
   const [mode, setModeState] = useState<ThemeMode>(defaultMode)
   const [dark, setDark] = useState(false)
   const [contrast, setContrastState] = useState<ContrastMode>('system')
-  const [more, setMore] = useState(false)
+  const [systemMoreOn, setSystemMoreOn] = useState(false)
 
   // Read the stored choices after mount (keeps server and client markup identical).
   useEffect(() => {
@@ -49,7 +49,7 @@ export function ThemeProvider({ defaultMode = 'system', storageKey = DEFAULT_KEY
       const el = document.documentElement
       if (contrast === 'system') el.removeAttribute('data-contrast')
       else el.setAttribute('data-contrast', contrast)
-      setMore(contrast === 'more' || (contrast === 'system' && systemMore()))
+      setSystemMoreOn(systemMore())
     }
     apply()
     if (contrast !== 'system' || !window.matchMedia) return
@@ -83,6 +83,8 @@ export function ThemeProvider({ defaultMode = 'system', storageKey = DEFAULT_KEY
     try { if (c === 'system') localStorage.removeItem(contrastKey); else localStorage.setItem(contrastKey, c) } catch { /* storage blocked */ }
   }, [contrastKey])
 
+  // Derived in render, so the switch shows a new choice in the same render that makes it.
+  const more = contrast === 'more' || (contrast === 'system' && systemMoreOn)
   const value = useMemo<ThemeCtx>(
     () => ({ mode, resolved: dark ? 'dark' : 'light', setMode, contrast, moreContrast: more, setContrast }),
     [mode, dark, setMode, contrast, more, setContrast],
