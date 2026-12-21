@@ -26,6 +26,8 @@ jobs:
         run: pnpm test:contrast
       - name: High-contrast rules in the generated stylesheet
         run: pnpm test:highcontrast
+      - name: Contrast pairs page matches the contrast test
+        run: pnpm test:contrastpage
       - name: Components only use tokens
         run: pnpm lint:tokens
       - run: pnpm typecheck
