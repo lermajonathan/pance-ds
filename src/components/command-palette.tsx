@@ -103,8 +103,9 @@ export function CommandPalette({
     return () => window.removeEventListener('keydown', onKey)
   }, [shortcut])
 
+  // Clear the query when it closes, so the next open starts from the full list on its first render.
   useEffect(() => {
-    if (open) { setQuery(''); setActive(0) }
+    if (!open) { setQuery(''); setActive(0) }
   }, [open])
 
   useDialogFocus(panel, open, () => onOpenChange(false))
