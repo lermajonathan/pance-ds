@@ -67,6 +67,8 @@ import {
   Drawer,
   Popover,
   DropdownMenu,
+  CommandPalette,
+  type CommandGroup,
   Toast,
   ToastStack,
   Accordion,
@@ -114,6 +116,7 @@ import {
   IconPlus,
   IconPulse,
   IconSearch,
+  IconMoon,
   IconShield,
   IconSparkle,
   IconStar,
@@ -2846,6 +2849,32 @@ function NotificationCenterDemo() {
   )
 }
 
+/* Command palette demo: the docs site owns ⌘K, so this one opens from its button only. */
+function CommandPaletteDemo() {
+  const { t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const [last, setLast] = useState<string | null>(null)
+  const ran = (label: string) => () => setLast(label)
+  const groups: CommandGroup[] = [
+    { label: t('overlays.command.recent'), items: [
+      { id: 'checkout', label: t('overlays.command.checkout'), description: t('overlays.command.stream'), Icon: IconStream, onSelect: ran(t('overlays.command.checkout')) },
+      { id: 'billing', label: t('overlays.command.billing'), description: t('overlays.command.settings'), Icon: IconGear, onSelect: ran(t('overlays.command.billing')) },
+    ] },
+    { label: t('overlays.command.actions'), items: [
+      { id: 'dark', label: t('overlays.command.dark'), Icon: IconMoon, shortcut: ['⌘', '⇧', 'D'], keywords: t('overlays.command.keywordsDark').split(' '), onSelect: ran(t('overlays.command.dark')) },
+      { id: 'copy', label: t('overlays.command.copy'), Icon: IconCopy, shortcut: ['⌘', '⇧', 'C'], onSelect: ran(t('overlays.command.copy')) },
+      { id: 'invite', label: t('overlays.command.invite'), description: t('overlays.command.adminsOnly'), Icon: IconUsers, disabled: true, onSelect: ran(t('overlays.command.invite')) },
+    ] },
+  ]
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button severity="secondary" variant="outlined" Icon={IconSearch} onClick={() => setOpen(true)} aria-haspopup="dialog">{t('overlays.command.open')}</Button>
+      <p data-command-result="" aria-live="polite" className="text-sm text-ink-muted">{last ? t('overlays.command.last', { label: last }) : t('overlays.command.none')}</p>
+      <CommandPalette open={open} onOpenChange={setOpen} label={t('overlays.command.label')} groups={groups} shortcut={false} />
+    </div>
+  )
+}
+
 export function OverlaysPage() {
   /* Modal state */
   const { t } = useI18n()
@@ -3001,6 +3030,13 @@ export function OverlaysPage() {
               { label: t('overlays.menu.importCli'), Icon: IconDownload, shortcut: '⌘I' },
             ]}
           />
+        </Demo>
+      </Section>
+
+      {/* Command palette */}
+      <Section title={t('overlays.command.title')} hint={t('overlays.command.hint')}>
+        <Demo>
+          <CommandPaletteDemo />
         </Demo>
       </Section>
 

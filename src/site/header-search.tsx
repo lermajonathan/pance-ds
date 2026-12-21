@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Input } from '../components'
-import { IconSearch } from '../icons'
+import { CommandPalette, useCommandShortcut, type CommandGroup } from '../components'
+import { IconSearch, type IconType } from '../icons'
 import { SECTIONS } from './search-index'
 import { useI18n, type Key } from '../i18n'
-
-type Result = { id: string; page: string; label: string; context?: string; section?: string }
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
@@ -22,120 +20,75 @@ function scrollToSection(title: string) {
   setTimeout(go, 120)
 }
 
-export function HeaderSearch({ pages, className = '' }: { pages: { key: string; labelKey: Key }[]; className?: string }) {
+/* The docs site's search: a button in the header that opens the CommandPalette (DDR-DS-034).
+   ⌘K / Ctrl+K open it from any page, and so does "/" as before. Pages come first; sections join them
+   once the person types, so the list stays short when it opens. */
+export function HeaderSearch({ pages, className = '' }: { pages: { key: string; labelKey: Key; Icon?: IconType }[]; className?: string }) {
   const { t, path } = useI18n()
   const navigate = useNavigate()
-  const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(0)
-  const box = useRef<HTMLDivElement>(null)
-  const input = useRef<HTMLInputElement>(null)
-
-  const { pageResults, sectionResults } = useMemo(() => {
-    const labels = new Map(pages.map((p) => [p.key, t(p.labelKey)]))
-    const needle = norm(q.trim())
-    if (!needle) return { pageResults: [] as Result[], sectionResults: [] as Result[] }
-    const pageResults: Result[] = pages
-      .filter((p) => norm(labels.get(p.key)!).includes(needle))
-      .map((p) => ({ id: `p-${p.key}`, page: p.key, label: labels.get(p.key)! }))
-    const sectionResults: Result[] = SECTIONS.filter((s) => labels.has(s.page))
-      .map((s, i) => ({ id: `s-${i}`, page: s.page, label: s.key ? t(s.key) : s.text, context: labels.get(s.page)!, section: s.key ? t(s.key) : s.text }))
-      .filter((r) => norm(r.label).includes(needle))
-      .slice(0, 12)
-    return { pageResults, sectionResults }
-  }, [q, pages, t])
-
-  const flat = [...pageResults, ...sectionResults]
-
-  useEffect(() => setActive(0), [q])
-
-  useEffect(() => {
-    if (!open) return
-    const close = (e: MouseEvent) => box.current && !box.current.contains(e.target as Node) && setOpen(false)
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
-  }, [open])
+  const [query, setQuery] = useState('')
+  const shortcut = useCommandShortcut('mod+k')
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement).tagName
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !(e.target as HTMLElement).isContentEditable) {
+      const el = e.target as HTMLElement
+      if (e.key === '/' && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA' && !el.isContentEditable) {
         e.preventDefault()
-        input.current?.focus()
+        setOpen(true)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const choose = (r: Result) => {
-    setOpen(false)
-    setQ('')
-    input.current?.blur()
-    navigate(path(r.page))
-    if (r.section) scrollToSection(r.section)
-  }
-
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, flat.length - 1)) }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)) }
-    else if (e.key === 'Enter' && flat[active]) { e.preventDefault(); choose(flat[active]) }
-    else if (e.key === 'Escape') { setOpen(false); input.current?.blur() }
-  }
-
-  const showPanel = open && q.trim().length > 0
-  const row = (r: Result) => {
-    const i = flat.indexOf(r)
-    return (
-      <li key={r.id} role="option" id={`hs-${r.id}`} aria-selected={i === active}>
-        <button
-          type="button"
-          tabIndex={-1}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => choose(r)}
-          onMouseEnter={() => setActive(i)}
-          className={`flex w-full min-w-0 items-baseline gap-2 rounded-lg px-3 py-2 text-start text-sm ${i === active ? 'bg-brand-50 text-brand-700' : 'text-ink'}`}
-        >
-          <span className="min-w-0 truncate font-medium">{r.label}</span>
-          {r.context && <span className="min-w-0 shrink-0 truncate font-mono text-11 text-ink-muted">{r.context}</span>}
-        </button>
-      </li>
-    )
-  }
+  const groups = useMemo<CommandGroup[]>(() => {
+    const labels = new Map(pages.map((p) => [p.key, t(p.labelKey)]))
+    const go = (page: string, section?: string) => () => {
+      navigate(path(page))
+      if (section) scrollToSection(section)
+    }
+    const pageGroup: CommandGroup = {
+      label: t('shell.search.pages'),
+      items: pages.map((p) => ({ id: `p-${p.key}`, label: labels.get(p.key)!, Icon: p.Icon, onSelect: go(p.key) })),
+    }
+    if (!query.trim()) return [pageGroup]
+    const sectionGroup: CommandGroup = {
+      label: t('shell.search.sections'),
+      items: SECTIONS.filter((s) => labels.has(s.page)).map((s, i) => {
+        const title = s.key ? t(s.key) : s.text
+        return { id: `s-${i}`, label: title, description: labels.get(s.page), onSelect: go(s.page, title) }
+      }),
+    }
+    return [pageGroup, sectionGroup]
+  }, [pages, t, path, navigate, query])
 
   return (
-    <div ref={box} className={`relative ${className}`}>
-      <Input
-        ref={input}
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-keyshortcuts={shortcut.aria}
+        onClick={() => setOpen(true)}
+        className={`pance-focus h-10 items-center gap-2.5 rounded-xl border border-line-control bg-surface ps-3 pe-2 text-start text-sm text-ink-muted transition-colors hover:border-line-strong ${className}`}
+      >
+        <IconSearch size={16} aria-hidden="true" />
+        <span className="min-w-0 flex-1 truncate">{t('shell.search')}</span>
+        <span aria-hidden="true" className="flex shrink-0 gap-1">
+          {shortcut.keys.map((k) => (
+            <kbd key={k} className="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line bg-ground px-1 font-mono text-10 font-medium">{k}</kbd>
+          ))}
+        </span>
+      </button>
+      <CommandPalette
+        open={open}
+        onOpenChange={(next) => { setOpen(next); if (!next) setQuery('') }}
+        label={t('shell.search.label')}
         placeholder={t('shell.search')}
-        Icon={IconSearch}
-        aria-label={t('shell.search')}
-        role="combobox"
-        aria-expanded={showPanel}
-        aria-controls="hs-list"
-        aria-autocomplete="list"
-        aria-activedescendant={showPanel && flat[active] ? `hs-${flat[active].id}` : undefined}
-        autoComplete="off"
-        value={q}
-        onChange={(e) => { setQ(e.target.value); setOpen(true) }}
-        onFocus={() => setOpen(true)}
-        onKeyDown={onKeyDown}
+        groups={groups}
+        onQueryChange={setQuery}
+        emptyText={(q) => t('shell.search.empty', { q: q.trim() })}
       />
-      {showPanel && (
-        <div className="absolute end-0 top-full z-40 mt-2 max-h-[min(24rem,70vh)] w-[min(24rem,90vw)] overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.3)]">
-          <ul id="hs-list" role="listbox">
-            {flat.length === 0 && <li className="px-3 py-3 text-sm text-ink-muted">{t('shell.search.empty', { q: q.trim() })}</li>}
-            {pageResults.length > 0 && (
-              <li role="presentation" className="px-3 pb-1 pt-2 font-mono text-10 uppercase tracking-[0.16em] text-ink-muted">{t('shell.search.pages')}</li>
-            )}
-            {pageResults.map(row)}
-            {sectionResults.length > 0 && (
-              <li role="presentation" className="px-3 pb-1 pt-2 font-mono text-10 uppercase tracking-[0.16em] text-ink-muted">{t('shell.search.sections')}</li>
-            )}
-            {sectionResults.map(row)}
-          </ul>
-        </div>
-      )}
-    </div>
+    </>
   )
 }

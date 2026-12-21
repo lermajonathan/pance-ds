@@ -285,7 +285,7 @@ function Shell() {
               <span className="hidden lg:inline-flex xl:hidden"><MobileThemeButton /></span>
               <LanguageSwitch variant="header" />
               <DirSwitch className="hidden md:block" />
-              <HeaderSearch pages={ALL} className="hidden w-64 md:block" />
+              <HeaderSearch pages={ALL} className="hidden w-64 md:flex" />
               <NotificationsBell />
               <a
                 href={LINKS.github}
@@ -358,6 +358,9 @@ function SiteLabels({ children }: { children: ReactNode }) {
     today: t('ui.date.today'), clearDate: t('ui.date.clear'), rangeStart: t('ui.date.rangeStart'), rangeEnd: t('ui.date.rangeEnd'),
     calendarKeyboardHint: t('ui.date.keyboardHint'), rangeValue: (from: string, to: string) => t('ui.date.rangeValue', { from, to }),
     opensInNewTab: t('ui.opensInNewTab'), theme: t('ui.theme'), themeLight: t('ui.theme.light'), themeDark: t('ui.theme.dark'), themeSystem: t('ui.theme.system'), skipToContent: t('ui.skipToContent'), contrastMore: t('ui.contrastMore'),
+    commandPalette: t('ui.command.palette'), commandResults: (count: number) => t(count === 1 ? 'ui.command.result' : 'ui.command.results', { count }),
+    commandHintMove: t('ui.command.move'), commandHintSelect: t('ui.command.select'), commandHintClose: t('ui.command.close'),
+    keyNames: { '⌘': t('ui.key.command'), '⇧': t('ui.key.shift'), '⌥': t('ui.key.option'), '⌃': t('ui.key.control'), Ctrl: t('ui.key.control'), Alt: 'Alt', Shift: t('ui.key.shift'), '↵': t('ui.key.enter'), Esc: t('ui.key.escape'), '↑': t('ui.key.up'), '↓': t('ui.key.down') },
   }), [t])
   return <PanceProvider labels={labels}>{children}</PanceProvider>
 }
