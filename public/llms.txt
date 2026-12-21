@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 75 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 76 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -104,6 +104,7 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 
 ## Overlays
 
+- [CommandPalette](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/command-palette.md): A dialog to search and act from the keyboard: titled groups of pages, items and commands.
 - [ConfirmDialog](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/confirm-dialog.md): A modal for decisions that are hard to undo, with optional type-to-confirm.
 - [Drawer](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/drawer.md): A side or bottom sheet for secondary tasks that keep context behind them.
 - [DropdownMenu](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/dropdown-menu.md): A menu of actions opened from a button.
