@@ -122,6 +122,6 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 
 ## Theme
 
-- [ThemeProvider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-provider.md): Chooses light, dark or system and sets `data-theme` on the document.
-- [ThemeToggle](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-toggle.md): A Light / Dark / System radio group wired to `ThemeProvider`.
+- [ThemeProvider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-provider.md): Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`.
+- [ThemeToggle](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-toggle.md): A Light / Dark / System radio group wired to `ThemeProvider`, with an optional More contrast switch.
 

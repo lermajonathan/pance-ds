@@ -15,7 +15,7 @@ Pance has one theme in light and dark that meets WCAG 2.2 AA (text 4.5:1, contro
 3. **One rule for the fills:** step 800 in light, step 300 in dark with `slate-950` text on it. Intent text uses step 900 in light, so it also reads on the soft fills. Page, surface and sunken backgrounds are white in light and `slate-950` in dark.
 4. **Data colours:** two new primitive sets, `color.viz.categorical-hc` and `color.viz.categorical-hc-dark`, keep each slot's OKLCH hue and chroma and move only its lightness until it reaches 4.5:1 on white or on `slate-950`.
 5. **Gradients are flattened** to the surface-to-page base in high contrast; the glows are decoration and lowered the contrast of the text over them.
-6. **How it turns on:** `data-contrast="more"` on the root turns it on and `data-contrast="normal"` turns it off. With neither, the system's `prefers-contrast: more` decides. `ThemeToggle` offers the choice (later step of this record).
+6. **How it turns on:** `data-contrast="more"` on the root turns it on and `data-contrast="normal"` turns it off. With neither, the system's `prefers-contrast: more` decides. `ThemeToggle showContrast` offers the choice as a More contrast switch: until it is used, contrast follows the system; on sets `more`, off sets `normal`. `ThemeProvider` remembers it under `pance-contrast` and `themeInitScript()` restores it before the first paint.
 7. **Borders (option B, chosen by Jonathan on 21 Dec 2026):** in high contrast, surfaces and buttons get a 2 px border at 10:1 or more, drawn without changing the size of the component. Done as an inset outline (`outline: 2px solid border.strong; outline-offset: -2px`) on every element with `data-pance-edge`: `Card`, `Panel`, `Modal`, `Drawer`, `Popover`, `DropdownMenu`, and `Button` when filled or outlined. Text and link buttons have no surface and get none.
 
 ## Tests (written first)
@@ -25,7 +25,8 @@ Pance has one theme in light and dark that meets WCAG 2.2 AA (text 4.5:1, contro
 - `tests/contrast-page.mjs`: the Contrast page under Foundations lists every pair with its ratio in the four modes, reads them from the same module as `tests/contrast.mjs` (`src/site/contrast-pairs.ts`), and is registered and translated.
 - `tests/high-contrast.mjs` also checks the edge rules in `components.css`, which components carry `data-pance-edge`, and that `border.strong` is 10:1 or more on the page and on surfaces in both high-contrast modes.
 - `tests/high-contrast-edges.mjs` (browser, CI): in light and dark, every edged surface and button draws no edge without high contrast, draws a 2 px inset edge at 10:1 with it, and keeps the same size.
-- Later steps: `ThemeToggle` choice and Figma variables.
+- `tests/packages.mjs`: the switch is named by its visible text and `themeInitScript()` restores the choice. `tests/keyboard.mjs` (browser, CI): Space turns it on and off, the attribute follows, and the choice survives a reload.
+- Later step: Figma variables.
 
 ## Consequences
 

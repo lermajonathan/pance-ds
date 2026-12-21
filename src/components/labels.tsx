@@ -104,6 +104,8 @@ export type PanceLabels = {
   themeLight: string
   themeDark: string
   themeSystem: string
+  /** ThemeToggle's switch for high contrast (DDR-DS-032). */
+  contrastMore: string
   /** SkipLink's default name. */
   skipToContent: string
 }
@@ -190,6 +192,7 @@ export const defaultLabels: PanceLabels = {
   themeLight: 'Light',
   themeDark: 'Dark',
   themeSystem: 'System',
+  contrastMore: 'More contrast',
   skipToContent: 'Skip to content',
 }
 
