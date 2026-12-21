@@ -754,6 +754,112 @@ await test('Docs site: the header button names its shortcut, and Ctrl+K opens th
   assert((await settle(() => palette().count(), 0)) === 0, 'Ctrl+K again did not close the palette')
 })
 
+// TreeView (DDR-DS-035): the WAI-ARIA tree pattern with single selection and children loaded on demand.
+const treeDemo = () => page.locator('main [role="tree"]').first()
+const focusedItem = () => page.evaluate(() => {
+  const a = document.activeElement
+  return a?.getAttribute('role') === 'treeitem' ? { id: a.id, label: a.getAttribute('aria-label') || a.querySelector('[data-tree-label]')?.textContent?.trim(), expanded: a.getAttribute('aria-expanded'), level: a.getAttribute('aria-level') } : null
+})
+const treeItem = (label) => treeDemo().locator('[role="treeitem"]').filter({ has: page.locator(`[data-tree-label]:text-is("${label}")`) }).first()
+
+await test('TreeView: a named tree with one Tab stop; branches say whether they are open and every node its level and position', async () => {
+  await page.goto(`${BASE}/navigation`, { waitUntil: 'networkidle' })
+  const tree = treeDemo()
+  assert(await tree.count() === 1, 'no TreeView on the navigation page')
+  await tree.scrollIntoViewIfNeeded()
+  const name = await tree.evaluate((el) => el.getAttribute('aria-label') || document.getElementById(el.getAttribute('aria-labelledby') ?? '')?.textContent || '')
+  assert(name.trim(), 'the tree has no accessible name')
+  const items = tree.locator('[role="treeitem"]')
+  assert(await items.count() >= 4, 'the demo tree shows fewer than 4 nodes')
+  const stops = await items.evaluateAll((els) => els.filter((el) => el.tabIndex === 0).length)
+  assert(stops === 1, `${stops} nodes are in the Tab order; the tree should have exactly one`)
+  const attrs = await items.evaluateAll((els) => els.map((el) => ({ level: el.getAttribute('aria-level'), size: el.getAttribute('aria-setsize'), pos: el.getAttribute('aria-posinset'), expanded: el.getAttribute('aria-expanded'), branch: el.hasAttribute('data-tree-branch') })))
+  assert(attrs.every((a) => a.level && a.size && a.pos), 'a node is missing aria-level, aria-setsize or aria-posinset')
+  assert(attrs.every((a) => (a.branch ? a.expanded === 'true' || a.expanded === 'false' : a.expanded === null)), 'aria-expanded must be on branches only')
+})
+
+await test('TreeView: → opens a branch then enters it, ← goes back up and closes it, ↑ ↓ Home End move, and the Tab stop follows focus', async () => {
+  const src = treeItem('src')
+  await src.focus()
+  assert((await src.getAttribute('aria-expanded')) === 'false', 'the src branch should start closed')
+  await page.keyboard.press('ArrowRight')
+  assert((await settle(() => src.getAttribute('aria-expanded'), 'true')) === 'true', '→ did not open the branch')
+  assert((await focusedItem())?.label === 'src', '→ on a closed branch moved focus; it should stay')
+  await page.keyboard.press('ArrowRight')
+  assert((await settle(async () => (await focusedItem())?.level, '2')) === '2', '→ on an open branch did not move to its first child')
+  assert(await page.evaluate(() => document.activeElement.tabIndex === 0), 'the focused node is not the Tab stop')
+  await page.keyboard.press('ArrowLeft')
+  assert((await settle(async () => (await focusedItem())?.label, 'src')) === 'src', '← on a child did not move to its parent')
+  await page.keyboard.press('ArrowLeft')
+  assert((await settle(() => src.getAttribute('aria-expanded'), 'false')) === 'false', '← on an open branch did not close it')
+  await page.keyboard.press('ArrowDown')
+  const next = await settle(async () => (await focusedItem())?.label, 'tokens')
+  assert(next === 'tokens', `↓ did not move to the next node (focus on ${next})`)
+  await page.keyboard.press('End')
+  const last = await settle(async () => (await focusedItem())?.label, 'legacy')
+  assert(last === 'legacy', `End did not move to the last node (focus on ${last})`)
+  await page.keyboard.press('Home')
+  assert((await settle(async () => (await focusedItem())?.label, 'src')) === 'src', 'Home did not go to the first node')
+})
+
+await test('TreeView: Enter chooses the focused node; a disabled node can be reached but not chosen', async () => {
+  const docs = treeItem('docs')
+  await docs.focus()
+  await page.keyboard.press('Enter')
+  assert((await settle(() => docs.getAttribute('aria-selected'), 'true')) === 'true', 'Enter did not choose the node')
+  const chosen = await treeDemo().locator('[role="treeitem"][aria-selected="true"]').count()
+  assert(chosen === 1, `${chosen} nodes are chosen; selection is single`)
+  const disabled = treeDemo().locator('[role="treeitem"][aria-disabled="true"]').first()
+  assert(await disabled.count() === 1, 'the demo has no disabled node')
+  await disabled.focus()
+  await page.keyboard.press('Enter')
+  assert((await disabled.getAttribute('aria-selected')) !== 'true', 'a disabled node was chosen')
+  assert((await docs.getAttribute('aria-selected')) === 'true', 'choosing a disabled node cleared the chosen one')
+})
+
+await test('TreeView: typing a letter jumps to the next node that starts with it', async () => {
+  await treeItem('src').focus()
+  await page.keyboard.press('d')
+  const at = await settle(async () => (await focusedItem())?.label, 'docs')
+  assert(at === 'docs', `typing "d" did not move to docs (focus on ${at})`)
+})
+
+await test('TreeView: a branch with children on demand is busy while it loads, then shows them under it', async () => {
+  const tokens = treeItem('tokens')
+  await tokens.focus()
+  await page.keyboard.press('ArrowRight')
+  assert((await settle(() => tokens.getAttribute('aria-expanded'), 'true')) === 'true', '→ did not open the branch that loads on demand')
+  const busy = await settle(() => tokens.getAttribute('aria-busy'), 'true', 400)
+  assert(busy === 'true', 'the branch is not aria-busy while its children load')
+  const group = tokens.locator('[role="group"]')
+  assert((await settle(() => group.locator('[role="treeitem"]').count().then((n) => n > 0), true, 3000)) === true, 'the loaded children never appeared under the branch')
+  assert((await tokens.getAttribute('aria-busy')) !== 'true', 'the branch is still busy after its children loaded')
+  assert((await settle(async () => (await focusedItem())?.label, 'tokens')) === 'tokens', 'loading moved focus away from the branch')
+})
+
+await test('TreeView: a branch whose children fail to load says so and offers a Retry button that loads them', async () => {
+  const archive = treeItem('archive')
+  await archive.focus()
+  await page.keyboard.press('ArrowRight')
+  const retry = archive.getByRole('button', { name: /retry|reintentar/i })
+  assert((await settle(() => retry.count(), 1, 3000)) === 1, 'no Retry button after the children failed to load')
+  const said = await archive.evaluate((el) => el.textContent)
+  assert(/could not|no se pud/i.test(said), 'the branch does not say that its children could not load')
+  await retry.focus()
+  await page.keyboard.press('Enter')
+  assert((await settle(() => archive.locator('[role="group"] [role="treeitem"]').count().then((n) => n > 0), true, 3000)) === true, 'Retry did not load the children')
+})
+
+await test('TreeView: * opens every closed branch at the same level', async () => {
+  await page.goto(`${BASE}/navigation`, { waitUntil: 'networkidle' })
+  const src = treeItem('src')
+  await src.scrollIntoViewIfNeeded()
+  await src.focus()
+  await page.keyboard.press('*')
+  assert((await settle(() => treeItem('docs').getAttribute('aria-expanded'), 'true')) === 'true', '* did not open the sibling branch docs')
+  assert((await src.getAttribute('aria-expanded')) === 'true', '* did not open the branch it was pressed on')
+})
+
 await browser.close()
 for (const r of results) console.log(r.join('  '))
 const failed = results.filter((r) => r[0] === '✗').length

@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -50,6 +50,10 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(VisuallyHidden, null, 'Read by screen readers only'),
   h(PanceProvider, { labels: { skipToContent: 'Saltar al contenido' } }, h(SkipLink)),
   h(ThemeProvider, null, h(ThemeToggle, { showContrast: true })),
+  h(TreeView, { label: 'Project files', defaultExpanded: ['src'], items: [
+    { id: 'src', label: 'src', children: [{ id: 'button', label: 'button.tsx', meta: '8 KB' }, { id: 'site', label: 'site', children: [{ id: 'app', label: 'App.tsx' }] }] },
+    { id: 'docs', label: 'docs', hasChildren: true },
+  ] }),
   h(CommandPalette, { open: true, onOpenChange() {}, label: 'Search the docs', groups: [
     { label: 'Pages', items: [{ id: 'forms', label: 'Forms', onSelect() {} }, { id: 'tables', label: 'Tables', description: 'Components', onSelect() {} }] },
     { label: 'Actions', items: [{ id: 'dark', label: 'Dark theme', shortcut: ['⌘', '⇧', 'D'], onSelect() {} }] },
@@ -97,6 +101,15 @@ check('CommandPalette search field is a combobox that controls a listbox', combo
 check('CommandPalette groups are named by their heading', textAfterId(paletteGroup?.['aria-labelledby']) === 'Pages')
 check('CommandPalette makes the first option active', byId(combo?.['aria-activedescendant'])?.role === 'option' && byId(combo?.['aria-activedescendant'])?.['aria-selected'] === 'true')
 check('CommandPalette speaks a shortcut by name and hides the drawn keys', html.includes('Command Shift D') && /aria-hidden="true"[^>]*>\s*<kbd/.test(html))
+const tree = startTags.find((t) => t.role === 'tree')
+const treeItems = startTags.filter((t) => t.role === 'treeitem')
+const branchIds = new Set(['src', 'site', 'docs'])
+check('TreeView renders a named tree', tree?.['aria-label'] === 'Project files')
+check('TreeView shows the children of open branches only', treeItems.length === 4 && html.includes('button.tsx') && !html.includes('App.tsx'))
+check('TreeView gives every node its level and position', treeItems.every((t) => t['aria-level'] && t['aria-setsize'] && t['aria-posinset']))
+check('TreeView puts aria-expanded on branches only', treeItems.every((t) => (branchIds.has(t['data-tree-id']) ? ['true', 'false'].includes(t['aria-expanded']) : t['aria-expanded'] === undefined)))
+check('TreeView has one Tab stop', treeItems.filter((t) => t.tabindex === '0').length === 1)
+check('TreeView wraps the children of an open branch in a group', startTags.some((t) => t.role === 'group' && t.tag === 'ul'))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))
 
 // Stylesheets
