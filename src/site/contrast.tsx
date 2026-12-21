@@ -64,7 +64,7 @@ export function ContrastPage() {
             <h2 id={`contrast-${g}`} className="font-display text-xl font-bold tracking-tight text-ink">{group}</h2>
             <Card>
               {/* A focusable, named region so keyboard users can scroll the table on narrow screens (WCAG 2.1.1). */}
-              <div tabIndex={0} role="region" aria-labelledby={`contrast-${g}`} className="pance-focus overflow-x-auto rounded-2xl">
+              <div tabIndex={0} role="region" aria-label={t('contrast.caption', { group })} className="pance-focus overflow-x-auto rounded-2xl">
                 <table className="w-full border-collapse text-start text-sm">
                   <caption className="sr-only">{t('contrast.caption', { group })}</caption>
                   <thead>
