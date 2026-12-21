@@ -78,7 +78,7 @@ export function Sparkline({
   const name = label ?? `${l.trend}: ${pts[0]} → ${pts[pts.length - 1]}`
   const flat = max === min
   return (
-    <svg role="img" aria-label={name} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={`shrink-0 overflow-visible ${box}`}>
+    <svg role="img" aria-label={name} data-pance-plot viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={`shrink-0 overflow-visible ${box}`}>
       <title>{name}</title>
       {variant === 'bar' ? (
         pts.map((v, i) => {

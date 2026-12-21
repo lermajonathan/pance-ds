@@ -58,6 +58,16 @@
     forced-color-adjust: none;
     background: Highlight;
   }
+  /* Charts keep their series colours inside the plot, on the chart surface; titles, legends text and axes
+     outside the plot follow the system. Meters and progress bars keep their fill. */
+  [data-pance-plot],
+  [role='meter'],
+  [role='progressbar'] {
+    forced-color-adjust: none;
+  }
+  [data-pance-plot='surface'] {
+    background: var(--pance-color-dataviz-surface);
+  }
   [role='switch'][disabled],
   [role='checkbox'][disabled],
   [role='radio'][disabled] {

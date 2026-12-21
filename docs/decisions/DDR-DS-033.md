@@ -14,11 +14,11 @@ In forced colours (Windows contrast themes, `forced-colors: active`) the browser
 2. **Switch:** an inset 1 px edge in `ButtonText`; the thumb keeps a system colour of its own (`forced-color-adjust: none`). On, the track takes `Highlight` and the thumb `HighlightText`.
 3. **Checkbox and radio:** checked and mixed checkboxes are filled with `Highlight`, with the mark in `HighlightText`. Radio and radio card dots carry `data-pance-mark` and keep `Highlight`.
 4. **Disabled** controls use `GrayText` for their edge.
-5. **Charts** keep their series colours inside the plot, with legend and axes in system colours (chosen by Jonathan on 21 Dec 2026). This is a later step of this record.
+5. **Charts** keep their series colours inside the plot (`data-pance-plot`, on the chart surface where the plot is a whole area), and titles, legend text and other text outside the plot follow the system (chosen by Jonathan on 21 Dec 2026). Legend swatches keep their colour. **Meters and progress bars** keep their track and fill.
 
 ## Tests (written first)
 
-- `tests/forced-colors.mjs` (Playwright with `forcedColors: 'active'`): tabs through six docs pages and fails when a focused control draws no outline, when a switch has no edge or thumb colour, or when a checked checkbox or radio keeps no colour of its own. It runs in CI after axe.
+- `tests/forced-colors.mjs` (Playwright with `forcedColors: 'active'`): tabs through six docs pages and fails when a focused control draws no outline, when a switch has no edge or thumb colour, when a checked checkbox or radio keeps no colour of its own, or when a chart plot, a ranked or diverging bar, a meter or a progress bar loses its colours. It runs in CI after axe.
 
 ## Consequences
 
