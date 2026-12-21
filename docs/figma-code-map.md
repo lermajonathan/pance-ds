@@ -49,6 +49,7 @@ Import everything from `@pance/react`. Each component lives on its own Figma pag
 | Drawer | `Drawer` | side, title |
 | Popover | `Popover` | title |
 | Menu, Menu item | `DropdownMenu` | items → `items` |
+| Command palette, Command item | `CommandPalette` | groups and items → `groups`; item icon, description and shortcut → `Icon`, `description`, `shortcut`; state (active, disabled) → interaction / `disabled`; loading → `loading` |
 | Tabs, Tab | `Tabs` | active tab → `value` |
 | Accordion item | `Accordion` | open state is interaction only |
 | Accordion | `Accordion` | the bordered, rounded container around the items |

@@ -70,6 +70,17 @@
     background: Highlight;
     color: HighlightText;
   }
+  /* Command palette: the active option is filled with the highlight, because its ring and fill are dropped. */
+  [data-pance-command] [role='option'][aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  [data-pance-command] [role='option'][aria-selected='true'] :is(svg, span, kbd) {
+    color: HighlightText;
+    background: transparent;
+    border-color: HighlightText;
+  }
   /* Radio and radio card: the dot keeps the highlight. */
   [aria-checked='true'] [data-pance-mark] {
     forced-color-adjust: none;

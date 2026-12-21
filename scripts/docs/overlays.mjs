@@ -56,6 +56,38 @@ export const overlays = {
     figma: '`Menu`, `Menu item`',
     example: `<DropdownMenu label="Row actions" trigger={<IconButton Icon={IconDots} label="More actions" />} items={[{ type: 'item', label: 'Rename' }, { type: 'item', label: 'Delete', danger: true }]} />`,
   },
+  CommandPalette: {
+    cat: 'Overlays',
+    summary: 'A dialog to search and act from the keyboard: titled groups of pages, items and commands.',
+    use: [
+      'Jumping to any page, record or setting in an app with many of them.',
+      'Running actions without hunting through menus; show their shortcuts so people learn them.',
+      'Recent items: pass them as the first group when the query is empty.',
+    ],
+    avoid: [
+      'Choosing a value in a form: use `Combobox` or `Select`.',
+      'The only way to reach something: every command must also be reachable without the palette.',
+      'Searching long content with snippets and filters: build a search page.',
+    ],
+    a11y: [
+      'A modal dialog with a WAI-ARIA combobox that controls a listbox. Each group is a `role="group"` named by its heading.',
+      'Focus stays in the field. ↑ ↓ Home End move the active option (`aria-activedescendant`), skipping disabled items; Enter runs it; Escape closes and focus returns to where it was.',
+      'The result count, an empty result and loading are announced in a polite status. Drawn keys are hidden and spoken by name, e.g. "Command Shift D".',
+      'In forced colours the active option takes Highlight; in high contrast the panel gets its 2 px edge.',
+      'Name the button that opens it with its shortcut: `useCommandShortcut()` gives the keys to draw and the `aria-keyshortcuts` value.',
+    ],
+    content: ['Write labels as the page name or a verb ("Switch to dark theme"). Put context in `description` and synonyms in `keywords`.'],
+    related: ['Combobox', 'DropdownMenu', 'Modal'],
+    tokens: 'modal',
+    figma: '`Command palette`, `Command item`',
+    props: {
+      open: 'Whether the palette is showing.',
+      groups: 'Titled groups of items, in the order they appear. Empty groups are hidden while filtering.',
+      placeholder: 'Placeholder of the search field. Defaults to the built-in search label.',
+      onQueryChange: 'Called on every keystroke, to fetch results from a server.',
+    },
+    example: `<CommandPalette open={open} onOpenChange={setOpen} label="Search the app" groups={[{ label: 'Go to', items: [{ id: 'settings', label: 'Settings', description: 'Account', Icon: IconGear, shortcut: ['⌘', ','], keywords: ['preferences'], onSelect: () => go('/settings') }] }]} />`,
+  },
   ConfirmDialog: {
     cat: 'Overlays',
     summary: 'A modal for decisions that are hard to undo, with optional type-to-confirm.',

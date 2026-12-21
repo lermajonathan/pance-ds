@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -50,6 +50,10 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(VisuallyHidden, null, 'Read by screen readers only'),
   h(PanceProvider, { labels: { skipToContent: 'Saltar al contenido' } }, h(SkipLink)),
   h(ThemeProvider, null, h(ThemeToggle, { showContrast: true })),
+  h(CommandPalette, { open: true, onOpenChange() {}, label: 'Search the docs', groups: [
+    { label: 'Pages', items: [{ id: 'forms', label: 'Forms', onSelect() {} }, { id: 'tables', label: 'Tables', description: 'Components', onSelect() {} }] },
+    { label: 'Actions', items: [{ id: 'dark', label: 'Dark theme', shortcut: ['⌘', '⇧', 'D'], onSelect() {} }] },
+  ] }),
 ))
 console.log(html)
 console.log('INIT:' + themeInitScript())
@@ -80,6 +84,19 @@ check('PanceProvider translates built-in strings', html.includes('aria-label="Ce
 check('SkipLink points at the main content and has a default name', html.includes('href="#content"') && html.includes('>Skip to content</a>'))
 check('SkipLink defaults to #main and takes a translated name', html.includes('href="#main"') && html.includes('>Saltar al contenido</a>'))
 check('VisuallyHidden keeps its text for screen readers', /<span class="[^"]*sr-only[^"]*">Read by screen readers only<\/span>/.test(html))
+// Start tags as attribute maps, so the CommandPalette checks do not depend on attribute order.
+const startTags = [...html.matchAll(/<([a-z]+)((?:\s+[a-zA-Z-]+(?:="[^"]*")?)*)\s*\/?>/g)]
+  .map(([, tag, attrs]) => ({ tag, ...Object.fromEntries([...attrs.matchAll(/([a-zA-Z-]+)(?:="([^"]*)")?/g)].map(([, k, v]) => [k, v ?? ''])) }))
+const byId = (id) => startTags.find((t) => id && t.id === id)
+const textAfterId = (id) => (id ? html.slice(html.indexOf(`id="${id}"`)).replace(/^[^>]*>/, '').split('<')[0] : '')
+const palette = startTags.find((t) => t.role === 'dialog' && t['aria-label'] === 'Search the docs')
+const combo = startTags.find((t) => t.role === 'combobox')
+const paletteGroup = startTags.slice(startTags.indexOf(combo)).find((t) => t.role === 'group' && t['aria-labelledby'])
+check('CommandPalette renders a named modal dialog', palette?.['aria-modal'] === 'true')
+check('CommandPalette search field is a combobox that controls a listbox', combo?.['aria-expanded'] === 'true' && byId(combo?.['aria-controls'])?.role === 'listbox')
+check('CommandPalette groups are named by their heading', textAfterId(paletteGroup?.['aria-labelledby']) === 'Pages')
+check('CommandPalette makes the first option active', byId(combo?.['aria-activedescendant'])?.role === 'option' && byId(combo?.['aria-activedescendant'])?.['aria-selected'] === 'true')
+check('CommandPalette speaks a shortcut by name and hides the drawn keys', html.includes('Command Shift D') && /aria-hidden="true"[^>]*>\s*<kbd/.test(html))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))
 
 // Stylesheets

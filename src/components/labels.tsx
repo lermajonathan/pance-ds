@@ -108,6 +108,16 @@ export type PanceLabels = {
   contrastMore: string
   /** SkipLink's default name. */
   skipToContent: string
+  /* Command palette */
+  /** CommandPalette's default name. */
+  commandPalette: string
+  /** Spoken result count, e.g. "3 results". */
+  commandResults: (count: number) => string
+  commandHintMove: string
+  commandHintSelect: string
+  commandHintClose: string
+  /** Names screen readers say for drawn keys, e.g. { '⌘': 'Command', '⇧': 'Shift' }. */
+  keyNames: Record<string, string>
 }
 
 export const defaultLabels: PanceLabels = {
@@ -194,6 +204,12 @@ export const defaultLabels: PanceLabels = {
   themeSystem: 'System',
   contrastMore: 'More contrast',
   skipToContent: 'Skip to content',
+  commandPalette: 'Command palette',
+  commandResults: (n) => (n === 1 ? '1 result' : `${n} results`),
+  commandHintMove: 'to move',
+  commandHintSelect: 'to choose',
+  commandHintClose: 'to close',
+  keyNames: { '⌘': 'Command', '⇧': 'Shift', '⌥': 'Option', '⌃': 'Control', Ctrl: 'Control', Alt: 'Alt', Shift: 'Shift', '↵': 'Enter', Esc: 'Escape', '↑': 'Up', '↓': 'Down' },
 }
 
 const LabelsContext = createContext<PanceLabels>(defaultLabels)
