@@ -33,7 +33,8 @@
     "test:visual": "node tests/visual.mjs",
     "test:visual:capture": "node tests/visual.mjs --update",
     "test:vendors": "node tests/vendors.mjs",
-    "test:highcontrast": "node tests/high-contrast.mjs"
+    "test:highcontrast": "node tests/high-contrast.mjs",
+    "test:forced": "node tests/forced-colors.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

@@ -1,0 +1,60 @@
+// Forced colours (Windows contrast themes, WCAG 1.4.11 and 2.4.7): with the author's colours, backgrounds and
+// shadows replaced by the system's, every focused control must still show its focus, and a switch must still be seen.
+// Run against a built preview:  pnpm build && pnpm preview --port 4173  then  node tests/forced-colors.mjs [baseUrl]
+import { chromium } from 'playwright'
+
+const BASE = process.argv[2] ?? 'http://localhost:4173/en'
+const PAGES = ['buttons', 'forms', 'selection', 'navigation', 'overlays', 'table']
+const TABS_PER_PAGE = 40
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {})
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' })
+const failures = []
+let checked = 0
+
+// What the focused element paints that survives forced colours: an outline (box-shadow is dropped).
+const focusPaint = () => page.evaluate(() => {
+  const a = document.activeElement
+  if (!a || a === document.body || !a.closest('main')) return null
+  const s = getComputedStyle(a)
+  return {
+    what: `${a.tagName.toLowerCase()}${a.getAttribute('role') ? `[role=${a.getAttribute('role')}]` : ''} "${(a.getAttribute('aria-label') ?? a.textContent ?? '').trim().slice(0, 30)}"`,
+    style: s.outlineStyle, width: parseFloat(s.outlineWidth),
+  }
+})
+
+for (const pg of PAGES) {
+  await page.goto(`${BASE}/${pg}`, { waitUntil: 'networkidle' })
+  await page.locator('main').first().evaluate((m) => { m.setAttribute('tabindex', '-1'); m.focus(); m.removeAttribute('tabindex') })
+  const seen = new Set()
+  for (let i = 0; i < TABS_PER_PAGE; i++) {
+    await page.keyboard.press('Tab')
+    const f = await focusPaint()
+    if (!f || seen.has(f.what)) continue
+    seen.add(f.what)
+    checked++
+    if (f.style === 'none' || !(f.width >= 2)) failures.push(`${pg}: ${f.what} has no visible focus in forced colours (outline ${f.style} ${f.width}px)`)
+  }
+
+  // A switch is drawn only with backgrounds; forced colours must still show its track and its thumb.
+  for (const sw of await page.locator('main [role="switch"]').all()) {
+    const r = await sw.evaluate((el) => {
+      const t = getComputedStyle(el), thumb = el.querySelector('span[aria-hidden="true"]')
+      const th = thumb ? getComputedStyle(thumb) : null
+      const edge = (t.outlineStyle !== 'none' && parseFloat(t.outlineWidth) > 0) || (t.borderStyle !== 'none' && parseFloat(t.borderTopWidth) > 0)
+      return { edge, thumb: th ? th.forcedColorAdjust === 'none' || (th.borderStyle !== 'none' && parseFloat(th.borderTopWidth) > 0) : false }
+    })
+    checked++
+    if (!r.edge) failures.push(`${pg}: a switch has no edge in forced colours, so its track disappears`)
+    if (!r.thumb) failures.push(`${pg}: a switch thumb has no colour of its own in forced colours, so it disappears`)
+    break
+  }
+}
+await browser.close()
+
+if (failures.length) {
+  console.error([...new Set(failures)].map((f) => `  ✗ ${f}`).join('\n'))
+  console.error(`\n${new Set(failures).size} failures in ${checked} checks`)
+  process.exit(1)
+}
+console.log(`forced colours ok (${checked} checks on ${PAGES.length} pages)`)
