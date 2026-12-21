@@ -36,7 +36,8 @@
     "test:highcontrast": "node tests/high-contrast.mjs",
     "test:contrastpage": "node tests/contrast-page.mjs",
     "test:forced": "node tests/forced-colors.mjs",
-    "test:focus": "node tests/focus-appearance.mjs"
+    "test:focus": "node tests/focus-appearance.mjs",
+    "test:edges": "node tests/high-contrast-edges.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
