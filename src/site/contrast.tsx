@@ -62,43 +62,46 @@ export function ContrastPage() {
         return (
           <section key={g} aria-labelledby={`contrast-${g}`} className="space-y-4">
             <h2 id={`contrast-${g}`} className="font-display text-xl font-bold tracking-tight text-ink">{group}</h2>
-            <Card className="overflow-x-auto">
-              <table className="w-full border-collapse text-start text-sm">
-                <caption className="sr-only">{t('contrast.caption', { group })}</caption>
-                <thead>
-                  <tr className="border-b border-line">
-                    <th scope="col" className="px-4 py-3 text-start font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">{t('contrast.col.pair')}</th>
-                    <th scope="col" className="px-4 py-3 text-start font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">{t('contrast.col.sample')}</th>
-                    {CONTRAST_MODES.map((m) => (
-                      <th key={m} scope="col" className="px-4 py-3 text-end font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">{t(`contrast.mode.${m}` as Key)}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {list.map((r) => (
-                    <tr key={`${r.fg}|${r.bg}`} className="border-b border-line-soft last:border-0">
-                      <th scope="row" className="px-4 py-2.5 text-start font-normal">
-                        <span dir="ltr" className="block font-mono text-xs text-ink">{r.fg}</span>
-                        <span dir="ltr" className="block font-mono text-xs text-ink-muted">{t('contrast.on')} {r.bg}</span>
-                      </th>
-                      <td className="px-4 py-2.5"><Sample row={r} /></td>
-                      {CONTRAST_MODES.map((m) => {
-                        const c = r.modes[m]
-                        return (
-                          <td key={m} className="whitespace-nowrap px-4 py-2.5 text-end">
-                            <span className={`inline-flex items-center gap-1.5 font-mono text-sm font-semibold tabular-nums ${c.pass ? 'text-ink' : 'text-danger-fg'}`}>
-                              {c.pass ? <IconCheck aria-hidden className="size-4 text-success-fg" /> : <IconAlert aria-hidden className="size-4" />}
-                              {ratio(c.ratio)}
-                              <VisuallyHidden>{c.pass ? t('contrast.pass') : t('contrast.fail')}</VisuallyHidden>
-                            </span>
-                            <span className="block text-xs text-ink-muted">{t('contrast.col.min', { min: minimum(c.min) })}</span>
-                          </td>
-                        )
-                      })}
+            <Card>
+              {/* A focusable, named region so keyboard users can scroll the table on narrow screens (WCAG 2.1.1). */}
+              <div tabIndex={0} role="region" aria-labelledby={`contrast-${g}`} className="pance-focus overflow-x-auto rounded-2xl">
+                <table className="w-full border-collapse text-start text-sm">
+                  <caption className="sr-only">{t('contrast.caption', { group })}</caption>
+                  <thead>
+                    <tr className="border-b border-line">
+                      <th scope="col" className="px-4 py-3 text-start font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">{t('contrast.col.pair')}</th>
+                      <th scope="col" className="px-4 py-3 text-start font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">{t('contrast.col.sample')}</th>
+                      {CONTRAST_MODES.map((m) => (
+                        <th key={m} scope="col" className="px-4 py-3 text-end font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">{t(`contrast.mode.${m}` as Key)}</th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {list.map((r) => (
+                      <tr key={`${r.fg}|${r.bg}`} className="border-b border-line-soft last:border-0">
+                        <th scope="row" className="px-4 py-2.5 text-start font-normal">
+                          <span dir="ltr" className="block font-mono text-xs text-ink">{r.fg}</span>
+                          <span dir="ltr" className="block font-mono text-xs text-ink-muted">{t('contrast.on')} {r.bg}</span>
+                        </th>
+                        <td className="px-4 py-2.5"><Sample row={r} /></td>
+                        {CONTRAST_MODES.map((m) => {
+                          const c = r.modes[m]
+                          return (
+                            <td key={m} className="whitespace-nowrap px-4 py-2.5 text-end">
+                              <span className={`inline-flex items-center gap-1.5 font-mono text-sm font-semibold tabular-nums ${c.pass ? 'text-ink' : 'text-danger-fg'}`}>
+                                {c.pass ? <IconCheck aria-hidden className="size-4 text-success-fg" /> : <IconAlert aria-hidden className="size-4" />}
+                                {ratio(c.ratio)}
+                                <VisuallyHidden>{c.pass ? t('contrast.pass') : t('contrast.fail')}</VisuallyHidden>
+                              </span>
+                              <span className="block text-xs text-ink-muted">{t('contrast.col.min', { min: minimum(c.min) })}</span>
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </Card>
           </section>
         )
