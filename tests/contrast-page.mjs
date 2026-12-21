@@ -14,10 +14,11 @@ const json = (f) => JSON.parse(read(`tokens/${f}.json`))
 let rows = []
 try {
   const mod = await import('../src/site/contrast-pairs.ts')
-  rows = mod.contrastRows({ primitives: json('primitives'), semantic: json('semantic'), components: json('components') })
+  const files = { primitives: json('primitives'), semantic: json('semantic'), components: json('components') }
+  rows = mod.contrastRows(files)
+  check(rows.length > 0 && rows.length === mod.createContrast(files).pairs.length, `the page must list every pair the contrast test checks (got ${rows.length})`)
   check(Array.isArray(mod.CONTRAST_MODES) && mod.CONTRAST_MODES.join() === 'light,dark,high-contrast,high-contrast-dark', 'CONTRAST_MODES must be light, dark, high-contrast, high-contrast-dark')
 } catch (e) { check(false, `src/site/contrast-pairs.ts cannot be imported: ${e.message.split('\n')[0]}`) }
-check(rows.length >= 200, `the page must list every pair the contrast test checks (got ${rows.length})`)
 check(/from '\.\.\/src\/site\/contrast-pairs\.ts'/.test(read('tests/contrast.mjs') ?? ''), 'tests/contrast.mjs must read its pairs from src/site/contrast-pairs.ts')
 const groups = new Set()
 for (const r of rows) {

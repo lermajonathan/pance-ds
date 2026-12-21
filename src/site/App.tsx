@@ -55,10 +55,11 @@ import { LangProvider, detectLang, isLang, useI18n, type Key } from '../i18n'
 import { LanguageSwitch } from './language-switch'
 import { HeaderSearch } from './header-search'
 import { NotificationsBell } from './notifications'
-import { GithubLogo, Gradient } from '@phosphor-icons/react'
+import { CircleHalf, GithubLogo, Gradient } from '@phosphor-icons/react'
 import { GradientsPage } from './gradients'
 import { GalleryPage } from './gallery'
 import { RtlPage } from './rtl'
+import { ContrastPage } from './contrast'
 import { DirSwitch } from './direction'
 import { LINKS, VERSION } from './version'
 
@@ -85,6 +86,7 @@ const NAV: Group[] = [
       { key: 'icons', labelKey: 'nav.icons', Icon: IconGripSquare, Page: IconsPage },
       { key: 'layout', labelKey: 'nav.layout', Icon: IconColumns, Page: LayoutPage },
       { key: 'rtl', labelKey: 'nav.rtl', Icon: IconGlobe, Page: RtlPage },
+      { key: 'contrast', labelKey: 'nav.contrast', Icon: CircleHalf, Page: ContrastPage },
     ],
   },
   {

@@ -10,6 +10,7 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - **`SkipLink`**: a link that stays hidden until the first Tab and jumps past the header to the main content (WCAG 2.4.1). It defaults to `#main`, shows on focus, and Enter moves focus to the target so the next Tab continues inside the main content. New string `skipToContent` in `PanceProvider` labels. The docs site uses it, and `tests/keyboard.mjs` checks the first Tab and the jump.
 - **`VisuallyHidden`**: text that screen readers announce and the screen does not show, for context the layout already gives visually.
 - **Docs: skip link on every page**: the first Tab on the docs site shows "Skip to content" ("Saltar al contenido" in Spanish), and the main content is the `main` landmark with `id="main"`.
+- **Docs: Contrast page** (DDR-DS-032): a new page under Foundations (EN/ES) with every colour pair Pance promises and its ratio in light, dark, high contrast and high contrast dark, grouped by intents, text, controls, charts, components, buttons and badges, with a live sample in the current mode. The page and `tests/contrast.mjs` read the pairs from one module, `src/site/contrast-pairs.ts`, so the page cannot drift from the test; `pnpm test:contrastpage` checks that and that the page is registered and translated.
 
 ## [1.6.0] - 2026-11-03
 

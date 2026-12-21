@@ -22,7 +22,8 @@ Pance has one theme in light and dark that meets WCAG 2.2 AA (text 4.5:1, contro
 
 - `tests/contrast.mjs`: the high-contrast modes, 7:1 and 4.5:1 (red before: 95 failing pairs in light, 53 in dark).
 - `tests/high-contrast.mjs`: the generated stylesheet has the four rules (by attribute and by system preference, in light and dark).
-- Later steps: `ThemeToggle` choice, the 2 px borders that keep the size, Figma variables and the docs page.
+- `tests/contrast-page.mjs`: the Contrast page under Foundations lists every pair with its ratio in the four modes, reads them from the same module as `tests/contrast.mjs` (`src/site/contrast-pairs.ts`), and is registered and translated.
+- Later steps: `ThemeToggle` choice, the 2 px borders that keep the size and Figma variables.
 
 ## Consequences
 
