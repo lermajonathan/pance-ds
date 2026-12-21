@@ -137,6 +137,7 @@ export function Button({
     <button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      data-pance-edge={variant === 'filled' || variant === 'outlined' ? '' : undefined}
       className={`${focus} relative inline-flex items-center justify-center font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-(--pance-button-disabled-opacity) ${
         stacked ? 'gap-(--pance-button-size-sm-gap)' : s.gap
       } ${SEV[severity][variant]} ${raised ? SEV[severity].raised : ''} ${geometry} ${inset} ${block ? 'w-full' : ''} ${className}`}

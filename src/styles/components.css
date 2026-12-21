@@ -87,3 +87,17 @@ input[type='range']::-moz-range-thumb {
   height: var(--pance-range-slider-thumb);
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
 }
+
+/* High contrast, option B (DDR-DS-032): surfaces and filled or outlined buttons carry data-pance-edge and get a
+   2 px edge in border.strong (10:1 or more on the page). It is an inset outline, so the component keeps its size
+   and nothing around it moves. The focus ring still draws outside it. */
+:root[data-contrast='more'] [data-pance-edge] {
+  outline: 2px solid var(--pance-color-border-strong);
+  outline-offset: -2px;
+}
+@media (prefers-contrast: more) {
+  :root:not([data-contrast]) [data-pance-edge] {
+    outline: 2px solid var(--pance-color-border-strong);
+    outline-offset: -2px;
+  }
+}

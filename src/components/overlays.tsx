@@ -108,6 +108,7 @@ export function Modal({
       <div
         ref={panel}
         role="dialog"
+        data-pance-edge=""
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
@@ -187,6 +188,7 @@ export function Drawer({
       <div
         ref={panel}
         role="dialog"
+        data-pance-edge=""
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
@@ -248,6 +250,7 @@ export function Popover({
           ref={panel}
           id={id}
           role="dialog"
+          data-pance-edge=""
           aria-labelledby={title ? titleId : undefined}
           tabIndex={-1}
           style={fit.dx ? { transform: `translateX(${fit.dx}px)` } : undefined}
@@ -338,6 +341,7 @@ export function DropdownMenu({
           ref={menuRef}
           id={menuId}
           role="menu"
+          data-pance-edge=""
           aria-label={label}
           onKeyDown={onMenuKey}
           style={fit.dx ? { transform: `translateX(${fit.dx}px)` } : undefined}

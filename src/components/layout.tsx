@@ -6,7 +6,7 @@ import { type Severity, TONE } from './shared'
 /* ── Card ──────────────────────────────────────────────────────────────── */
 export function Card({ className = '', children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={`rounded-2xl border border-line bg-surface shadow-card-rest ${className}`}>{children}</div>
+    <div data-pance-edge="" className={`rounded-2xl border border-line bg-surface shadow-card-rest ${className}`}>{children}</div>
   )
 }
 
@@ -99,7 +99,7 @@ export function Panel({
   const bodyId = useId()
   const t = TONE[iconSeverity]
   return (
-    <div className={`rounded-2xl border border-line bg-surface shadow-card-rest ${className}`}>
+    <div data-pance-edge="" className={`rounded-2xl border border-line bg-surface shadow-card-rest ${className}`}>
       <div className="flex items-center gap-3 rounded-t-2xl border-b border-line-soft px-5 py-4 bg-surface">
         {icon && (
           <span aria-hidden className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${t.bg} ${t.fg}`}>

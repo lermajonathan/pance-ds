@@ -16,14 +16,16 @@ Pance has one theme in light and dark that meets WCAG 2.2 AA (text 4.5:1, contro
 4. **Data colours:** two new primitive sets, `color.viz.categorical-hc` and `color.viz.categorical-hc-dark`, keep each slot's OKLCH hue and chroma and move only its lightness until it reaches 4.5:1 on white or on `slate-950`.
 5. **Gradients are flattened** to the surface-to-page base in high contrast; the glows are decoration and lowered the contrast of the text over them.
 6. **How it turns on:** `data-contrast="more"` on the root turns it on and `data-contrast="normal"` turns it off. With neither, the system's `prefers-contrast: more` decides. `ThemeToggle` offers the choice (later step of this record).
-7. **Borders (option B, chosen by Jonathan on 21 Dec 2026):** in high contrast, surfaces and buttons get a 2 px border at 10:1 or more, drawn without changing the size of the component (later step of this record).
+7. **Borders (option B, chosen by Jonathan on 21 Dec 2026):** in high contrast, surfaces and buttons get a 2 px border at 10:1 or more, drawn without changing the size of the component. Done as an inset outline (`outline: 2px solid border.strong; outline-offset: -2px`) on every element with `data-pance-edge`: `Card`, `Panel`, `Modal`, `Drawer`, `Popover`, `DropdownMenu`, and `Button` when filled or outlined. Text and link buttons have no surface and get none.
 
 ## Tests (written first)
 
 - `tests/contrast.mjs`: the high-contrast modes, 7:1 and 4.5:1 (red before: 95 failing pairs in light, 53 in dark).
 - `tests/high-contrast.mjs`: the generated stylesheet has the four rules (by attribute and by system preference, in light and dark).
 - `tests/contrast-page.mjs`: the Contrast page under Foundations lists every pair with its ratio in the four modes, reads them from the same module as `tests/contrast.mjs` (`src/site/contrast-pairs.ts`), and is registered and translated.
-- Later steps: `ThemeToggle` choice, the 2 px borders that keep the size and Figma variables.
+- `tests/high-contrast.mjs` also checks the edge rules in `components.css`, which components carry `data-pance-edge`, and that `border.strong` is 10:1 or more on the page and on surfaces in both high-contrast modes.
+- `tests/high-contrast-edges.mjs` (browser, CI): in light and dark, every edged surface and button draws no edge without high contrast, draws a 2 px inset edge at 10:1 with it, and keeps the same size.
+- Later steps: `ThemeToggle` choice and Figma variables.
 
 ## Consequences
 
