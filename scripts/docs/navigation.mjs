@@ -56,4 +56,29 @@ export const navigation = {
     figma: '`Nav menu item`',
     example: `<NavMenu label="Main" value={route} onChange={go} items={[{ key: 'home', label: 'Home', Icon: IconHome }]} />`,
   },
+  SkipLink: {
+    cat: 'Navigation',
+    summary: 'A link that stays hidden until the first Tab and jumps past the header to the main content.',
+    use: ['Once per page, as the first focusable element, pointing at the `main` landmark.'],
+    avoid: ['Several skip links in a row: one to the main content is enough for most pages.', 'Pointing it at an element that does not exist.'],
+    a11y: ['Bypasses repeated blocks (WCAG 2.4.1). Visible on focus, so sighted keyboard users see where they are (WCAG 2.4.7).', 'Enter moves focus to the target, so the next Tab continues inside the main content. Defaults to `#main`; the name comes from `labels.skipToContent`.'],
+    content: ['Keep the default name, "Skip to content", unless the target is not the main content.', 'It shows as a box with the focus ring and no underline: it appears on its own, only while focused, so nothing around it needs telling apart (chosen on 21 Dec 2026).'],
+    related: ['VisuallyHidden', 'NavMenu'],
+    tokens: null,
+    figma: '`Skip link`',
+    example: `<SkipLink />
+<header>…</header>
+<main id="main" tabIndex={-1}>…</main>`,
+  },
+  VisuallyHidden: {
+    cat: 'Layout',
+    summary: 'Text that screen readers announce and the screen does not show.',
+    use: ['Context the layout already gives visually, such as a table caption or the meaning of an icon next to a number.'],
+    avoid: ['Hiding content that sighted people need.', 'Naming a button: use `aria-label` on the button.'],
+    a11y: ['Stays in the accessibility tree and in the reading order, unlike `display: none` or `hidden`.'],
+    related: ['SkipLink'],
+    tokens: null,
+    figma: null,
+    example: `<p>12 <VisuallyHidden>new messages</VisuallyHidden></p>`,
+  },
 }

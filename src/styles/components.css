@@ -13,11 +13,83 @@
   --pance-dir: -1;
 }
 
-/* Fluid focus ring used across interactive elements */
+/* Fluid focus ring used across interactive elements. The transparent outline draws nothing here, but forced
+   colours drop the box-shadow and paint the outline in a system colour, so focus stays visible (DDR-DS-033). */
 .pance-focus:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   box-shadow: var(--pance-focus-ring);
   border-color: var(--pance-color-focus-inner);
+}
+/* For a scroll area that fills a clipped container (a table's scroll region): the ring is drawn inside,
+   where the container cannot clip it. */
+.pance-focus-inset:focus-visible {
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--pance-color-focus-inner);
+}
+
+/* Forced colours (Windows contrast themes): backgrounds and shadows are replaced by the system's, so the
+   pieces that only a fill or a shadow showed get a system colour of their own (DDR-DS-033). */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+  .pance-focus-inset:focus-visible {
+    outline-offset: -2px !important;
+  }
+  /* Switch: an inset edge for the track, a thumb in the text colour; on, the track takes the highlight. */
+  [role='switch'] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  [role='switch'] > span[aria-hidden] {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  [role='switch'][aria-checked='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
+  [role='switch'][aria-checked='true'] > span[aria-hidden] {
+    background: HighlightText;
+  }
+  /* Checked checkbox: filled with the highlight, its mark in the highlight's text colour. */
+  [role='checkbox']:is([aria-checked='true'], [aria-checked='mixed']) {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  /* Segmented control and tabs: the chosen segment or tab is filled with the highlight, because its own fill
+     or underline is dropped. */
+  [data-pance-segment][aria-checked='true'],
+  [role='tab'][aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  /* Radio and radio card: the dot keeps the highlight. */
+  [aria-checked='true'] [data-pance-mark] {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  /* Charts keep their series colours inside the plot, on the chart surface; titles, legends text and axes
+     outside the plot follow the system. Meters and progress bars keep their fill. */
+  [data-pance-plot],
+  [role='meter'],
+  [role='progressbar'] {
+    forced-color-adjust: none;
+  }
+  [data-pance-plot='surface'] {
+    background: var(--pance-color-dataviz-surface);
+  }
+  [role='switch'][disabled],
+  [role='checkbox'][disabled],
+  [role='radio'][disabled] {
+    outline-color: GrayText;
+  }
 }
 
 /* Range slider thumb — color driven by --thumb CSS variable set inline */
@@ -31,4 +103,18 @@ input[type='range']::-moz-range-thumb {
   width: var(--pance-range-slider-thumb);
   height: var(--pance-range-slider-thumb);
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+}
+
+/* High contrast, option B (DDR-DS-032): surfaces and filled or outlined buttons carry data-pance-edge and get a
+   2 px edge in border.strong (10:1 or more on the page). It is an inset outline, so the component keeps its size
+   and nothing around it moves. The focus ring still draws outside it. */
+:root[data-contrast='more'] [data-pance-edge] {
+  outline: 2px solid var(--pance-color-border-strong);
+  outline-offset: -2px;
+}
+@media (prefers-contrast: more) {
+  :root:not([data-contrast]) [data-pance-edge] {
+    outline: 2px solid var(--pance-color-border-strong);
+    outline-offset: -2px;
+  }
 }

@@ -16,12 +16,18 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: No file names the agent vendors
+        run: pnpm test:vendors
       - name: Build tokens
         run: pnpm tokens
       - name: Generated token files are up to date
         run: git diff --exit-code -- src/styles/tokens.css src/styles/theme.css src/tokens.ts tokens/dist docs/tokens.md || (echo "::error::Run 'pnpm tokens' and commit the generated files" && exit 1)
-      - name: Token contrast (WCAG 2.2, light + dark)
+      - name: Token contrast (WCAG 2.2, light + dark, high contrast at 7:1 and 4.5:1)
         run: pnpm test:contrast
+      - name: High-contrast rules in the generated stylesheet
+        run: pnpm test:highcontrast
+      - name: Contrast pairs page matches the contrast test
+        run: pnpm test:contrastpage
       - name: Components only use tokens
         run: pnpm lint:tokens
       - run: pnpm typecheck
@@ -55,6 +61,9 @@ jobs:
           pnpm test:keyboard http://localhost:4173/en
           pnpm test:axe http://localhost:4173/en
           pnpm test:axe http://localhost:4173/en --dir=rtl
+          pnpm test:forced http://localhost:4173/en
+          pnpm test:focus http://localhost:4173/en
+          pnpm test:edges http://localhost:4173/en
 
   # Visual regression without committed screenshots: build the previous commit (or the PR base),
   # screenshot it, build this commit and compare. Both run on the same machine, so fonts and

@@ -28,7 +28,7 @@ import {
   IconSun,
   type IconType as IconComp,
 } from '../icons'
-import { Badge, Button, PanceProvider, ThemeToggle, useTheme, type PanceLabels } from '../components'
+import { Badge, Button, PanceProvider, SkipLink, ThemeToggle, useTheme, type PanceLabels } from '../components'
 import {
   BadgesPage,
   ButtonsPage,
@@ -55,10 +55,11 @@ import { LangProvider, detectLang, isLang, useI18n, type Key } from '../i18n'
 import { LanguageSwitch } from './language-switch'
 import { HeaderSearch } from './header-search'
 import { NotificationsBell } from './notifications'
-import { GithubLogo, Gradient } from '@phosphor-icons/react'
+import { CircleHalf, GithubLogo, Gradient } from '@phosphor-icons/react'
 import { GradientsPage } from './gradients'
 import { GalleryPage } from './gallery'
 import { RtlPage } from './rtl'
+import { ContrastPage } from './contrast'
 import { DirSwitch } from './direction'
 import { LINKS, VERSION } from './version'
 
@@ -85,6 +86,7 @@ const NAV: Group[] = [
       { key: 'icons', labelKey: 'nav.icons', Icon: IconGripSquare, Page: IconsPage },
       { key: 'layout', labelKey: 'nav.layout', Icon: IconColumns, Page: LayoutPage },
       { key: 'rtl', labelKey: 'nav.rtl', Icon: IconGlobe, Page: RtlPage },
+      { key: 'contrast', labelKey: 'nav.contrast', Icon: CircleHalf, Page: ContrastPage },
     ],
   },
   {
@@ -226,6 +228,7 @@ function Shell() {
 
   return (
     <NavContext.Provider value={navigate}>
+      <SkipLink />
       <div className="flex min-h-[100dvh] bg-ground text-ink">
         {/* Mobile drawer backdrop */}
         {mobileOpen && (
@@ -278,7 +281,7 @@ function Shell() {
               </div>
             )}
             <div className="flex shrink-0 items-center gap-3">
-              <ThemeToggle className="hidden xl:inline-flex" />
+              <ThemeToggle showContrast className="hidden xl:inline-flex" />
               <span className="hidden lg:inline-flex xl:hidden"><MobileThemeButton /></span>
               <LanguageSwitch variant="header" />
               <DirSwitch className="hidden md:block" />
@@ -298,7 +301,7 @@ function Shell() {
               </a>
             </div>
           </header>
-          <main className={isHome ? 'flex-1 overflow-y-auto' : 'mx-auto w-full max-w-[1200px] flex-1 overflow-x-clip px-5 py-6 sm:px-8 sm:py-10'}>
+          <main id="main" tabIndex={-1} className={`outline-none ${isHome ? 'flex-1 overflow-y-auto' : 'mx-auto w-full max-w-[1200px] flex-1 overflow-x-clip px-5 py-6 sm:px-8 sm:py-10'}`}>
             <CurrentPage />
           </main>
         </div>
@@ -354,7 +357,7 @@ function SiteLabels({ children }: { children: ReactNode }) {
     nextMonth: t('ui.date.nextMonth'), chooseDate: t('ui.date.chooseDate'), chooseDateRange: t('ui.date.chooseRange'),
     today: t('ui.date.today'), clearDate: t('ui.date.clear'), rangeStart: t('ui.date.rangeStart'), rangeEnd: t('ui.date.rangeEnd'),
     calendarKeyboardHint: t('ui.date.keyboardHint'), rangeValue: (from: string, to: string) => t('ui.date.rangeValue', { from, to }),
-    opensInNewTab: t('ui.opensInNewTab'), theme: t('ui.theme'), themeLight: t('ui.theme.light'), themeDark: t('ui.theme.dark'), themeSystem: t('ui.theme.system'),
+    opensInNewTab: t('ui.opensInNewTab'), theme: t('ui.theme'), themeLight: t('ui.theme.light'), themeDark: t('ui.theme.dark'), themeSystem: t('ui.theme.system'), skipToContent: t('ui.skipToContent'), contrastMore: t('ui.contrastMore'),
   }), [t])
   return <PanceProvider labels={labels}>{children}</PanceProvider>
 }

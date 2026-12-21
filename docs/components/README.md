@@ -1,6 +1,6 @@
 # Components
 
-73 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+75 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -12,6 +12,7 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 | [`Card`](card.md) | A bordered surface with a resting shadow for grouping content. |
 | [`Divider`](divider.md) | A horizontal rule, optionally with a centred label. |
 | [`Panel`](panel.md) | A card with header, body, footer and optional collapse. |
+| [`VisuallyHidden`](visually-hidden.md) | Text that screen readers announce and the screen does not show. |
 
 ## Feedback
 
@@ -53,6 +54,7 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 |---|---|
 | [`Breadcrumb`](breadcrumb.md) | Shows where the current page sits in a hierarchy. |
 | [`NavMenu`](nav-menu.md) | A vertical app navigation with groups, badges and a collapsed icon-only mode. |
+| [`SkipLink`](skip-link.md) | A link that stays hidden until the first Tab and jumps past the header to the main content. |
 | [`Steps`](steps.md) | Shows progress through an ordered process. |
 | [`TabPanel`](tab-panel.md) | The content region linked to a tab. |
 | [`Tabs`](tabs.md) | Switches between related views of the same content without leaving the page. |
@@ -134,5 +136,5 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 
 | Component | Use it for |
 |---|---|
-| [`ThemeProvider`](theme-provider.md) | Chooses light, dark or system and sets `data-theme` on the document. |
-| [`ThemeToggle`](theme-toggle.md) | A Light / Dark / System radio group wired to `ThemeProvider`. |
+| [`ThemeProvider`](theme-provider.md) | Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`. |
+| [`ThemeToggle`](theme-toggle.md) | A Light / Dark / System radio group wired to `ThemeProvider`, with an optional More contrast switch. |

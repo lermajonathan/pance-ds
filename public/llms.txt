@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 73 components, 955 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 75 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -20,6 +20,7 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 - [Card](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/card.md): A bordered surface with a resting shadow for grouping content.
 - [Divider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/divider.md): A horizontal rule, optionally with a centred label.
 - [Panel](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/panel.md): A card with header, body, footer and optional collapse.
+- [VisuallyHidden](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/visually-hidden.md): Text that screen readers announce and the screen does not show.
 
 ## Feedback
 
@@ -53,6 +54,7 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 
 - [Breadcrumb](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/breadcrumb.md): Shows where the current page sits in a hierarchy.
 - [NavMenu](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/nav-menu.md): A vertical app navigation with groups, badges and a collapsed icon-only mode.
+- [SkipLink](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/skip-link.md): A link that stays hidden until the first Tab and jumps past the header to the main content.
 - [Steps](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/steps.md): Shows progress through an ordered process.
 - [TabPanel](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tab-panel.md): The content region linked to a tab.
 - [Tabs](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tabs.md): Switches between related views of the same content without leaving the page.
@@ -120,6 +122,6 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 
 ## Theme
 
-- [ThemeProvider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-provider.md): Chooses light, dark or system and sets `data-theme` on the document.
-- [ThemeToggle](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-toggle.md): A Light / Dark / System radio group wired to `ThemeProvider`.
+- [ThemeProvider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-provider.md): Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`.
+- [ThemeToggle](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-toggle.md): A Light / Dark / System radio group wired to `ThemeProvider`, with an optional More contrast switch.
 

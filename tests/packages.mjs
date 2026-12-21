@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -46,8 +46,13 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(ConfirmDialog, { open: true, onClose() {}, onConfirm() {}, title: 'Delete?', confirmLabel: 'Delete', requireText: 'checkout' }),
   h(DataTable, { caption: 'Events', columns: [{ key: 'name', header: 'Name' }, { key: 'region', header: 'Region' }], rows: [{ name: 'x', region: 'y' }], rowKey: (r) => r.name, rowLabel: (r) => r.name, renderExpanded: () => 'Detail', columnToggle: true }),
   h(RangeCalendar, { value: { start: '2026-10-05', end: '2026-10-08' }, onChange() {}, months: 2 }),
+  h(SkipLink, { href: '#content' }),
+  h(VisuallyHidden, null, 'Read by screen readers only'),
+  h(PanceProvider, { labels: { skipToContent: 'Saltar al contenido' } }, h(SkipLink)),
+  h(ThemeProvider, null, h(ThemeToggle, { showContrast: true })),
 ))
 console.log(html)
+console.log('INIT:' + themeInitScript())
 `)
 const html = sh('node render.mjs')
 check('components render on the server', html.includes('Create') && html.includes('role="tablist"'))
@@ -63,6 +68,8 @@ check('Spinner is a labelled status', html.includes('role="status"') && html.inc
 check('EmptyState renders a heading', html.includes('<h3') && html.includes('Nothing yet'))
 check('external Link is safe and announced', html.includes('rel="noopener noreferrer"') && html.includes('opens in a new tab'))
 check('ThemeToggle renders a radio group', html.includes('aria-label="Theme"') && html.includes('Dark') && html.includes('System'))
+check('ThemeToggle offers more contrast as a switch named by its visible text', /<span id="([^"]+)"[^>]*>More contrast<\/span>[\s\S]*?role="switch"[^>]*aria-labelledby="\1"/.test(html) || /role="switch"[^>]*aria-labelledby="([^"]+)"[\s\S]*?<span id="\1"[^>]*>More contrast<\/span>/.test(html))
+check('themeInitScript also restores the contrast choice before the first paint', /INIT:.*pance-contrast/.test(html) && /INIT:.*data-contrast/.test(html))
 check('themeInitScript is exported', /themeInitScript/.test(fs.readFileSync(path.join(tmp, 'node_modules/@pance/react/dist/index.js'), 'utf8')))
 check('ScatterChart is a focusable group with a table alternative', html.includes('Latency vs throughput') && html.includes('View as table'))
 check('Meter exposes role=meter with status text', html.includes('role="meter"') && html.includes('aria-valuetext="91% / 100%, Critical"'))
@@ -70,6 +77,9 @@ check('NotificationCenter bell announces unread count', html.includes('Notificat
 check('ConfirmDialog asks for the phrase', html.includes('Type checkout to confirm') && html.includes('disabled'))
 check('DataTable has expand and Columns controls', html.includes('Show details for x') && html.includes('>Columns<'))
 check('PanceProvider translates built-in strings', html.includes('aria-label="Cerrar"'))
+check('SkipLink points at the main content and has a default name', html.includes('href="#content"') && html.includes('>Skip to content</a>'))
+check('SkipLink defaults to #main and takes a translated name', html.includes('href="#main"') && html.includes('>Saltar al contenido</a>'))
+check('VisuallyHidden keeps its text for screen readers', /<span class="[^"]*sr-only[^"]*">Read by screen readers only<\/span>/.test(html))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))
 
 // Stylesheets

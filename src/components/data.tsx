@@ -78,7 +78,7 @@ export function Sparkline({
   const name = label ?? `${l.trend}: ${pts[0]} → ${pts[pts.length - 1]}`
   const flat = max === min
   return (
-    <svg role="img" aria-label={name} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={`shrink-0 overflow-visible ${box}`}>
+    <svg role="img" aria-label={name} data-pance-plot viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={`shrink-0 overflow-visible ${box}`}>
       <title>{name}</title>
       {variant === 'bar' ? (
         pts.map((v, i) => {
@@ -254,7 +254,7 @@ export function MetricCard({
           {breakdown.map((b, i) => (
             <li key={b.label} className="flex items-center gap-3">
               <span className="w-24 shrink-0 truncate text-xs text-ink-muted">{b.label}</span>
-              <span aria-hidden className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-ground">
+              <span aria-hidden data-pance-plot className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-ground">
                 <span className={`absolute inset-y-0 start-0 rounded-full ${SERIES_BG[i % SERIES_BG.length]}`} style={{ width: `${Math.max(0, Math.min(100, b.share))}%` }} />
               </span>
               <span className="min-w-12 shrink-0 text-end font-mono text-xs font-medium tabular-nums text-ink">{b.value}</span>

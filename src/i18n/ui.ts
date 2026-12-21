@@ -84,6 +84,8 @@ export const ui = define(
     'ui.theme.light': 'Light',
     'ui.theme.dark': 'Dark',
     'ui.theme.system': 'System',
+    'ui.skipToContent': 'Skip to content',
+    'ui.contrastMore': 'More contrast',
   },
   {
     'ui.search': 'Buscar…',
@@ -168,5 +170,7 @@ export const ui = define(
     'ui.theme.light': 'Claro',
     'ui.theme.dark': 'Oscuro',
     'ui.theme.system': 'Sistema',
+    'ui.skipToContent': 'Saltar al contenido',
+    'ui.contrastMore': 'Más contraste',
   },
 )

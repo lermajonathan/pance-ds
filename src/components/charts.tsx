@@ -83,7 +83,7 @@ const patternOf = (id: string, i: number) => (i % 4 === 0 ? undefined : `url(#${
 
 function Swatch({ i, kind }: { i: number; kind: 'line' | 'box' }) {
   return (
-    <svg aria-hidden width="20" height="12" viewBox="0 0 20 12" className="shrink-0">
+    <svg aria-hidden data-pance-plot width="20" height="12" viewBox="0 0 20 12" className="shrink-0">
       {kind === 'line' ? (
         <>
           <line x1="0" y1="6" x2="20" y2="6" className={SERIES_STROKE[i % 8]} strokeWidth="2" />
@@ -212,7 +212,7 @@ export function LineChart({ title, subtitle, labels, series, height = 260, forma
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={labels[active]} items={series.map((s, i) => ({ i, name: s.name, value: format(s.data[active]) }))} />}
     >
-      <div ref={ref} dir="ltr" className="relative w-full min-w-0" style={{ height }}>
+      <div ref={ref} dir="ltr" data-pance-plot="surface" className="relative w-full min-w-0" style={{ height }}>
         <svg width={w} height={height} className="absolute start-0 top-0" role="presentation" aria-hidden onMouseMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect()
           setActive(Math.max(0, Math.min(labels.length - 1, Math.round(((e.clientX - r.left - M.l) / plotW) * (labels.length - 1)))))
@@ -260,7 +260,7 @@ export function BarChart({ title, subtitle, labels, series, height = 260, format
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={labels[active]} items={[...series.map((s, i) => ({ i, name: s.name, value: format(s.data[active]) })), ...(mode === 'stacked' ? [{ i: 0, name: 'Total', value: format(totals[active]) }] : [])]} />}
     >
-      <div ref={ref} dir="ltr" className="relative w-full min-w-0" style={{ height }}>
+      <div ref={ref} dir="ltr" data-pance-plot="surface" className="relative w-full min-w-0" style={{ height }}>
         <svg width={w} height={height} className="absolute start-0 top-0" role="presentation" aria-hidden onMouseLeave={() => setActive(null)}>
           <Patterns id={pid} count={series.length} />
           <g transform={`translate(${M.l},${M.t})`}>
@@ -307,7 +307,7 @@ export function RankedBarChart({ title, subtitle, data, format = compact, unit }
         {data.map((d, i) => (
           <li key={d.label} onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)} className={`flex items-center gap-3 ${active === null || active === i ? '' : 'opacity-60'}`}>
             <span className="w-28 shrink-0 truncate text-xs text-(--pance-color-dataviz-ink-muted)">{d.label}</span>
-            <span aria-hidden className="h-5 flex-1 rounded-sm bg-(--pance-color-dataviz-grid)/50"><span className={`block h-full rounded-sm ${SERIES_BG[0]}`} style={{ width: `${(d.value / max) * 100}%` }} /></span>
+            <span aria-hidden data-pance-plot className="h-5 flex-1 rounded-sm bg-(--pance-color-dataviz-grid)/50"><span className={`block h-full rounded-sm ${SERIES_BG[0]}`} style={{ width: `${(d.value / max) * 100}%` }} /></span>
             <span className="w-14 shrink-0 text-end font-mono text-xs font-semibold tabular-nums">{format(d.value)}</span>
           </li>
         ))}
@@ -334,7 +334,7 @@ export function DivergingBarChart({ title, subtitle, data, format = compact }: {
           return (
             <li key={d.label} onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)} className={`grid grid-cols-[7rem_1fr_3.5rem] items-center gap-3 ${active === null || active === i ? '' : 'opacity-60'}`}>
               <span className="truncate text-xs text-(--pance-color-dataviz-ink-muted)">{d.label}</span>
-              <span aria-hidden dir="ltr" className="relative h-5">
+              <span aria-hidden dir="ltr" data-pance-plot className="relative h-5">
                 <span className="absolute inset-y-0 left-1/2 w-px bg-(--pance-color-dataviz-baseline)" />
                 <span className={`absolute inset-y-0 rounded-sm ${pos ? 'bg-(--pance-color-dataviz-positive) left-1/2' : 'bg-(--pance-color-dataviz-diverging-negative) right-1/2'}`} style={{ width: `${(Math.abs(d.value) / max) * 50}%` }} />
               </span>
@@ -368,7 +368,7 @@ export function Heatmap({ title, subtitle, rows, cols, data, format = compact }:
       status={pos && <Readout heading={`${rows[pos[0]]} · ${cols[pos[1]]}`} items={[{ i: 0, name: '', value: format(data[pos[0]][pos[1]]) }]} />}
     >
       <div>
-        <div dir="ltr" className="w-fit min-w-max">
+        <div dir="ltr" data-pance-plot="surface" className="w-fit min-w-max">
           <div className="flex ps-16">{cols.map((c) => <div key={c} className="w-6 shrink-0 text-center text-xs text-(--pance-color-dataviz-axis-label)">{c}</div>)}</div>
           {data.map((row, r) => (
             <div key={rows[r]} className="mt-0.5 flex items-center">
@@ -405,7 +405,7 @@ export function DonutChart({ title, subtitle, slices, format = compact, size = 1
       status={active !== null && <Readout heading={slices[active].label} items={[{ i: active, name: '', value: `${format(slices[active].value)} · ${Math.round((slices[active].value / total) * 100)}%` }]} />}
     >
       <div className="flex flex-wrap items-center gap-6">
-        <svg width={size} height={size} aria-hidden role="presentation" className="shrink-0 -rotate-90">
+        <svg width={size} height={size} aria-hidden role="presentation" data-pance-plot="surface" className="shrink-0 -rotate-90">
           {slices.map((s, i) => {
             const len = (s.value / total) * c, off = -acc
             acc += len
@@ -445,7 +445,7 @@ export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX 
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={points[active].label} items={[{ i: 0, name: xLabel, value: formatX(points[active].x) }, { i: 1, name: yLabel, value: formatY(points[active].y) }]} />}
     >
-      <div ref={ref} dir="ltr">
+      <div ref={ref} dir="ltr" data-pance-plot="surface">
         <svg width={width} height={height} aria-hidden role="presentation">
           <g transform={`translate(${M.l},${M.t})`}>
             {yTicks.map((t) => (

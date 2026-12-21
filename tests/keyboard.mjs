@@ -30,6 +30,37 @@ const active = () => page.evaluate(() => {
 
 await page.goto(`${BASE}/overlays`, { waitUntil: 'networkidle' })
 
+await test('SkipLink: the first Tab shows it, Enter moves focus to the main content', async () => {
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0) })
+  await page.locator('body').focus()
+  await page.keyboard.press('Tab')
+  const first = await active()
+  assert(first.tag === 'A' && /skip to content|saltar al contenido/i.test(first.text ?? ''), `first Tab reached ${first.tag} "${first.text}", not the skip link`)
+  const box = await page.evaluate(() => document.activeElement.getBoundingClientRect().width)
+  assert(box > 40, 'the skip link is not visible when focused')
+  await page.keyboard.press('Enter')
+  const target = await settled((a) => a.tag === 'MAIN')
+  assert(target.tag === 'MAIN', `Enter moved focus to ${target.tag}, not to main`)
+})
+
+
+await test('ThemeToggle: the More contrast switch sets data-contrast and remembers it', async () => {
+  const sw = page.getByRole('switch', { name: /more contrast|más contraste/i }).first()
+  await sw.focus()
+  const before = await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))
+  assert(before === null, `data-contrast is "${before}" before any choice; it should follow the system`)
+  const contrastAttr = () => page.evaluate(() => document.documentElement.getAttribute('data-contrast'))
+  await page.keyboard.press('Space')
+  assert((await settle(contrastAttr, 'more')) === 'more', 'Space did not turn more contrast on')
+  assert((await settle(() => sw.getAttribute('aria-checked'), 'true')) === 'true', 'the switch is not checked after turning more contrast on')
+  await page.keyboard.press('Space')
+  assert((await settle(contrastAttr, 'normal')) === 'normal', 'Space again did not set data-contrast="normal"')
+  assert((await settle(() => sw.getAttribute('aria-checked'), 'false')) === 'false', 'the switch is still checked after turning more contrast off')
+  await page.reload({ waitUntil: 'networkidle' })
+  assert((await settle(contrastAttr, 'normal')) === 'normal', 'the contrast choice was not remembered after a reload')
+  await page.evaluate(() => { localStorage.removeItem('pance-contrast'); document.documentElement.removeAttribute('data-contrast') })
+})
+
 await test('Modal: focus moves in, Tab is trapped, Escape closes and focus returns', async () => {
   const opener = page.locator('main button', { hasText: /delete|eliminar/i }).first()
   await opener.focus()

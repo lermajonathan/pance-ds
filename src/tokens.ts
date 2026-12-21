@@ -151,6 +151,26 @@ export const tokens = {
         "10": "#d7633c",
         "11": "#c2410c"
       },
+      "categorical-hc": {
+        "1": "#007f9f",
+        "2": "#cb4b0c",
+        "3": "#008654",
+        "4": "#ab6300",
+        "5": "#b8507a",
+        "6": "#008300",
+        "7": "#4a3aa7",
+        "8": "#d53b3c"
+      },
+      "categorical-hc-dark": {
+        "1": "#0891b2",
+        "2": "#eb6834",
+        "3": "#1baf7a",
+        "4": "#eda100",
+        "5": "#e87ba4",
+        "6": "#178c14",
+        "7": "#736adb",
+        "8": "#e34948"
+      },
       "status": {
         "good": {
           "solid": "#047857",
@@ -508,9 +528,9 @@ export const tokens = {
     "hover-lift": "0px 1px 2px 0px rgba(15,23,42,0.04), 0px 16px 32px -16px rgba(15,23,42,0.28)"
   },
   "focus": {
-    "ring": "0px 0px 0px 4px #cffafe, 0px 0px 0px 2px #0891b2",
-    "ring-danger": "0px 0px 0px 3px #fff1f2, 0px 0px 0px 1.5px #e11d48",
-    "ring-success": "0px 0px 0px 3px rgba(5,150,105,0.1), 0px 0px 0px 1.5px rgba(5,150,105,0.7)"
+    "ring": "0px 0px 0px 2px #0891b2, 0px 0px 0px 4px #cffafe",
+    "ring-danger": "0px 0px 0px 1.5px #e11d48, 0px 0px 0px 3px #fff1f2",
+    "ring-success": "0px 0px 0px 1.5px #047857, 0px 0px 0px 3px rgba(5,150,105,0.1)"
   },
   "typography": {
     "display": {

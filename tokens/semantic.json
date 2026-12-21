@@ -8,7 +8,9 @@
         "$description": "App background (`bg-ground`).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.950}"
+            "dark": "{color.slate.950}",
+            "high-contrast": "{color.white}",
+            "high-contrast-dark": "{color.slate.950}"
           }
         }
       },
@@ -17,7 +19,9 @@
         "$description": "Cards, panels, inputs (`bg-surface`).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.900}"
+            "dark": "{color.slate.900}",
+            "high-contrast": "{color.white}",
+            "high-contrast-dark": "{color.slate.950}"
           }
         }
       },
@@ -26,7 +30,9 @@
         "$description": "Recessed areas, wells, segmented tracks (`bg-canvas`).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.950}"
+            "dark": "{color.slate.950}",
+            "high-contrast": "{color.white}",
+            "high-contrast-dark": "{color.slate.950}"
           }
         }
       },
@@ -73,7 +79,9 @@
         "$description": "Primary text (`text-ink`). 17.9:1 on white.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.50}"
+            "dark": "{color.slate.50}",
+            "high-contrast": "{color.slate.950}",
+            "high-contrast-dark": "{color.white}"
           }
         }
       },
@@ -82,7 +90,9 @@
         "$description": "Secondary text, labels (`text-ink-soft`). 10.4:1 on white.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.300}"
+            "dark": "{color.slate.300}",
+            "high-contrast": "{color.slate.900}",
+            "high-contrast-dark": "{color.slate.100}"
           }
         }
       },
@@ -91,7 +101,9 @@
         "$description": "Captions, descriptions, meta (`text-ink-muted`). 6.9:1 on bg.page.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.400}"
+            "dark": "{color.slate.400}",
+            "high-contrast": "{color.slate.800}",
+            "high-contrast-dark": "{color.slate.200}"
           }
         }
       },
@@ -100,7 +112,9 @@
         "$description": "Placeholders and non-essential text, only on bg.surface (4.76:1).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.400}"
+            "dark": "{color.slate.400}",
+            "high-contrast": "{color.slate.700}",
+            "high-contrast-dark": "{color.slate.300}"
           }
         }
       },
@@ -127,7 +141,9 @@
         "$description": "Inline links. 5.36:1 on white.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}"
+            "dark": "{color.aqua.400}",
+            "high-contrast": "{color.aqua.800}",
+            "high-contrast-dark": "{color.aqua.300}"
           }
         }
       },
@@ -136,7 +152,9 @@
         "$description": "Eyebrows and brand-colored labels.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}"
+            "dark": "{color.aqua.400}",
+            "high-contrast": "{color.aqua.800}",
+            "high-contrast-dark": "{color.aqua.300}"
           }
         }
       }
@@ -147,7 +165,9 @@
         "$description": "Hairline rules, control borders (`border-line`).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.700}"
+            "dark": "{color.slate.700}",
+            "high-contrast": "{color.slate.700}",
+            "high-contrast-dark": "{color.slate.300}"
           }
         }
       },
@@ -156,7 +176,9 @@
         "$description": "Internal dividers (`border-line-soft`).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.800}"
+            "dark": "{color.slate.800}",
+            "high-contrast": "{color.slate.500}",
+            "high-contrast-dark": "{color.slate.500}"
           }
         }
       },
@@ -165,7 +187,9 @@
         "$description": "Control hover border.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.600}"
+            "dark": "{color.slate.600}",
+            "high-contrast": "{color.slate.800}",
+            "high-contrast-dark": "{color.slate.200}"
           }
         }
       },
@@ -174,7 +198,9 @@
         "$description": "Boundary of unchecked checkboxes and radios and the off switch track. ≥ 3:1 on surface and page (WCAG 1.4.11).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.400}"
+            "dark": "{color.slate.400}",
+            "high-contrast": "{color.slate.700}",
+            "high-contrast-dark": "{color.slate.300}"
           }
         }
       },
@@ -183,7 +209,9 @@
         "$description": "Focus ring inner line. 3.68:1 on white (non-text ≥ 3:1).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}"
+            "dark": "{color.aqua.400}",
+            "high-contrast": "{color.aqua.800}",
+            "high-contrast-dark": "{color.aqua.300}"
           }
         }
       },
@@ -204,21 +232,36 @@
           "$value": "{color.aqua.700}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.700}"
+              "dark": "{color.aqua.700}",
+              "high-contrast": "{color.aqua.800}",
+              "high-contrast-dark": "{color.aqua.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.aqua.800}"
+          "$value": "{color.aqua.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.aqua.900}",
+              "high-contrast-dark": "{color.aqua.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.aqua.900}"
+          "$value": "{color.aqua.900}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.aqua.950}",
+              "high-contrast-dark": "{color.aqua.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -234,7 +277,8 @@
           "$value": "{color.aqua.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.900}"
+              "dark": "{color.aqua.900}",
+              "high-contrast-dark": "{color.aqua.950}"
             }
           }
         },
@@ -242,7 +286,9 @@
           "$value": "{color.aqua.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.800}"
+              "dark": "{color.aqua.800}",
+              "high-contrast": "{color.aqua.700}",
+              "high-contrast-dark": "{color.aqua.300}"
             }
           }
         },
@@ -250,7 +296,9 @@
           "$value": "{color.aqua.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.700}"
+              "dark": "{color.aqua.700}",
+              "high-contrast": "{color.aqua.700}",
+              "high-contrast-dark": "{color.aqua.300}"
             }
           }
         },
@@ -259,7 +307,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.600}"
+              "dark": "{color.aqua.600}",
+              "high-contrast": "{color.aqua.800}",
+              "high-contrast-dark": "{color.aqua.200}"
             }
           }
         },
@@ -268,7 +318,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.400}"
+              "dark": "{color.aqua.400}",
+              "high-contrast": "{color.aqua.900}",
+              "high-contrast-dark": "{color.aqua.300}"
             }
           }
         },
@@ -276,7 +328,9 @@
           "$value": "{color.aqua.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.400}"
+              "dark": "{color.aqua.400}",
+              "high-contrast": "{color.aqua.700}",
+              "high-contrast-dark": "{color.aqua.300}"
             }
           }
         }
@@ -287,21 +341,36 @@
           "$value": "{color.slate.600}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.600}"
+              "dark": "{color.slate.600}",
+              "high-contrast": "{color.slate.700}",
+              "high-contrast-dark": "{color.slate.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.slate.700}"
+          "$value": "{color.slate.700}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.slate.800}",
+              "high-contrast-dark": "{color.slate.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.slate.800}"
+          "$value": "{color.slate.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.slate.900}",
+              "high-contrast-dark": "{color.slate.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -317,7 +386,8 @@
           "$value": "{color.slate.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.900}"
+              "dark": "{color.slate.900}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -325,7 +395,9 @@
           "$value": "{color.slate.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.800}"
+              "dark": "{color.slate.800}",
+              "high-contrast": "{color.slate.700}",
+              "high-contrast-dark": "{color.slate.300}"
             }
           }
         },
@@ -333,7 +405,9 @@
           "$value": "{color.slate.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.700}"
+              "dark": "{color.slate.700}",
+              "high-contrast": "{color.slate.700}",
+              "high-contrast-dark": "{color.slate.300}"
             }
           }
         },
@@ -342,7 +416,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.600}"
+              "dark": "{color.slate.600}",
+              "high-contrast": "{color.slate.800}",
+              "high-contrast-dark": "{color.slate.200}"
             }
           }
         },
@@ -351,7 +427,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.400}"
+              "dark": "{color.slate.400}",
+              "high-contrast": "{color.slate.800}",
+              "high-contrast-dark": "{color.slate.200}"
             }
           }
         },
@@ -359,7 +437,9 @@
           "$value": "{color.slate.400}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.slate.400}"
+              "dark": "{color.slate.400}",
+              "high-contrast": "{color.slate.700}",
+              "high-contrast-dark": "{color.slate.300}"
             }
           }
         }
@@ -370,21 +450,36 @@
           "$value": "{color.emerald.700}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.700}"
+              "dark": "{color.emerald.700}",
+              "high-contrast": "{color.emerald.800}",
+              "high-contrast-dark": "{color.emerald.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.emerald.800}"
+          "$value": "{color.emerald.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.emerald.900}",
+              "high-contrast-dark": "{color.emerald.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.emerald.900}"
+          "$value": "{color.emerald.900}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.emerald.950}",
+              "high-contrast-dark": "{color.emerald.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -400,7 +495,8 @@
           "$value": "{color.emerald.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.900}"
+              "dark": "{color.emerald.900}",
+              "high-contrast-dark": "{color.emerald.950}"
             }
           }
         },
@@ -408,7 +504,9 @@
           "$value": "{color.emerald.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.800}"
+              "dark": "{color.emerald.800}",
+              "high-contrast": "{color.emerald.700}",
+              "high-contrast-dark": "{color.emerald.300}"
             }
           }
         },
@@ -416,7 +514,9 @@
           "$value": "{color.emerald.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.700}"
+              "dark": "{color.emerald.700}",
+              "high-contrast": "{color.emerald.700}",
+              "high-contrast-dark": "{color.emerald.300}"
             }
           }
         },
@@ -425,7 +525,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.600}"
+              "dark": "{color.emerald.600}",
+              "high-contrast": "{color.emerald.800}",
+              "high-contrast-dark": "{color.emerald.200}"
             }
           }
         },
@@ -434,7 +536,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.400}"
+              "dark": "{color.emerald.400}",
+              "high-contrast": "{color.emerald.900}",
+              "high-contrast-dark": "{color.emerald.300}"
             }
           }
         },
@@ -442,7 +546,9 @@
           "$value": "{color.emerald.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.emerald.400}"
+              "dark": "{color.emerald.400}",
+              "high-contrast": "{color.emerald.700}",
+              "high-contrast-dark": "{color.emerald.300}"
             }
           }
         }
@@ -453,21 +559,36 @@
           "$value": "{color.sky.700}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.700}"
+              "dark": "{color.sky.700}",
+              "high-contrast": "{color.sky.800}",
+              "high-contrast-dark": "{color.sky.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.sky.800}"
+          "$value": "{color.sky.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.sky.900}",
+              "high-contrast-dark": "{color.sky.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.sky.900}"
+          "$value": "{color.sky.900}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.sky.950}",
+              "high-contrast-dark": "{color.sky.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -483,7 +604,8 @@
           "$value": "{color.sky.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.900}"
+              "dark": "{color.sky.900}",
+              "high-contrast-dark": "{color.sky.950}"
             }
           }
         },
@@ -491,7 +613,9 @@
           "$value": "{color.sky.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.800}"
+              "dark": "{color.sky.800}",
+              "high-contrast": "{color.sky.700}",
+              "high-contrast-dark": "{color.sky.300}"
             }
           }
         },
@@ -499,7 +623,9 @@
           "$value": "{color.sky.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.700}"
+              "dark": "{color.sky.700}",
+              "high-contrast": "{color.sky.700}",
+              "high-contrast-dark": "{color.sky.300}"
             }
           }
         },
@@ -508,7 +634,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.600}"
+              "dark": "{color.sky.600}",
+              "high-contrast": "{color.sky.800}",
+              "high-contrast-dark": "{color.sky.200}"
             }
           }
         },
@@ -517,7 +645,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.300}"
+              "dark": "{color.sky.300}",
+              "high-contrast": "{color.sky.900}",
+              "high-contrast-dark": "{color.sky.300}"
             }
           }
         },
@@ -525,7 +655,9 @@
           "$value": "{color.sky.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.sky.400}"
+              "dark": "{color.sky.400}",
+              "high-contrast": "{color.sky.700}",
+              "high-contrast-dark": "{color.sky.300}"
             }
           }
         }
@@ -536,21 +668,36 @@
           "$value": "{color.amber.700}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.700}"
+              "dark": "{color.amber.700}",
+              "high-contrast": "{color.amber.800}",
+              "high-contrast-dark": "{color.amber.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.amber.800}"
+          "$value": "{color.amber.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.amber.900}",
+              "high-contrast-dark": "{color.amber.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.amber.900}"
+          "$value": "{color.amber.900}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.amber.950}",
+              "high-contrast-dark": "{color.amber.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -566,7 +713,8 @@
           "$value": "{color.amber.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.900}"
+              "dark": "{color.amber.900}",
+              "high-contrast-dark": "{color.amber.950}"
             }
           }
         },
@@ -574,7 +722,9 @@
           "$value": "{color.amber.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.800}"
+              "dark": "{color.amber.800}",
+              "high-contrast": "{color.amber.700}",
+              "high-contrast-dark": "{color.amber.300}"
             }
           }
         },
@@ -582,7 +732,9 @@
           "$value": "{color.amber.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.700}"
+              "dark": "{color.amber.700}",
+              "high-contrast": "{color.amber.700}",
+              "high-contrast-dark": "{color.amber.300}"
             }
           }
         },
@@ -591,7 +743,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.600}"
+              "dark": "{color.amber.600}",
+              "high-contrast": "{color.amber.800}",
+              "high-contrast-dark": "{color.amber.200}"
             }
           }
         },
@@ -600,7 +754,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.400}"
+              "dark": "{color.amber.400}",
+              "high-contrast": "{color.amber.900}",
+              "high-contrast-dark": "{color.amber.300}"
             }
           }
         },
@@ -608,7 +764,9 @@
           "$value": "{color.amber.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.amber.400}"
+              "dark": "{color.amber.400}",
+              "high-contrast": "{color.amber.700}",
+              "high-contrast-dark": "{color.amber.300}"
             }
           }
         }
@@ -619,21 +777,36 @@
           "$value": "{color.violet.600}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.600}"
+              "dark": "{color.violet.600}",
+              "high-contrast": "{color.violet.800}",
+              "high-contrast-dark": "{color.violet.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.violet.700}"
+          "$value": "{color.violet.700}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.violet.900}",
+              "high-contrast-dark": "{color.violet.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.violet.800}"
+          "$value": "{color.violet.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.violet.950}",
+              "high-contrast-dark": "{color.violet.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -649,7 +822,8 @@
           "$value": "{color.violet.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.900}"
+              "dark": "{color.violet.900}",
+              "high-contrast-dark": "{color.violet.950}"
             }
           }
         },
@@ -657,7 +831,9 @@
           "$value": "{color.violet.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.800}"
+              "dark": "{color.violet.800}",
+              "high-contrast": "{color.violet.700}",
+              "high-contrast-dark": "{color.violet.300}"
             }
           }
         },
@@ -665,7 +841,9 @@
           "$value": "{color.violet.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.700}"
+              "dark": "{color.violet.700}",
+              "high-contrast": "{color.violet.700}",
+              "high-contrast-dark": "{color.violet.300}"
             }
           }
         },
@@ -674,7 +852,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.600}"
+              "dark": "{color.violet.600}",
+              "high-contrast": "{color.violet.800}",
+              "high-contrast-dark": "{color.violet.200}"
             }
           }
         },
@@ -683,7 +863,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.300}"
+              "dark": "{color.violet.300}",
+              "high-contrast": "{color.violet.900}",
+              "high-contrast-dark": "{color.violet.300}"
             }
           }
         },
@@ -691,7 +873,9 @@
           "$value": "{color.violet.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.violet.400}"
+              "dark": "{color.violet.400}",
+              "high-contrast": "{color.violet.700}",
+              "high-contrast-dark": "{color.violet.300}"
             }
           }
         }
@@ -702,21 +886,36 @@
           "$value": "{color.rose.600}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.600}"
+              "dark": "{color.rose.600}",
+              "high-contrast": "{color.rose.800}",
+              "high-contrast-dark": "{color.rose.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.rose.700}"
+          "$value": "{color.rose.700}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.rose.900}",
+              "high-contrast-dark": "{color.rose.200}"
+            }
+          }
         },
         "solid-active": {
-          "$value": "{color.rose.800}"
+          "$value": "{color.rose.800}",
+          "$extensions": {
+            "pance.modes": {
+              "high-contrast": "{color.rose.950}",
+              "high-contrast-dark": "{color.rose.100}"
+            }
+          }
         },
         "on-solid": {
           "$value": "{color.white}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.white}"
+              "dark": "{color.white}",
+              "high-contrast-dark": "{color.slate.950}"
             }
           }
         },
@@ -732,7 +931,8 @@
           "$value": "{color.rose.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.900}"
+              "dark": "{color.rose.900}",
+              "high-contrast-dark": "{color.rose.950}"
             }
           }
         },
@@ -740,7 +940,9 @@
           "$value": "{color.rose.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.800}"
+              "dark": "{color.rose.800}",
+              "high-contrast": "{color.rose.700}",
+              "high-contrast-dark": "{color.rose.300}"
             }
           }
         },
@@ -748,7 +950,9 @@
           "$value": "{color.rose.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.700}"
+              "dark": "{color.rose.700}",
+              "high-contrast": "{color.rose.700}",
+              "high-contrast-dark": "{color.rose.300}"
             }
           }
         },
@@ -757,7 +961,9 @@
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.600}"
+              "dark": "{color.rose.600}",
+              "high-contrast": "{color.rose.800}",
+              "high-contrast-dark": "{color.rose.200}"
             }
           }
         },
@@ -766,7 +972,9 @@
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.300}"
+              "dark": "{color.rose.300}",
+              "high-contrast": "{color.rose.900}",
+              "high-contrast-dark": "{color.rose.300}"
             }
           }
         },
@@ -774,7 +982,9 @@
           "$value": "{color.rose.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.rose.400}"
+              "dark": "{color.rose.400}",
+              "high-contrast": "{color.rose.700}",
+              "high-contrast-dark": "{color.rose.300}"
             }
           }
         }
@@ -917,10 +1127,12 @@
       },
       "inner": {
         "$value": "{color.aqua.600}",
-        "$description": "Inner 2px ring. 3.68:1 on white.",
+        "$description": "Focus ring line, drawn on top of the halo. 3.68:1 on white (non-text ≥ 3:1); 4.5:1 or more in high contrast.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}"
+            "dark": "{color.aqua.400}",
+            "high-contrast": "{color.aqua.800}",
+            "high-contrast-dark": "{color.aqua.300}"
           }
         }
       }
@@ -939,7 +1151,9 @@
         "$value": "{color.white}",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.900}"
+            "dark": "{color.slate.900}",
+            "high-contrast": "{color.white}",
+            "high-contrast-dark": "{color.slate.950}"
           }
         }
       },
@@ -947,7 +1161,9 @@
         "$value": "{color.slate.200}",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.700}"
+            "dark": "{color.slate.700}",
+            "high-contrast": "{color.slate.300}",
+            "high-contrast-dark": "{color.slate.700}"
           }
         }
       },
@@ -956,7 +1172,9 @@
         "$description": "Axis lines and ticks only — never text.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.600}"
+            "dark": "{color.slate.600}",
+            "high-contrast": "{color.slate.600}",
+            "high-contrast-dark": "{color.slate.400}"
           }
         }
       },
@@ -965,7 +1183,9 @@
         "$description": "Tick labels and legends. 4.76:1 on white.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.400}"
+            "dark": "{color.slate.400}",
+            "high-contrast": "{color.slate.700}",
+            "high-contrast-dark": "{color.slate.300}"
           }
         }
       },
@@ -981,7 +1201,9 @@
         "$value": "{color.slate.900}",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.50}"
+            "dark": "{color.slate.50}",
+            "high-contrast": "{color.slate.950}",
+            "high-contrast-dark": "{color.white}"
           }
         }
       },
@@ -989,7 +1211,9 @@
         "$value": "{color.slate.600}",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.slate.400}"
+            "dark": "{color.slate.400}",
+            "high-contrast": "{color.slate.800}",
+            "high-contrast-dark": "{color.slate.200}"
           }
         }
       },
@@ -1015,7 +1239,9 @@
           "$value": "{color.viz.categorical.1}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical.1}"
+              "dark": "{color.viz.categorical.1}",
+              "high-contrast": "{color.viz.categorical-hc.1}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.1}"
             }
           }
         },
@@ -1023,7 +1249,9 @@
           "$value": "{color.viz.categorical.2}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical-dark.2}"
+              "dark": "{color.viz.categorical-dark.2}",
+              "high-contrast": "{color.viz.categorical-hc.2}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.2}"
             }
           }
         },
@@ -1031,7 +1259,9 @@
           "$value": "{color.viz.categorical-light.3}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical.3}"
+              "dark": "{color.viz.categorical.3}",
+              "high-contrast": "{color.viz.categorical-hc.3}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.3}"
             }
           }
         },
@@ -1039,7 +1269,9 @@
           "$value": "{color.viz.categorical-light.4}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical-dark.4}"
+              "dark": "{color.viz.categorical-dark.4}",
+              "high-contrast": "{color.viz.categorical-hc.4}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.4}"
             }
           }
         },
@@ -1047,7 +1279,9 @@
           "$value": "{color.viz.categorical-light.5}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical-dark.5}"
+              "dark": "{color.viz.categorical-dark.5}",
+              "high-contrast": "{color.viz.categorical-hc.5}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.5}"
             }
           }
         },
@@ -1055,7 +1289,9 @@
           "$value": "{color.viz.categorical.6}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical.6}"
+              "dark": "{color.viz.categorical.6}",
+              "high-contrast": "{color.viz.categorical-hc.6}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.6}"
             }
           }
         },
@@ -1063,7 +1299,9 @@
           "$value": "{color.viz.categorical.7}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical-dark.7}"
+              "dark": "{color.viz.categorical-dark.7}",
+              "high-contrast": "{color.viz.categorical-hc.7}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.7}"
             }
           }
         },
@@ -1071,7 +1309,9 @@
           "$value": "{color.viz.categorical.8}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.viz.categorical.8}"
+              "dark": "{color.viz.categorical.8}",
+              "high-contrast": "{color.viz.categorical-hc.8}",
+              "high-contrast-dark": "{color.viz.categorical-hc-dark.8}"
             }
           }
         }
@@ -1081,7 +1321,9 @@
         "$description": "Bars below the baseline in a diverging bar chart: the orange pole of the diverging ramp. Not a status colour, so it never means bad; pair with a sign or label (DDR-DS-027).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.viz.diverging.11}"
+            "dark": "{color.viz.diverging.11}",
+            "high-contrast": "{color.viz.categorical-hc.2}",
+            "high-contrast-dark": "{color.viz.categorical-hc-dark.2}"
           }
         }
       },
@@ -1320,60 +1562,62 @@
     "ring": {
       "$value": [
         {
-          "color": "{color.focus.ring}",
-          "offsetX": "0px",
-          "offsetY": "0px",
-          "blur": "0px",
-          "spread": "4px"
-        },
-        {
           "color": "{color.focus.inner}",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "2px"
+        },
+        {
+          "color": "{color.focus.ring}",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "4px"
         }
       ],
       "$type": "shadow",
-      "$description": "Applied via the `.pance-focus` class on :focus-visible. 2px inner line at 3.68:1 + 4px halo."
+      "$description": "Applied via the `.pance-focus` class on :focus-visible. A 2px line in color.focus.inner, drawn on top, and a 4px halo behind it."
     },
     "ring-danger": {
       "$value": [
+        {
+          "color": "{color.intent.danger.solid}",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1.5px"
+        },
         {
           "color": "{color.rose.50}",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "3px"
-        },
+        }
+      ],
+      "$type": "shadow",
+      "$description": "Focus on a field in error: a 1.5px line in the danger solid colour on top of a soft halo."
+    },
+    "ring-success": {
+      "$value": [
         {
-          "color": "{color.rose.600}",
+          "color": "{color.intent.success.solid}",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "1.5px"
-        }
-      ],
-      "$type": "shadow"
-    },
-    "ring-success": {
-      "$value": [
+        },
         {
           "color": "rgba(5,150,105,0.1)",
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
           "spread": "3px"
-        },
-        {
-          "color": "rgba(5,150,105,0.7)",
-          "offsetX": "0px",
-          "offsetY": "0px",
-          "blur": "0px",
-          "spread": "1.5px"
         }
       ],
-      "$type": "shadow"
+      "$type": "shadow",
+      "$description": "Focus on a field marked valid: a 1.5px line in the success solid colour on top of a soft halo."
     }
   },
   "typography": {
@@ -1703,6 +1947,38 @@
                 }
               ]
             }
+          ],
+          "high-contrast": [
+            {
+              "type": "linear",
+              "angle": "to bottom",
+              "stops": [
+                {
+                  "color": "{color.bg.surface}",
+                  "position": "0%"
+                },
+                {
+                  "color": "{color.bg.page}",
+                  "position": "100%"
+                }
+              ]
+            }
+          ],
+          "high-contrast-dark": [
+            {
+              "type": "linear",
+              "angle": "to bottom",
+              "stops": [
+                {
+                  "color": "{color.bg.surface}",
+                  "position": "0%"
+                },
+                {
+                  "color": "{color.bg.page}",
+                  "position": "100%"
+                }
+              ]
+            }
           ]
         }
       }
@@ -1724,7 +2000,43 @@
           ]
         }
       ],
-      "$description": "Quiet fill for a highlighted card or panel (`bg-gradient-surface-soft`). It reads semantic tokens, so it follows the theme on its own; body text on it uses `fg.default`."
+      "$description": "Quiet fill for a highlighted card or panel (`bg-gradient-surface-soft`). It reads semantic tokens, so it follows the theme on its own; body text on it uses `fg.default`.",
+      "$extensions": {
+        "pance.modes": {
+          "high-contrast": [
+            {
+              "type": "linear",
+              "angle": "to bottom",
+              "stops": [
+                {
+                  "color": "{color.bg.surface}",
+                  "position": "0%"
+                },
+                {
+                  "color": "{color.bg.page}",
+                  "position": "100%"
+                }
+              ]
+            }
+          ],
+          "high-contrast-dark": [
+            {
+              "type": "linear",
+              "angle": "to bottom",
+              "stops": [
+                {
+                  "color": "{color.bg.surface}",
+                  "position": "0%"
+                },
+                {
+                  "color": "{color.bg.page}",
+                  "position": "100%"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "fade": {
       "$value": [
