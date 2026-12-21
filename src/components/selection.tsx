@@ -208,6 +208,7 @@ export function Radio({
       >
         <span
           aria-hidden
+          data-pance-mark
           className={`pointer-events-none rounded-full transition-transform duration-200 ${s.inner} ${checked ? (error ? 'bg-danger scale-100' : 'bg-(--pance-radio-color-checked) scale-100') : 'scale-0 bg-(--pance-radio-color-checked)'}`}
         />
       </button>
@@ -325,7 +326,7 @@ export function RadioCard({
         <div className="flex shrink-0 items-center gap-2">
           {badge && <span className="rounded-full bg-primary-soft-hover px-2 py-0.5 font-mono text-10 font-semibold text-primary-fg">{badge}</span>}
           <span className={`grid h-5 w-5 place-items-center rounded-full border transition-colors ${checked ? 'border-primary-solid' : 'border-secondary-border-strong'}`}>
-            <span className={`h-2.5 w-2.5 rounded-full bg-primary-solid transition-transform duration-200 ${checked ? 'scale-100' : 'scale-0'}`} />
+            <span data-pance-mark aria-hidden className={`h-2.5 w-2.5 rounded-full bg-primary-solid transition-transform duration-200 ${checked ? 'scale-100' : 'scale-0'}`} />
           </span>
         </div>
       </div>

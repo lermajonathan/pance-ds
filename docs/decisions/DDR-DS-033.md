@@ -1,0 +1,25 @@
+# DDR-DS-033: Forced colours keep focus and state visible
+
+- **Status:** Proposed
+- **Date:** 2026-12-21
+- **Owner:** Design (Jonathan Lerma)
+
+## Context
+
+In forced colours (Windows contrast themes, `forced-colors: active`) the browser replaces author colours with the user's system colours and drops backgrounds and box-shadows. Pance draws its focus ring as a box-shadow with `outline: none`, so focus disappears. The switch is drawn only with backgrounds, so it disappears entirely, and a checked checkbox or radio is told apart only by its fill. The State of Design Systems 2026 audit found rules for forced colours in 24 of the 40 systems (GOV.UK, Primer, Carbon, Fluent 2, Atlassian and others); Pance had none.
+
+## Decision
+
+1. **Focus:** `.pance-focus` keeps its ring and adds a 2 px transparent outline with a 2 px offset, the technique GOV.UK uses: it paints nothing in normal colours and turns into a system colour in forced colours. Under `forced-colors: active` every `:focus-visible` element gets a 2 px `Highlight` outline, which also covers inner inputs that set `outline-none`.
+2. **Switch:** an inset 1 px edge in `ButtonText`; the thumb keeps a system colour of its own (`forced-color-adjust: none`). On, the track takes `Highlight` and the thumb `HighlightText`.
+3. **Checkbox and radio:** checked and mixed checkboxes are filled with `Highlight`, with the mark in `HighlightText`. Radio and radio card dots carry `data-pance-mark` and keep `Highlight`.
+4. **Disabled** controls use `GrayText` for their edge.
+5. **Charts** keep their series colours inside the plot, with legend and axes in system colours (chosen by Jonathan on 21 Dec 2026). This is a later step of this record.
+
+## Tests (written first)
+
+- `tests/forced-colors.mjs` (Playwright with `forcedColors: 'active'`): tabs through six docs pages and fails when a focused control draws no outline, when a switch has no edge or thumb colour, or when a checked checkbox or radio keeps no colour of its own. It runs in CI after axe.
+
+## Consequences
+
+Patch-level visual change: none in normal colours (the outline is transparent). In forced colours, focus, switches and checked controls become visible. All CSS sits in one `@media (forced-colors: active)` block in `components.css`.
