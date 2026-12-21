@@ -3,7 +3,7 @@
 //   node tests/contrast.mjs            → light is blocking (exit 1 on failure), dark is reported
 //   node tests/contrast.mjs --strict   → dark is blocking too
 import fs from 'node:fs'
-import { CONTRAST_MODES, TEXT, isHigh, minimumFor, createContrast } from '../src/site/contrast-pairs.ts'
+import { CONTRAST_MODES, TEXT, UI, isHigh, minimumFor, createContrast } from '../src/site/contrast-pairs.ts'
 
 const STRICT = process.argv.includes('--strict')
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../tokens/${f}.json`, import.meta.url), 'utf8'))
@@ -107,6 +107,32 @@ const statusChecks = (mode) => {
   return out
 }
 
+/* ── Focus rings as drawn (WCAG 1.4.11, 2.4.7) ──
+   A box-shadow list paints its first layer on top. The thin line is what carries the contrast, so it must come
+   first and sit on top of the wider halo; otherwise the halo covers it and only a pale glow is left. Each line must
+   reach 3:1 on the page and on surfaces (4.5:1 in high contrast). */
+const FOCUS_RINGS = ['focus.ring', 'focus.ring-danger', 'focus.ring-success']
+const spreadPx = (l) => parseFloat(l.spread)
+const focusRingChecks = (mode) => {
+  const out = []
+  for (const name of FOCUS_RINGS) {
+    const layers = modeValue(tokens.get(name), mode)
+    const top = layers[0]
+    out.push({ ok: layers.every((l) => spreadPx(l) >= spreadPx(top)), what: `${name}: the thin line is the first layer, painted on top of the halo` })
+    const m = String(top.color).match(/^\{([^}]+)\}$/)
+    const line = parse(m ? resolve(m[1], mode) : top.color)
+    for (const bgPath of ['color.bg.page', 'color.bg.surface']) {
+      const bg = parse(resolve(bgPath, mode))
+      const fg = over(line, bg)
+      const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x)
+      const r = (hi + 0.05) / (lo + 0.05)
+      const min = minimumFor(UI, mode)
+      out.push({ ok: r + 1e-9 >= min, what: `${name} line on ${bgPath} is ${r.toFixed(2)}:1 (needs ${min}:1)` })
+    }
+  }
+  return out
+}
+
 /* ── Run ── */
 let blocking = 0
 const report = {}
@@ -125,7 +151,9 @@ for (const mode of Object.keys(MODES)) {
   for (const d of diverging) if (!d.ok) fails.push({ what: d.what, r: 0, min: 0, fg: '', bg: 'diverging', band: true })
   const status = statusChecks(mode)
   for (const c of status) if (!c.ok) fails.push({ what: c.what, r: 0, min: 0, fg: '', bg: 'status', band: true })
-  const total = pairs.length + gc.length + bands.length + diverging.length + status.length
+  const rings = focusRingChecks(mode)
+  for (const c of rings) if (!c.ok) fails.push({ what: c.what, r: 0, min: 0, fg: '', bg: 'focus ring', band: true })
+  const total = pairs.length + gc.length + bands.length + diverging.length + status.length + rings.length
   report[mode] = fails
   const blocks = mode === 'light' || isHigh(mode) || STRICT
   if (blocks) blocking += fails.length
