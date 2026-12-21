@@ -13,10 +13,14 @@ const measure = (page) => page.evaluate(() => {
   const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
   const rgb = (c) => (c.match(/[\d.]+/g) ?? []).map(Number)
   const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
-  const pageBg = rgb(getComputedStyle(document.body).backgroundColor)
+  const probe = document.createElement('div')
+  probe.style.background = 'var(--pance-color-bg-page)'
+  document.body.append(probe)
+  const pageBg = rgb(getComputedStyle(probe).backgroundColor)
+  probe.remove()
   return [...document.querySelectorAll('main [data-pance-edge]')].slice(0, 40).map((el) => {
     const r = el.getBoundingClientRect(), s = getComputedStyle(el)
-    const [a, b] = [lum(rgb(s.outlineColor)), lum(pageBg.length >= 3 ? pageBg : [255, 255, 255])].sort((x, y) => y - x)
+    const [a, b] = [lum(rgb(s.outlineColor)), lum(pageBg)].sort((x, y) => y - x)
     return {
       what: `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 24)}"`,
       w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100,
