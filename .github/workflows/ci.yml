@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: No file names the agent vendors
+        run: pnpm test:vendors
       - name: Build tokens
         run: pnpm tokens
       - name: Generated token files are up to date

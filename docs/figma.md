@@ -215,5 +215,5 @@ Where a component already used `state` for something else, that property was ren
 1. Edit `tokens/*.json` and run `pnpm tokens`.
 2. Push the change to Figma with one of these options:
    - **Tokens Studio** for Figma, pointed at `tokens/` (DTCG format; dark values live in `$extensions.pance.modes.dark`).
-   - **Claude with the Figma connector**: ask it to "sync the Pance tokens to Figma". The sync updates variables by name, so bindings never break.
+   - **An AI agent with the Figma MCP server**: ask it to "sync the Pance tokens to Figma". The sync updates variables by name, so bindings never break.
 3. Never edit a variable value directly in Figma. Change it in the JSON, or the next sync overwrites it.

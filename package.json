@@ -31,7 +31,8 @@
     "test:mcp": "node tests/mcp.mjs",
     "test:skill": "node tests/skill.mjs",
     "test:visual": "node tests/visual.mjs",
-    "test:visual:capture": "node tests/visual.mjs --update"
+    "test:visual:capture": "node tests/visual.mjs --update",
+    "test:vendors": "node tests/vendors.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

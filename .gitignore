@@ -9,7 +9,7 @@ vite.config.*.timestamp-*
 *-debug.log*
 logs/
 *.log
-.claude-replay.*
+.*-replay.*
 .tmp-*
 
 # Generated token outputs ARE committed (tokens/dist, src/styles/tokens.css, theme.css, src/tokens.ts, docs/tokens.md)
