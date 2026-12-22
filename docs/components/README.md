@@ -1,6 +1,6 @@
 # Components
 
-77 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+78 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -117,6 +117,7 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 |---|---|
 | [`CommandPalette`](command-palette.md) | A dialog to search and act from the keyboard: titled groups of pages, items and commands. |
 | [`ConfirmDialog`](confirm-dialog.md) | A modal for decisions that are hard to undo, with optional type-to-confirm. |
+| [`ContextMenu`](context-menu.md) | Actions on the thing under the pointer, opened with a right-click or Shift+F10. |
 | [`Drawer`](drawer.md) | A side or bottom sheet for secondary tasks that keep context behind them. |
 | [`DropdownMenu`](dropdown-menu.md) | A menu of actions opened from a button. |
 | [`Modal`](modal.md) | A dialog that blocks the page until the person responds. |

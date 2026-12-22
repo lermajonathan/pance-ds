@@ -48,7 +48,7 @@ Import everything from `@pance/react`. Each component lives on its own Figma pag
 | Modal | `Modal` | size, title, description |
 | Drawer | `Drawer` | side, title |
 | Popover | `Popover` | title |
-| Menu, Menu item | `DropdownMenu` | items → `items` |
+| Menu, Menu item | `DropdownMenu`, `ContextMenu` | items → `items`; item icon, shortcut, danger and disabled → `Icon`, `shortcut`, `danger`, `disabled`; the Context menu page shows the menu at the pointer and below a focused row |
 | Command palette, Command item | `CommandPalette` | groups and items → `groups`; item icon, description and shortcut → `Icon`, `description`, `shortcut`; state (active, disabled) → interaction / `disabled`; loading → `loading` |
 | Tree view, Tree item | `TreeView` | items → `items`; tree item state (default, selected, focus, disabled) → `selected` / `disabled`, focus is interaction only; expanded → `expanded` / `defaultExpanded`; loading and error rows → `loadChildren` |
 | Tabs, Tab | `Tabs` | active tab → `value` |

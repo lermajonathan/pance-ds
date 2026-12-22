@@ -45,3 +45,4 @@ Owned by Design (Jonathan Lerma). The DDR-DS series records decisions about the 
 | [DDR-DS-033](DDR-DS-033.md) | Forced colours keep focus and state visible | 2026-12-21 | Proposed |
 | [DDR-DS-034](DDR-DS-034.md) | Command palette | 2026-12-21 | Proposed |
 | [DDR-DS-035](DDR-DS-035.md) | Tree view | 2026-12-22 | Proposed |
+| [DDR-DS-036](DDR-DS-036.md) | Context menu | 2026-12-22 | Proposed |
