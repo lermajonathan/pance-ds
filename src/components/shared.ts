@@ -16,6 +16,15 @@ export function warnDeprecated(name: string, replacement: string) {
   console.warn(`Pance: ${name} is deprecated and will be removed in the next major version. ${replacement}`)
 }
 
+/** In development builds only, logs one warning per session when a component is used outside its limits. */
+export function warnDev(key: string, message: string) {
+  let dev = false
+  try { dev = process.env.NODE_ENV !== 'production' } catch { dev = false }
+  if (!dev || warned.has(key)) return
+  warned.add(key)
+  console.warn(`Pance: ${message}`)
+}
+
 
 /** Severity = what it means. Orthogonal to variant (how loud it is). */
 export type Severity = 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'help' | 'danger' | 'contrast'

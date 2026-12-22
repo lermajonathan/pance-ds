@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 83 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 87 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -44,11 +44,15 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 - [BarChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/bar-chart.md): Compares values across categories, grouped or stacked.
 - [DivergingBarChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/diverging-bar-chart.md): Bars growing left and right of a zero line for positive and negative values.
 - [DonutChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/donut-chart.md): Shows parts of a whole.
+- [FunnelChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/funnel-chart.md): How a starting group drops out across ordered stages, with each stage's share of the start and of the stage before.
 - [Heatmap](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/heatmap.md): A grid where cell intensity shows a value.
 - [LineChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/line-chart.md): Trends over a continuous or ordered axis.
 - [Meter](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/meter.md): One measurement against a known maximum, such as storage used.
+- [RadarChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/radar-chart.md): A few series compared over the same 3 to 8 measures, on one scale.
 - [RankedBarChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/ranked-bar-chart.md): Horizontal bars sorted by value, for rankings.
+- [SankeyChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/sankey-chart.md): How a total splits and moves between stages, from left to right, with flows as thick as their value.
 - [ScatterChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/scatter-chart.md): Two numeric measures per point, to show correlation or outliers.
+- [StageBarChart](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/stage-bar-chart.md): One 100% bar per item, split into the same stages, to compare how each item divides.
 
 ## Navigation
 

@@ -70,6 +70,10 @@ Import everything from `@pance/react`. Each component lives on its own Figma pag
 | Spinner | `Spinner` | size |
 | Meter | `Meter` | severity → `severity` |
 | Chart / Scatter | `ScatterChart` | points → `points` |
+| Chart / Funnel | `FunnelChart` | stages → `stages` |
+| Chart / Radar | `RadarChart` | axes → `axes`, series → `series`, scale → `max` |
+| Chart / Sankey | `SankeyChart` | nodes → `nodes`, flows → `links` |
+| Chart / Stage bars | `StageBarChart` | stages → `stages`, rows → `rows` |
 | Notification bell, Notification panel | `NotificationCenter` | unread is derived from `items` |
 | Confirm dialog | `ConfirmDialog` | phrase → `requireText` |
 | Toast / With action | `Toast` | action → `item.action` |

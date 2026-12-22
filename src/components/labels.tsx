@@ -71,6 +71,15 @@ export type PanceLabels = {
   viewAsTable: string
   viewAsChart: string
   chartKeyboardHint: string
+  /** "40% of the start": a funnel stage as a share of the first stage. */
+  ofFirst: (percent: string) => string
+  /** "25% of the previous stage" */
+  ofPrevious: (percent: string) => string
+  /** What comes into and goes out of a Sankey node, and the two ends of a flow in its table. */
+  flowIn: string
+  flowOut: string
+  flowFrom: string
+  flowTo: string
   meterStatusWarning: string
   /* Dialogs and notifications */
   cancel: string
@@ -178,6 +187,12 @@ export const defaultLabels: PanceLabels = {
   viewAsTable: 'View as table',
   viewAsChart: 'View as chart',
   chartKeyboardHint: 'Use the arrow keys to move between data points.',
+  ofFirst: (p) => `${p} of the start`,
+  ofPrevious: (p) => `${p} of the previous stage`,
+  flowIn: 'In',
+  flowOut: 'Out',
+  flowFrom: 'From',
+  flowTo: 'To',
   meterStatusWarning: 'Warning',
   cancel: 'Cancel',
   typeToConfirm: (t) => `Type ${t} to confirm`,

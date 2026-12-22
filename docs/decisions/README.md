@@ -41,10 +41,11 @@ Owned by Design (Jonathan Lerma). The DDR-DS series records decisions about the 
 | [DDR-DS-029](DDR-DS-029.md) | Agent access through llms.txt, a read-only MCP server and a skill | 2026-11-02 | Accepted |
 | [DDR-DS-030](DDR-DS-030.md) | Motion system and reduced motion | 2026-11-02 | Accepted |
 | [DDR-DS-031](DDR-DS-031.md) | Right-to-left support with logical properties | 2026-11-02 | Accepted |
-| [DDR-DS-032](DDR-DS-032.md) | High-contrast mode in light and dark | 2026-12-21 | Proposed |
-| [DDR-DS-033](DDR-DS-033.md) | Forced colours keep focus and state visible | 2026-12-21 | Proposed |
-| [DDR-DS-034](DDR-DS-034.md) | Command palette | 2026-12-21 | Proposed |
-| [DDR-DS-035](DDR-DS-035.md) | Tree view | 2026-12-22 | Proposed |
-| [DDR-DS-036](DDR-DS-036.md) | Context menu | 2026-12-22 | Proposed |
-| [DDR-DS-037](DDR-DS-037.md) | Slider, and RangeSlider deprecated | 2026-12-22 | Proposed |
-| [DDR-DS-038](DDR-DS-038.md) | Search field, close button, announcer, label and fieldset | 2026-12-22 | Proposed |
+| [DDR-DS-032](DDR-DS-032.md) | High-contrast mode in light and dark | 2026-12-21 | Accepted |
+| [DDR-DS-033](DDR-DS-033.md) | Forced colours keep focus and state visible | 2026-12-21 | Accepted |
+| [DDR-DS-034](DDR-DS-034.md) | Command palette | 2026-12-21 | Accepted |
+| [DDR-DS-035](DDR-DS-035.md) | Tree view | 2026-12-22 | Accepted |
+| [DDR-DS-036](DDR-DS-036.md) | Context menu | 2026-12-22 | Accepted |
+| [DDR-DS-037](DDR-DS-037.md) | Slider, and RangeSlider deprecated | 2026-12-22 | Accepted |
+| [DDR-DS-038](DDR-DS-038.md) | Search field, close button, announcer, label and fieldset | 2026-12-22 | Accepted |
+| [DDR-DS-039](DDR-DS-039.md) | Funnel, radar, Sankey and stage bar charts | 2026-12-22 | Proposed |
