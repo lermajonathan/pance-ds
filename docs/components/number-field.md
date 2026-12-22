@@ -16,7 +16,7 @@ Source: [`src/components/forms.tsx`](../../src/components/forms.tsx) · Figma: `
 ## When not to use
 
 - Identifiers that happen to be digits (phone, postcode, card number): use `Input` so leading zeros survive.
-- A value picked from a wide range by feel: use `RangeSlider`.
+- A value picked from a wide range by feel: use `Slider`.
 - Only a handful of fixed choices: use `SegmentedControl` or `Select`.
 
 ## Props
@@ -53,7 +53,7 @@ Also accepts native `<input>` attributes (`id`, `placeholder`, `autoComplete`, `
 
 ## Related
 
-[`Input`](input.md) · [`Field`](field.md) · [`RangeSlider`](range-slider.md)
+[`Input`](input.md) · [`Field`](field.md) · [`Slider`](slider.md)
 
 ## Example
 

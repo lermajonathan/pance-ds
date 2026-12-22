@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Card, Input, Pagination, RangeSlider, Tabs, Toggle, Tooltip } from '../components'
+import { Button, Card, Input, Pagination, Slider, Tabs, Toggle, Tooltip } from '../components'
 import { IconSearch } from '../icons'
 import { useI18n } from '../i18n'
 import { Page } from './showcase'
@@ -38,7 +38,7 @@ function Sample({ dir }: { dir: 'ltr' | 'rtl' }) {
       </div>
       <div>
         <p className="mb-2 text-sm text-ink">{volume}</p>
-        <RangeSlider value={vol} onChange={setVol} label={volume} valueText={`${vol}%`} />
+        <Slider value={vol} onValueChange={setVol} label={volume} format={(v) => `${v}%`} showValue />
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Tooltip label={t('rtl.try.tooltipStart')} placement="start"><Button variant="outlined" severity="secondary" size="sm">{t('rtl.try.start')}</Button></Tooltip>

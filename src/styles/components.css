@@ -43,6 +43,23 @@
   .pance-focus-inset:focus-visible {
     outline-offset: -2px !important;
   }
+  /* Slider (DDR-DS-037): the filled part of the track takes the highlight and the rest the text colour, and the
+     handle keeps a highlight fill of its own, because forced colours remove the backgrounds that draw them. */
+  [data-pance-slider] input[type='range'] {
+    background: linear-gradient(calc(90deg * var(--pance-dir)), Highlight var(--pct), CanvasText var(--pct));
+  }
+  [data-pance-slider] input[type='range']::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Canvas;
+  }
+  [data-pance-slider] input[type='range']::-moz-range-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  [data-pance-slider] input[type='range']:disabled {
+    background: GrayText;
+  }
   /* Switch: an inset edge for the track, a thumb in the text colour; on, the track takes the highlight. */
   [role='switch'] {
     outline: 1px solid ButtonText;

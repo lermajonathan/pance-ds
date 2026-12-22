@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 78 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 79 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -97,8 +97,9 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 - [InputGroup](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input-group.md): An input with attached prefix, suffix, icons or a button that share one focus ring.
 - [NumberField](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/number-field.md): A numeric field with − and + buttons.
 - [PinInput](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/pin-input.md): A row of single-character boxes for one-time codes.
-- [RangeSlider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/range-slider.md): A native range input for picking a number in an interval.
+- [RangeSlider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/range-slider.md): Deprecated: use `Slider`.
 - [Select](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/select.md): A select-only dropdown built as a button plus listbox, with typeahead.
+- [Slider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/slider.md): One value in an interval, picked by dragging or with the arrow keys: a threshold, a volume, a number of replicas.
 - [TagInput](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tag-input.md): Collects a list of short values as removable chips, with optional suggestions.
 - [Textarea](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/textarea.md): A multi-line text field with a fixed 80px minimum height.
 - [TimeField](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/time-field.md): A time-of-day field.

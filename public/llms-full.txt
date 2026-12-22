@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 78 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 79 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -25,7 +25,7 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 
 ## Components
 
-78 components. Props are generated from the TypeScript source.
+79 components. Props are generated from the TypeScript source.
 
 ### Accordion
 
@@ -2060,7 +2060,7 @@ Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/b
 #### When not to use
 
 - Identifiers that happen to be digits (phone, postcode, card number): use `Input` so leading zeros survive.
-- A value picked from a wide range by feel: use `RangeSlider`.
+- A value picked from a wide range by feel: use `Slider`.
 - Only a handful of fixed choices: use `SegmentedControl` or `Select`.
 
 #### Props
@@ -2097,7 +2097,7 @@ Also accepts native `<input>` attributes (`id`, `placeholder`, `autoComplete`, `
 
 #### Related
 
-[`Input`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input.md) · [`Field`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/field.md) · [`RangeSlider`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/range-slider.md)
+[`Input`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input.md) · [`Field`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/field.md) · [`Slider`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/slider.md)
 
 #### Example
 
@@ -2514,21 +2514,21 @@ Source: [`src/components/date.tsx`](https://github.com/lermajonathan/pance-ds/bl
 
 ### RangeSlider
 
-> A native range input for picking a number in an interval.
+> Deprecated: use `Slider`. It is the same control, with `onValueChange` in place of `onChange`, and it is removed in the next major version (DDR-DS-037).
 
 ```tsx
 import { RangeSlider } from '@pance/react'
 ```
 
-Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/forms.tsx) · Figma: `Range slider` · Tokens: `range-slider.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/forms.tsx) · Figma: `Slider` · Tokens: `range-slider.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
 
 #### When to use
 
-- Approximate values where precision is not critical: volume, thresholds.
+- Existing code only, until you move to `Slider`.
 
 #### When not to use
 
-- Exact values: add an `Input` or use steps. Do not use for two-handle ranges (not supported).
+- New code: use `Slider`.
 
 #### Props
 
@@ -2546,12 +2546,15 @@ Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/b
 
 #### Accessibility
 
-- Native `<input type="range">`: arrows, Home, End and Page keys work.
-- `label` is required outside a `Field`; `valueText` gives a readable value such as "40 percent".
+- Renders a `Slider`, so it has the same keyboard and screen reader behaviour.
+
+#### Content
+
+- Move with search and replace: `<RangeSlider value={v} onChange={setV}` becomes `<Slider value={v} onValueChange={setV}`.
 
 #### Related
 
-[`Input`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input.md) · [`Meter`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/meter.md)
+[`Slider`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/slider.md)
 
 #### Example
 
@@ -2822,6 +2825,69 @@ Source: [`src/components/utility.tsx`](https://github.com/lermajonathan/pance-ds
 <SkipLink />
 <header>…</header>
 <main id="main" tabIndex={-1}>…</main>
+```
+
+### Slider
+
+> One value in an interval, picked by dragging or with the arrow keys: a threshold, a volume, a number of replicas.
+
+```tsx
+import { Slider } from '@pance/react'
+```
+
+Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/forms.tsx) · Figma: `Slider` · Tokens: `range-slider.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Approximate values where seeing the position helps more than typing: volume, thresholds, capacity.
+- A few fixed steps that read as a scale: pass them as `marks`.
+
+#### When not to use
+
+- Exact values or wide ranges where every unit matters: use `NumberField`, or pair the slider with one.
+- Two ends of a range: not supported yet.
+- A handful of named choices: use `SegmentedControl` or `RadioGroup`.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `number` |  | The value, when you control it. Leave it out and use `defaultValue` to let the slider keep it. |
+| `defaultValue` | `number` |  |  |
+| `onValueChange` | `((value: number) => void)` |  | Called with the new number as the person moves the handle. |
+| `min` | `number` | `0` |  |
+| `max` | `number` | `100` |  |
+| `step` | `number` | `1` |  |
+| `severity` | `"primary" \| "success" \| "warning" \| "danger"` | `'primary'` |  |
+| `label` | `string` |  | Accessible name when the slider is not inside a Field. |
+| `valueText` | `string \| ((value: number) => string)` |  | The value as it is read out, e.g. "40 percent" (aria-valuetext). Defaults to `format(value)`. |
+| `format` | `((value: number) => string)` |  | Text for the visible value, the limits and marks without a label, e.g. `(v) => v + ' %'`. |
+| `showValue` | `boolean` | `false` | Shows the value at the end of the track. |
+| `showLimits` | `boolean` | `false` | Shows `min` and `max` under the track. |
+| `marks` | `SliderMark[]` |  | Marks under the track: numbers, or `{ value, label }`. |
+| `disabled` | `boolean` |  |  |
+| `name` | `string` |  |  |
+| `id` | `string` |  |  |
+
+#### Accessibility
+
+- A native `<input type="range">`: the browser gives it the slider role, ← → ↑ ↓ by `step`, Page Up and Page Down by larger steps, and Home and End to the limits, following the reading direction.
+- Named by its `Field` or by `label`. `valueText` (or `format`) gives the spoken value, such as "40 percent", and the visible value shows the same text.
+- The visible value, the limits and the marks are hidden from screen readers, because the value already says it.
+- In high contrast the track gets its 2 px edge; in forced colours the fill and the handle take system colours.
+
+#### Content
+
+- Name what the number measures in the label, and put the unit in `format`: "Replicas", `(v) => v + " replicas"`.
+
+#### Related
+
+[`NumberField`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/number-field.md) · [`Field`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/field.md) · [`Meter`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/meter.md)
+
+#### Example
+
+```tsx
+<Field label="Replicas"><Slider min={1} max={5} value={t} onValueChange={setT} format={(v) => v + ' replicas'} marks={[1, 2, 3, 4, 5]} showValue /></Field>
 ```
 
 ### Sparkline
@@ -3789,3 +3855,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-034 (Proposed, 2026-12-21): Command palette
 - DDR-DS-035 (Proposed, 2026-12-22): Tree view
 - DDR-DS-036 (Proposed, 2026-12-22): Context menu
+- DDR-DS-037 (Proposed, 2026-12-22): Slider, and RangeSlider deprecated

@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -54,6 +54,8 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
     { id: 'src', label: 'src', children: [{ id: 'button', label: 'button.tsx', meta: '8 KB' }, { id: 'site', label: 'site', children: [{ id: 'app', label: 'App.tsx' }] }] },
     { id: 'docs', label: 'docs', hasChildren: true },
   ] }),
+  h(Field, { label: 'Replicas', hint: 'One to five' }, h(Slider, { min: 1, max: 5, defaultValue: 3, showValue: true, marks: [1, 2, 3, 4, 5], format: (v) => v + ' replicas' })),
+  h(RangeSlider, { value: 40, onChange() {}, label: 'Threshold', valueText: '40 percent' }),
   h(ContextMenu, { label: 'Actions for report.pdf', items: [{ label: 'Rename' }, { type: 'separator' }, { label: 'Delete', danger: true }] }, h('button', { type: 'button' }, 'report.pdf')),
   h(CommandPalette, { open: true, onOpenChange() {}, label: 'Search the docs', groups: [
     { label: 'Pages', items: [{ id: 'forms', label: 'Forms', onSelect() {} }, { id: 'tables', label: 'Tables', description: 'Components', onSelect() {} }] },
@@ -111,6 +113,12 @@ check('TreeView gives every node its level and position', treeItems.every((t) =>
 check('TreeView puts aria-expanded on branches only', treeItems.every((t) => (branchIds.has(t['data-tree-id']) ? ['true', 'false'].includes(t['aria-expanded']) : t['aria-expanded'] === undefined)))
 check('TreeView has one Tab stop', treeItems.filter((t) => t.tabindex === '0').length === 1)
 check('TreeView wraps the children of an open branch in a group', startTags.some((t) => t.role === 'group' && t.tag === 'ul'))
+const ranges = startTags.filter((t) => t.tag === 'input' && t.type === 'range')
+check('Slider renders a native range input that speaks its value', ranges.some((t) => t.value === '3' && t.min === '1' && t.max === '5' && t['aria-valuetext'] === '3 replicas'))
+check('Slider shows the value it speaks', /<output[^>]*>3 replicas<\/output>/.test(html))
+check('Slider hides its marks from screen readers', startTags.some((t) => 'data-slider-marks' in t && t['aria-hidden'] === 'true') && html.includes('5 replicas'))
+check('Slider in a Field takes its label and hint', ranges.some((t) => t.value === '3' && t.id && t['aria-describedby']))
+check('RangeSlider still renders, now through Slider', ranges.some((t) => t['aria-label'] === 'Threshold' && t['aria-valuetext'] === '40 percent' && t.value === '40'))
 check('ContextMenu renders its area and the content inside it', startTags.some((t) => 'data-pance-context' in t) && html.includes('report.pdf'))
 check('ContextMenu renders no menu until it opens', !html.includes('Actions for report.pdf') && !startTags.some((t) => t.role === 'menu'))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))

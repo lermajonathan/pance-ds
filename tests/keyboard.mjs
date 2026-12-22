@@ -938,6 +938,50 @@ await test('ContextMenu: every action in the menu is also behind the visible Mor
   assert(inContext.length > 0 && JSON.stringify(inMore) === JSON.stringify(inContext), `the More menu has other actions: [${inMore.join(', ')}] vs [${inContext.join(', ')}]`)
 })
 
+// Slider (DDR-DS-037): the native range input with a visible value, marks and limits.
+const markedSlider = () => page.locator('[data-pance-slider]:has([data-slider-marks])').first()
+const sliderValue = (input) => input.evaluate((el) => Number(el.value))
+
+await test('Slider: a named native slider; Home, ArrowRight and End move it by step and the spoken value follows', async () => {
+  await page.goto(`${BASE}/forms`, { waitUntil: 'networkidle' })
+  const box = markedSlider()
+  await box.scrollIntoViewIfNeeded()
+  const input = box.locator('input[type="range"]')
+  assert((await input.count()) === 1, 'no slider with marks on the Forms page')
+  const named = await input.evaluate((el) => (el.labels?.length ?? 0) > 0 || !!el.getAttribute('aria-label') || !!el.getAttribute('aria-labelledby'))
+  assert(named, 'the slider has no accessible name')
+  const [min, max, step] = await input.evaluate((el) => [Number(el.min), Number(el.max), Number(el.step) || 1])
+  await input.focus()
+  await page.keyboard.press('Home')
+  assert((await settle(() => sliderValue(input), min)) === min, 'Home did not go to the minimum')
+  await page.keyboard.press('ArrowRight')
+  assert((await settle(() => sliderValue(input), min + step)) === min + step, 'ArrowRight did not move one step')
+  await page.keyboard.press('End')
+  assert((await settle(() => sliderValue(input), max)) === max, 'End did not go to the maximum')
+  const shown = ((await box.locator('output').textContent()) ?? '').trim()
+  const spoken = await settle(() => input.getAttribute('aria-valuetext'), shown)
+  assert(shown && spoken === shown, `the visible value "${shown}" and the spoken value "${spoken}" differ`)
+})
+
+await test('Slider: marks and limits are hidden from screen readers, and the hint of its Field describes it', async () => {
+  const box = markedSlider()
+  assert((await box.locator('[data-slider-marks]').getAttribute('aria-hidden')) === 'true', 'the marks are read out, but the value already says it')
+  const input = box.locator('input[type="range"]')
+  const ids = ((await input.getAttribute('aria-describedby')) ?? '').split(' ').filter(Boolean)
+  assert(ids.length > 0, 'the slider is not described by the hint of its Field')
+  const hint = await page.evaluate((list) => list.map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim(), ids)
+  assert(hint.length > 0, 'aria-describedby points at nothing')
+})
+
+await test('Slider: a disabled slider cannot be focused or changed', async () => {
+  const off = page.locator('[data-pance-slider] input[type="range"][disabled]').first()
+  assert((await off.count()) === 1, 'the Forms page has no disabled slider to check')
+  const before = await sliderValue(off)
+  const focused = await off.evaluate((el) => { el.focus(); return document.activeElement === el })
+  assert(!focused, 'a disabled slider took focus')
+  assert((await sliderValue(off)) === before, 'a disabled slider changed')
+})
+
 await browser.close()
 for (const r of results) console.log(r.join('  '))
 const failed = results.filter((r) => r[0] === '✗').length
