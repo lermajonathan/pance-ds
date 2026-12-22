@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce, FunnelChart, RadarChart, SankeyChart, StageBarChart } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -63,6 +63,10 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Replicas', hint: 'One to five' }, h(Slider, { min: 1, max: 5, defaultValue: 3, showValue: true, marks: [1, 2, 3, 4, 5], format: (v) => v + ' replicas' })),
   h(RangeSlider, { value: 40, onChange() {}, label: 'Threshold', valueText: '40 percent' }),
   h(ContextMenu, { label: 'Actions for report.pdf', items: [{ label: 'Rename' }, { type: 'separator' }, { label: 'Delete', danger: true }] }, h('button', { type: 'button' }, 'report.pdf')),
+  h(FunnelChart, { title: 'Trial conversion', stages: [{ label: 'Visits', value: 1000 }, { label: 'Sign-ups', value: 400 }, { label: 'Paid', value: 100 }] }),
+  h(RadarChart, { title: 'System maturity', axes: ['Docs', 'Tokens', 'Tests'], series: [{ name: 'Now', values: [70, 80, 60] }, { name: 'Goal', values: [90, 90, 85] }], max: 100 }),
+  h(SankeyChart, { title: 'How people pay', nodes: [{ id: 'org', label: 'Organic' }, { id: 'trial', label: 'Trial' }, { id: 'paid', label: 'Paid' }], links: [{ source: 'org', target: 'trial', value: 60 }, { source: 'trial', target: 'paid', value: 20 }] }),
+  h(StageBarChart, { title: 'Where the time goes', stages: ['Design', 'Code'], rows: [{ label: 'Carbon', values: [1, 3] }] }),
   h(CommandPalette, { open: true, onOpenChange() {}, label: 'Search the docs', groups: [
     { label: 'Pages', items: [{ id: 'forms', label: 'Forms', onSelect() {} }, { id: 'tables', label: 'Tables', description: 'Components', onSelect() {} }] },
     { label: 'Actions', items: [{ id: 'dark', label: 'Dark theme', shortcut: ['⌘', '⇧', 'D'], onSelect() {} }] },
@@ -136,6 +140,13 @@ check('Slider shows the value it speaks', /<output[^>]*>3 replicas<\/output>/.te
 check('Slider hides its marks from screen readers', startTags.some((t) => 'data-slider-marks' in t && t['aria-hidden'] === 'true') && html.includes('5 replicas'))
 check('Slider in a Field takes its label and hint', ranges.some((t) => t.value === '3' && t.id && t['aria-describedby']))
 check('RangeSlider still renders, now through Slider', ranges.some((t) => t['aria-label'] === 'Threshold' && t['aria-valuetext'] === '40 percent' && t.value === '40'))
+const figs = startTags.filter((t) => t.tag === 'figure' && t['data-pance-chart'])
+const groupAfter = (kind) => { const f = startTags.findIndex((t) => t.tag === 'figure' && t['data-pance-chart'] === kind); return f < 0 ? undefined : startTags.slice(f).find((t) => t.role === 'group' && t.tabindex === '0') }
+check('FunnelChart, RadarChart, SankeyChart and StageBarChart render as named chart figures', ['funnel', 'radar', 'sankey', 'stage-bars'].every((k) => figs.some((t) => t['data-pance-chart'] === k)))
+check('FunnelChart summarises the drop from the first stage to the last', /Trial conversion\. Visits 1K → Paid 100 \(10% of the start\)/.test(groupAfter('funnel')?.['aria-label'] ?? ''))
+check('RadarChart names its axes and series in the summary', (groupAfter('radar')?.['aria-label'] ?? '').includes('3 axes') && (groupAfter('radar')?.['aria-label'] ?? '').includes('Now, Goal'))
+check('SankeyChart summarises its nodes and flows', (groupAfter('sankey')?.['aria-label'] ?? '').includes('3 nodes') && (groupAfter('sankey')?.['aria-label'] ?? '').includes('2 flows'))
+check('StageBarChart names its stages in the summary', (groupAfter('stage-bars')?.['aria-label'] ?? '').includes('Design, Code'))
 check('ContextMenu renders its area and the content inside it', startTags.some((t) => 'data-pance-context' in t) && html.includes('report.pdf'))
 check('ContextMenu renders no menu until it opens', !html.includes('Actions for report.pdf') && !startTags.some((t) => t.role === 'menu'))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))

@@ -31,6 +31,7 @@
     "test:treeview": "node tests/tree-view.mjs",
     "test:contextmenu": "node tests/context-menu.mjs",
     "test:slider": "node tests/slider.mjs",
+    "test:chartlogic": "node tests/chart-logic.mjs",
     "build:mcp": "node scripts/build-mcp.mjs",
     "test:mcp": "node tests/mcp.mjs",
     "test:skill": "node tests/skill.mjs",
