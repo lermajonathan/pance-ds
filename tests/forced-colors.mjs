@@ -53,6 +53,13 @@ for (const pg of PAGES) {
     break
   }
 
+  // A slider's handle is drawn with a background, which forced colours remove: it keeps a system colour of its own.
+  const thumb = page.locator('main [data-pance-slider] input[type="range"]:not([disabled])').first()
+  if (await thumb.count()) {
+    checked++
+    const keeps = await thumb.evaluate((el) => getComputedStyle(el, '::-webkit-slider-thumb').forcedColorAdjust === 'none')
+    if (!keeps) failures.push(`${pg}: a slider handle loses its colour in forced colours, so it disappears`)
+  }
   // A checked checkbox or radio is told apart by its fill, which forced colours remove: it must keep a system
   // colour fill of its own (forced-color-adjust: none) so checked and unchecked still look different.
   for (const role of ['checkbox', 'radio']) {
