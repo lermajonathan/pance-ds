@@ -28,6 +28,7 @@
     "test:numberfield": "node tests/number-field.mjs",
     "test:timefield": "node tests/time-field.mjs",
     "test:commandpalette": "node tests/command-palette.mjs",
+    "test:treeview": "node tests/tree-view.mjs",
     "build:mcp": "node scripts/build-mcp.mjs",
     "test:mcp": "node tests/mcp.mjs",
     "test:skill": "node tests/skill.mjs",

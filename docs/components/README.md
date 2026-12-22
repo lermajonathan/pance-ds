@@ -1,6 +1,6 @@
 # Components
 
-76 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+77 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -58,6 +58,7 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 | [`Steps`](steps.md) | Shows progress through an ordered process. |
 | [`TabPanel`](tab-panel.md) | The content region linked to a tab. |
 | [`Tabs`](tabs.md) | Switches between related views of the same content without leaving the page. |
+| [`TreeView`](tree-view.md) | A tree for folders, files and other deep hierarchies, with one chosen node. |
 
 ## Actions
 

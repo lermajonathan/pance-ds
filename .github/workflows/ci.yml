@@ -54,6 +54,8 @@ jobs:
         run: pnpm test:timefield
       - name: Command palette logic (filter, ranking, shortcuts)
         run: pnpm test:commandpalette
+      - name: Tree view logic (visible nodes, keys, typeahead)
+        run: pnpm test:treeview
       - name: Install Chromium for accessibility tests
         run: pnpm exec playwright install --with-deps chromium
       - name: Accessibility (keyboard patterns + axe-core)

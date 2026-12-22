@@ -69,6 +69,8 @@ import {
   DropdownMenu,
   CommandPalette,
   type CommandGroup,
+  TreeView,
+  type TreeItem,
   Toast,
   ToastStack,
   Accordion,
@@ -2315,6 +2317,48 @@ export function FeedbackPage() {
   )
 }
 
+/* Tree view demo: tokens loads its children on demand; archive fails once so Retry can be tried. */
+const TREE_ITEMS: TreeItem[] = [
+  { id: 'src', label: 'src', Icon: IconFolder, children: [
+    { id: 'components', label: 'components', Icon: IconFolder, children: [
+      { id: 'button', label: 'button.tsx', meta: '8 KB' },
+      { id: 'command-palette', label: 'command-palette.tsx', meta: '9 KB' },
+      { id: 'tree-view', label: 'tree-view.tsx', meta: '7 KB' },
+    ] },
+    { id: 'site', label: 'site', Icon: IconFolder, children: [{ id: 'app', label: 'App.tsx', meta: '14 KB' }] },
+  ] },
+  { id: 'tokens', label: 'tokens', Icon: IconFolder, hasChildren: true },
+  { id: 'archive', label: 'archive', Icon: IconFolder, hasChildren: true },
+  { id: 'docs', label: 'docs', Icon: IconFolder, children: [{ id: 'readme', label: 'README.md', meta: '6 KB' }, { id: 'figma', label: 'figma.md', meta: '11 KB' }] },
+  { id: 'legacy', label: 'legacy', Icon: IconFolder, disabled: true },
+]
+
+function TreeViewDemo() {
+  const { t } = useI18n()
+  const [chosen, setChosen] = useState<string | null>(null)
+  const archiveTries = useRef(0)
+  const loadChildren = (item: TreeItem) => new Promise<TreeItem[]>((resolve, reject) => {
+    setTimeout(() => {
+      if (item.id === 'archive' && archiveTries.current++ === 0) { reject(new Error('offline')); return }
+      resolve(item.id === 'tokens'
+        ? [{ id: 'color', label: 'color.json', meta: '22 KB' }, { id: 'space', label: 'space.json', meta: '3 KB' }]
+        : [{ id: 'old-readme', label: 'README-2025.md', meta: '2 KB' }])
+    }, 600)
+  })
+  const name = TREE_ITEMS.flatMap(function all(i: TreeItem): TreeItem[] { return [i, ...(i.children ?? []).flatMap(all)] }).find((i) => i.id === chosen)?.label ?? chosen
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Card className="p-3">
+        <TreeView label={t('navigation.tree.label')} items={TREE_ITEMS} selected={chosen} onSelect={(id) => setChosen(id)} loadChildren={loadChildren} />
+      </Card>
+      <div className="flex flex-col gap-2 text-sm">
+        <p aria-live="polite" className="font-medium text-ink">{chosen ? t('navigation.tree.chosen', { name: name ?? '' }) : t('navigation.tree.none')}</p>
+        <p className="text-xs text-ink-muted">{t('navigation.tree.note')}</p>
+      </div>
+    </div>
+  )
+}
+
 export function NavigationPage() {
   const { t, tr } = useI18n()
   /* tabs */
@@ -2578,6 +2622,11 @@ export function NavigationPage() {
             </div>
           </Card>
         </div>
+      </Section>
+
+      {/* Tree view */}
+      <Section title={t('navigation.tree.title')} hint={t('navigation.tree.hint')}>
+        <TreeViewDemo />
       </Section>
 
       {/* ── 7. Pagination ── */}

@@ -30,6 +30,11 @@
 
 /* Forced colours (Windows contrast themes): backgrounds and shadows are replaced by the system's, so the
    pieces that only a fill or a shadow showed get a system colour of their own (DDR-DS-033). */
+/* TreeView: the focused node draws its ring on its own row, not around the children it holds. */
+[role='treeitem']:focus-visible > [data-tree-row] {
+  box-shadow: var(--pance-focus-ring);
+}
+
 @media (forced-colors: active) {
   :focus-visible {
     outline: 2px solid Highlight !important;
@@ -80,6 +85,15 @@
     color: HighlightText;
     background: transparent;
     border-color: HighlightText;
+  }
+  /* TreeView: the chosen node is filled with the highlight, because its fill is dropped. */
+  [role='treeitem'][aria-selected='true'] > [data-tree-row] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  [role='treeitem'][aria-selected='true'] > [data-tree-row] :is(svg, span) {
+    color: HighlightText;
   }
   /* Radio and radio card: the dot keeps the highlight. */
   [aria-checked='true'] [data-pance-mark] {
