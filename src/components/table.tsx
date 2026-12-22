@@ -6,7 +6,7 @@ import { focus } from './shared'
 import { hitArea } from './a11y'
 import { Checkbox } from './selection'
 import { Skeleton } from './feedback'
-import { Input } from './forms'
+import { SearchField } from './forms'
 import { Button } from './button'
 import { Popover } from './overlays'
 
@@ -185,7 +185,7 @@ export function DataTable<T>({
           <p aria-live="polite" className="mt-0.5 text-sm text-ink-muted">{selected.size > 0 ? l.rowsSelected(selected.size) : l.range(sorted.length ? (current - 1) * (pageSize ?? sorted.length) + 1 : 0, pageSize ? Math.min(current * pageSize, sorted.length) : sorted.length, sorted.length)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {onSearchChange && <Input inputSize="sm" Icon={IconSearch} aria-label={searchPlaceholder ?? l.search} placeholder={searchPlaceholder ?? l.search} value={search ?? ''} onChange={(e) => { onSearchChange(e.target.value); setPage(1) }} className="w-52" />}
+          {onSearchChange && <SearchField inputSize="sm" label={searchPlaceholder ?? l.search} placeholder={searchPlaceholder ?? l.search} value={search ?? ''} onValueChange={(v) => { onSearchChange(v); setPage(1) }} className="w-52" />}
           {columnToggle && columns.length > 1 && (
             <Popover align="end" title={l.columns} trigger={<Button size="sm" variant="outlined" severity="secondary" Icon={IconColumns}>{l.columns}</Button>}>
               <ul className="space-y-2">

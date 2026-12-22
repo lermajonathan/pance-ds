@@ -47,3 +47,4 @@ Owned by Design (Jonathan Lerma). The DDR-DS series records decisions about the 
 | [DDR-DS-035](DDR-DS-035.md) | Tree view | 2026-12-22 | Proposed |
 | [DDR-DS-036](DDR-DS-036.md) | Context menu | 2026-12-22 | Proposed |
 | [DDR-DS-037](DDR-DS-037.md) | Slider, and RangeSlider deprecated | 2026-12-22 | Proposed |
+| [DDR-DS-038](DDR-DS-038.md) | Search field, close button, announcer, label and fieldset | 2026-12-22 | Proposed |

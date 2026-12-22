@@ -325,7 +325,8 @@ await test('DateRangePicker: two picks make a range, band cells are aria-selecte
   await page.keyboard.press('Enter')
   const grid = page.locator('[role="dialog"] [role="grid"]').first()
   await grid.waitFor()
-  await page.getByRole('button', { name: /Clear/ }).click()
+  // Scoped to the open dialog: the Forms page also has "Clear search" buttons.
+  await page.locator('[role="dialog"]').getByRole('button', { name: /Clear/ }).click()
   await trig.focus(); await page.keyboard.press('Enter'); await grid.waitFor()
   await page.locator('[role="dialog"] button[data-date$="-06"]').first().click()
   await page.locator('[role="dialog"] button[data-date$="-09"]').first().click()
@@ -980,6 +981,91 @@ await test('Slider: a disabled slider cannot be focused or changed', async () =>
   const focused = await off.evaluate((el) => { el.focus(); return document.activeElement === el })
   assert(!focused, 'a disabled slider took focus')
   assert((await sliderValue(off)) === before, 'a disabled slider changed')
+})
+
+// The rest of block 2 (DDR-DS-038): SearchField, CloseButton, the announcer, Label and Fieldset.
+const firstSearch = () => page.locator('main [data-pance-search]').first()
+const announced = () => page.evaluate(() => [...document.querySelectorAll('[data-pance-announcer] [aria-live]')].map((r) => r.textContent ?? '').join(' ').trim())
+
+await test('SearchField: a search input whose × clears it without a Tab stop; Escape clears, keeps focus and is announced', async () => {
+  await page.goto(`${BASE}/forms`, { waitUntil: 'networkidle' })
+  const box = firstSearch()
+  await box.scrollIntoViewIfNeeded()
+  const input = box.locator('input[type="search"]')
+  assert((await input.count()) === 1, 'no search input on the Forms page')
+  const named = await input.evaluate((el) => (el.labels?.length ?? 0) > 0 || !!el.getAttribute('aria-label'))
+  assert(named, 'the search input has no accessible name')
+  await input.fill('checkout')
+  const clear = box.locator('button[aria-label]')
+  assert((await settle(() => clear.count(), 1)) === 1, 'no clear button once there is text')
+  assert((await clear.getAttribute('tabindex')) === '-1', 'the clear button is in the Tab order')
+  assert((await clear.getAttribute('type')) === 'button', 'the clear button would submit a form')
+  await input.focus()
+  await page.keyboard.press('Tab')
+  assert(!(await clear.evaluate((el) => el === document.activeElement)), 'Tab stopped on the clear button')
+  await input.focus()
+  await page.keyboard.press('Escape')
+  assert((await settle(() => input.inputValue(), '')) === '', 'Escape did not clear the search')
+  assert(await input.evaluate((el) => el === document.activeElement), 'focus left the search after Escape')
+  assert((await settle(() => clear.count(), 0)) === 0, 'the clear button stays when there is no text')
+  const said = await settle(() => announced().then((a) => (/clear|borrad/i.test(a) ? 'yes' : a)), 'yes')
+  assert(said === 'yes', `the clear was not announced: "${said}"`)
+})
+
+await test('SearchField: Enter runs onSubmit with the text; landmark puts it in a named search region', async () => {
+  const input = firstSearch().locator('input[type="search"]')
+  await input.fill('auth')
+  await input.press('Enter')
+  const result = page.locator('[data-search-result]').first()
+  assert((await settle(() => result.textContent().then((t) => (t ?? '').includes('auth')), true)) === true, 'Enter did not run onSubmit with the text')
+  const region = page.locator('main [role="search"]')
+  assert((await region.count()) === 1, 'the site search example is not one search region')
+  assert(((await region.getAttribute('aria-label')) ?? '').length > 0, 'the search region has no name')
+  assert((await region.locator('[data-pance-search]').count()) === 1, 'the search region does not hold the search field')
+  assert((await page.locator('main [data-pance-search]').count()) > 1, 'the page should also show a search field without a region')
+})
+
+await test('Fieldset: a group named by its legend; disabled reaches every field inside it', async () => {
+  const sets = page.locator('main fieldset')
+  assert((await sets.count()) >= 2, 'the Forms page needs a Fieldset and a disabled Fieldset')
+  const first = sets.first()
+  const legend = ((await first.locator('legend').textContent()) ?? '').trim()
+  assert(legend.length > 0, 'the Fieldset has no legend')
+  assert((await first.locator('input').count()) >= 2, 'the Fieldset should group several fields')
+  const off = page.locator('main fieldset[disabled]').first()
+  assert((await off.count()) === 1, 'no disabled Fieldset to check')
+  const allOff = await off.evaluate((el) => [...el.querySelectorAll('input, button, select, textarea')].every((c) => c.matches(':disabled')))
+  assert(allOff, 'a field inside a disabled Fieldset can still be used')
+})
+
+await test('Label: names a control laid out on its own', async () => {
+  const lbl = page.locator('main [data-pance-label]').first()
+  assert((await lbl.count()) === 1, 'no standalone Label on the Forms page')
+  const id = await lbl.getAttribute('id')
+  const forId = await lbl.getAttribute('for')
+  const target = id ? page.locator(`[aria-labelledby~="${id}"]`) : page.locator(`#${forId}`)
+  assert((await target.count()) >= 1, 'the Label does not name any control')
+})
+
+await test('CloseButton: every close and dismiss button on Feedback is a named type="button" of at least 24 px', async () => {
+  await page.goto(`${BASE}/feedback`, { waitUntil: 'networkidle' })
+  const buttons = await page.locator('main [data-pance-close]').evaluateAll((els) => els.map((b) => { const r = b.getBoundingClientRect(); return { type: b.getAttribute('type'), name: b.getAttribute('aria-label') ?? '', w: r.width, h: r.height } }))
+  assert(buttons.length > 0, 'the Feedback page has no CloseButton')
+  for (const b of buttons) {
+    assert(b.type === 'button', 'a close button would submit a form')
+    assert(b.name.length > 0, 'a close button has no name')
+    assert(b.w >= 24 && b.h >= 24, `a close button is ${b.w}×${b.h}, under 24 px`)
+  }
+})
+
+await test('DataTable: its search is a SearchField, and Escape clears the filter', async () => {
+  await page.goto(`${BASE}/table`, { waitUntil: 'networkidle' })
+  const input = page.locator('main section [data-pance-search] input[type="search"]').first()
+  assert((await input.count()) === 1, 'the table search is not a SearchField')
+  await input.scrollIntoViewIfNeeded()
+  await input.fill('zzzz')
+  await input.press('Escape')
+  assert((await settle(() => input.inputValue(), '')) === '', 'Escape did not clear the table search')
 })
 
 await browser.close()

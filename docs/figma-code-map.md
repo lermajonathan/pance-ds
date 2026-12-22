@@ -28,6 +28,10 @@ Import everything from `@pance/react`. Each component lives on its own Figma pag
 | Radio card | `RadioCard` | checked is selection state |
 | Toggle | `Toggle` | on → `checked`, size |
 | SwitchRow | `SwitchRow` | label, description, on, disabled |
+| Close button | `CloseButton` | size (sm, md) → `size`; on solid → `tone="inherit"`; state (default, hover, focus) → interaction |
+| Search field | `SearchField` | size → `inputSize`; with text shows the × → `value`; state (default, focus, disabled) → interaction / `disabled` |
+| Fieldset | `Fieldset` | legend → `legend`; hint → `hint`; disabled → `disabled` |
+| Label | `Label` | required and optional marks → `required`, `optional` |
 | Slider | `Slider` (and the deprecated `RangeSlider`) | value → `value` / `defaultValue`; show value, limits and marks → `showValue`, `showLimits`, `marks`; severity → `severity`; state (default, focus, disabled) → interaction / `disabled` |
 | File dropzone | `FileDropzone` | drag (idle, active) is drag state; state is interaction only |
 | Pin input | `PinInput` | length → `length` |

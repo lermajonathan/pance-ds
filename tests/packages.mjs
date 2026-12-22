@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -54,6 +54,12 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
     { id: 'src', label: 'src', children: [{ id: 'button', label: 'button.tsx', meta: '8 KB' }, { id: 'site', label: 'site', children: [{ id: 'app', label: 'App.tsx' }] }] },
     { id: 'docs', label: 'docs', hasChildren: true },
   ] }),
+  h(SearchField, { label: 'Search streams', defaultValue: 'checkout' }),
+  h(SearchField, { label: 'Search the docs', landmark: true }),
+  h(CloseButton, { onClick() {} }),
+  h(CloseButton, { label: 'Dismiss Saved', size: 'sm', onClick() {} }),
+  h(Fieldset, { legend: 'Shipping address', hint: 'Where we send the order', disabled: true }, h(Field, { label: 'Street' }, h(Input, {}))),
+  h(Label, { htmlFor: 'theme-color', optional: true }, 'Theme colour'),
   h(Field, { label: 'Replicas', hint: 'One to five' }, h(Slider, { min: 1, max: 5, defaultValue: 3, showValue: true, marks: [1, 2, 3, 4, 5], format: (v) => v + ' replicas' })),
   h(RangeSlider, { value: 40, onChange() {}, label: 'Threshold', valueText: '40 percent' }),
   h(ContextMenu, { label: 'Actions for report.pdf', items: [{ label: 'Rename' }, { type: 'separator' }, { label: 'Delete', danger: true }] }, h('button', { type: 'button' }, 'report.pdf')),
@@ -64,6 +70,7 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
 ))
 console.log(html)
 console.log('INIT:' + themeInitScript())
+console.log('EXPORTS:' + typeof useAnnounce + ',' + typeof announce)
 `)
 const html = sh('node render.mjs')
 check('components render on the server', html.includes('Create') && html.includes('role="tablist"'))
@@ -113,6 +120,16 @@ check('TreeView gives every node its level and position', treeItems.every((t) =>
 check('TreeView puts aria-expanded on branches only', treeItems.every((t) => (branchIds.has(t['data-tree-id']) ? ['true', 'false'].includes(t['aria-expanded']) : t['aria-expanded'] === undefined)))
 check('TreeView has one Tab stop', treeItems.filter((t) => t.tabindex === '0').length === 1)
 check('TreeView wraps the children of an open branch in a group', startTags.some((t) => t.role === 'group' && t.tag === 'ul'))
+const searches = startTags.filter((t) => t.tag === 'input' && t.type === 'search')
+check('SearchField renders a named search input', searches.some((t) => t['aria-label'] === 'Search streams' && t.value === 'checkout'))
+check('SearchField shows a clear button out of the Tab order when it has text', startTags.some((t) => t.tag === 'button' && t.type === 'button' && t.tabindex === '-1' && t['aria-label'] === 'Clear search'))
+check('SearchField adds a named search region only with landmark', startTags.filter((t) => t.role === 'search').length === 1 && startTags.some((t) => t.role === 'search' && t['aria-label'] === 'Search the docs'))
+const closes = startTags.filter((t) => 'data-pance-close' in t)
+// The render sits in PanceProvider with close: 'Cerrar', so the default name comes from the labels.
+check('CloseButton is a named type="button" that takes its default name from the labels', closes.length >= 2 && closes.every((t) => t.tag === 'button' && t.type === 'button') && closes.some((t) => t['aria-label'] === 'Cerrar') && closes.some((t) => t['aria-label'] === 'Dismiss Saved'))
+check('Fieldset is a native fieldset with its legend, described by its hint and disabled as a whole', startTags.some((t) => t.tag === 'fieldset' && 'disabled' in t && t['aria-describedby']) && /<legend[^>]*>Shipping address<\/legend>/.test(html))
+check('Label is a label for its control, with the optional marker', startTags.some((t) => t.tag === 'label' && t.for === 'theme-color' && 'data-pance-label' in t) && html.includes('Theme colour'))
+check('useAnnounce and announce are exported', html.includes('EXPORTS:function,function'))
 const ranges = startTags.filter((t) => t.tag === 'input' && t.type === 'range')
 check('Slider renders a native range input that speaks its value', ranges.some((t) => t.value === '3' && t.min === '1' && t.max === '5' && t['aria-valuetext'] === '3 replicas'))
 check('Slider shows the value it speaks', /<output[^>]*>3 replicas<\/output>/.test(html))

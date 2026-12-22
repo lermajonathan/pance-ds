@@ -41,6 +41,9 @@ import {
   CheckboxGroup,
   Combobox,
   Field,
+  Fieldset,
+  Label,
+  SearchField,
   FileDropzone,
   IconButton,
   InlineEdit,
@@ -970,6 +973,8 @@ export function FormsPage() {
   const maxBio = 200
   const [slider, setSlider] = useState(42)
   const [sliderWarn, setSliderWarn] = useState(78)
+  const [searched, setSearched] = useState<string | null>(null)
+  const [notifyIncidents, setNotifyIncidents] = useState(true)
   const [pinDone, setPinDone] = useState(false)
   const [pinError, setPinError] = useState(false)
   const [streamName, setStreamName] = useState('checkout-events')
@@ -1230,6 +1235,48 @@ export function FormsPage() {
             <Slider value={94} severity="danger" format={(v) => `${v}%`} showValue disabled />
           </Field>
         </Card>
+      </Section>
+
+      {/* ── Search field (DDR-DS-038) ── */}
+      <Section title={t('forms.search.title')} hint={t('forms.search.hint')}>
+        <Card className="grid gap-8 p-6 md:grid-cols-2">
+          <div className="space-y-3">
+            <Field label={t('forms.search.streams')} hint={t('forms.search.streamsHint')}>
+              <SearchField placeholder={t('forms.search.streamsPh')} defaultValue="checkout" onSubmit={(v) => setSearched(v)} />
+            </Field>
+            <p data-search-result="" className="text-sm text-ink-muted">{searched === null ? t('forms.search.none') : t('forms.search.last', { q: searched || '…' })}</p>
+          </div>
+          <div className="space-y-3">
+            <p className="text-sm font-medium text-ink-soft">{t('forms.search.site')}</p>
+            <SearchField landmark label={t('forms.search.siteLabel')} inputSize="lg" onSubmit={(v) => setSearched(v)} />
+            <SearchField inputSize="sm" label={t('forms.search.small')} />
+          </div>
+        </Card>
+      </Section>
+
+      {/* ── Fieldset and Label (DDR-DS-038) ── */}
+      <Section title={t('forms.fieldset.title')} hint={t('forms.fieldset.hint')}>
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card className="space-y-6 p-6">
+            <Fieldset legend={t('forms.fieldset.shipping')} hint={t('forms.fieldset.shippingHint')}>
+              <Field label={t('forms.fieldset.street')} required><Input placeholder="Cra 5 # 10-20" autoComplete="street-address" /></Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label={t('forms.fieldset.city')} required><Input placeholder="Yumbo" autoComplete="address-level2" /></Field>
+                <Field label={t('forms.fieldset.postal')} optional><Input placeholder="760501" autoComplete="postal-code" inputMode="numeric" /></Field>
+              </div>
+            </Fieldset>
+            <Fieldset legend={t('forms.fieldset.billing')} hint={t('forms.fieldset.billingHint')} disabled>
+              <Field label={t('forms.fieldset.street')}><Input placeholder={t('forms.fieldset.sameAs')} /></Field>
+            </Fieldset>
+          </Card>
+          <Card className="space-y-4 p-6">
+            <div className="flex items-center justify-between gap-4">
+              <Label id="notify-incidents-label">{t('forms.fieldset.notify')}</Label>
+              <Toggle on={notifyIncidents} onChange={setNotifyIncidents} labelledBy="notify-incidents-label" />
+            </div>
+            <p className="text-xs text-ink-muted">{t('forms.fieldset.labelHint')}</p>
+          </Card>
+        </div>
       </Section>
 
       {/* ── 8. File drop zone ── */}

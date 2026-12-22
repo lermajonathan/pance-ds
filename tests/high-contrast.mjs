@@ -48,7 +48,7 @@ const sys = flat.indexOf('@media (prefers-contrast: more) {')
 check(sys >= 0 && flat.slice(sys).includes(`:root:not([data-contrast]) [data-pance-edge] ${EDGE}`), 'components.css: [data-pance-edge] needs the same outline under prefers-contrast: more when the page sets no data-contrast')
 const src = (f) => fs.readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8')
 const fnBody = (file, name) => { const s = src(file); const i = s.indexOf(`export function ${name}(`); return i < 0 ? '' : s.slice(i, s.indexOf('\nexport ', i + 1) > 0 ? s.indexOf('\nexport ', i + 1) : undefined) }
-for (const [file, name] of [['layout.tsx', 'Card'], ['layout.tsx', 'Panel'], ['overlays.tsx', 'Modal'], ['overlays.tsx', 'Drawer'], ['overlays.tsx', 'Popover'], ['button.tsx', 'Button']]) {
+for (const [file, name] of [['layout.tsx', 'Card'], ['layout.tsx', 'Panel'], ['overlays.tsx', 'Modal'], ['overlays.tsx', 'Drawer'], ['overlays.tsx', 'Popover'], ['forms.tsx', 'Fieldset'], ['button.tsx', 'Button']]) {
   check(/data-pance-edge/.test(fnBody(file, name)), `${name} must carry data-pance-edge so it gets the high-contrast edge`)
 }
 // DropdownMenu and ContextMenu draw the same menu (DDR-DS-036): the shared MenuList carries the edge for both.

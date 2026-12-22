@@ -134,6 +134,12 @@
   }
 }
 
+/* SearchField (DDR-DS-038) draws its own × to clear, so the browser's one is hidden. */
+[data-pance-search] input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 /* Range slider thumb — color driven by --thumb CSS variable set inline */
 input[type='range']::-webkit-slider-thumb {
   background: var(--thumb, var(--color-primary-dot));

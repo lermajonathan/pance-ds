@@ -3,11 +3,12 @@
    Controlled: the app owns the list, the read state and what dismissing means. */
 import { useId, type ReactNode } from 'react'
 import { useLabels } from './labels'
-import { IconAlert, IconBell, IconCheck, IconCheckCircle, IconInfo, IconX, type IconType } from '../icons'
+import { IconAlert, IconBell, IconCheck, IconCheckCircle, IconInfo, type IconType } from '../icons'
 import { focus, TONE } from './shared'
 import { hitArea } from './a11y'
 import { Popover } from './overlays'
 import { CountBadge } from './badge'
+import { CloseButton } from './close-button'
 
 export type NotificationSeverity = 'primary' | 'success' | 'warning' | 'danger'
 export type NotificationItem = {
@@ -79,9 +80,7 @@ export function NotificationCenter({
                       </button>
                     )}
                     {onDismiss && (
-                      <button type="button" aria-label={l.dismissNotification(n.title)} onClick={(e) => { e.currentTarget.closest<HTMLElement>('[role="dialog"]')?.focus(); onDismiss(n.id) }} className={`${focus} grid size-7 place-items-center rounded text-ink-muted hover:bg-ground hover:text-ink`}>
-                        <IconX aria-hidden className="size-4" />
-                      </button>
+                      <CloseButton size="sm" label={l.dismissNotification(n.title)} onClick={(e) => { e.currentTarget.closest<HTMLElement>('[role="dialog"]')?.focus(); onDismiss(n.id) }} />
                     )}
                   </div>
                 </li>

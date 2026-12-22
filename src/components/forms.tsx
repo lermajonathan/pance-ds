@@ -3,6 +3,8 @@ import { createContext, createElement, useContext, useEffect, useId, useLayoutEf
 import { useLabels } from './labels'
 import { IconAlert, IconCheck, IconCheckCircle, IconChevronDown, IconEdit, IconEye, IconEyeOff, IconMinus, IconPlus, IconSearch, IconX, type IconType } from '../icons'
 import { focus, warnDeprecated } from './shared'
+import { CloseButton } from './close-button'
+import { useAnnounce } from './announce'
 import { flipArrow, hitArea, isRtl, listKeyNav } from './a11y'
 import { clampNumber, formatNumber, isPartialNumber, parseNumber, stepNumber, type NumberFormatOptions } from './number-field-logic'
 import { normalizeMarks, percentOf, snapValue, type SliderMark } from './slider-logic'
@@ -445,6 +447,162 @@ export function Field({
         <p id={msgId} className="text-xs text-ink-muted">{hint}</p>
       ) : null}
     </div>
+  )
+}
+
+/* ── SearchField (DDR-DS-038) ─────────────────────────────────────────────
+   A search input with a magnifier and a × that clears it. The × stays out of
+   the Tab order because Escape does the same from the keyboard; touch screen
+   readers still find it by its name. Clearing is announced. */
+export function SearchField({
+  value,
+  defaultValue = '',
+  onValueChange,
+  onSubmit,
+  onClear,
+  label,
+  placeholder,
+  inputSize = 'md',
+  disabled,
+  landmark = false,
+  name,
+  id,
+  className = '',
+}: {
+  /** The text, when you control it. Leave it out and use `defaultValue` to let the field keep it. */
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  /** Called with the text on Enter. */
+  onSubmit?: (value: string) => void
+  /** Called after the × or Escape clears the text. */
+  onClear?: () => void
+  /** Accessible name when the field is not inside a Field. With `landmark`, it also names the search region. */
+  label?: string
+  /** Defaults to the built-in "Search…" text. */
+  placeholder?: string
+  inputSize?: InputSize
+  disabled?: boolean
+  /** Wraps the field in a role="search" region. Use it for the search of a site or app, not for filters. */
+  landmark?: boolean
+  name?: string
+  id?: string
+  className?: string
+}) {
+  const tt = useLabels()
+  const say = useAnnounce()
+  const ref = useRef<HTMLInputElement>(null)
+  const [own, setOwn] = useState(defaultValue)
+  const text = value ?? own
+  const set = (v: string) => {
+    if (value === undefined) setOwn(v)
+    onValueChange?.(v)
+  }
+  const clear = () => {
+    set('')
+    onClear?.()
+    say(tt.searchCleared)
+    ref.current?.focus()
+  }
+  const end = inputSize === 'sm' ? 'end-1' : inputSize === 'lg' ? 'end-3' : 'end-2'
+  const pad = inputSize === 'sm' ? 'pe-8' : inputSize === 'lg' ? 'pe-11' : 'pe-10'
+  const field = (
+    <div data-pance-search="" className={`relative ${className}`}>
+      <Input
+        ref={ref}
+        type="search"
+        Icon={IconSearch}
+        inputSize={inputSize}
+        value={text}
+        name={name}
+        id={id}
+        disabled={disabled}
+        aria-label={label}
+        placeholder={placeholder ?? tt.search}
+        enterKeyHint="search"
+        className={text ? pad : ''}
+        onChange={(e) => set(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && text) { e.preventDefault(); e.stopPropagation(); clear() }
+          else if (e.key === 'Enter' && onSubmit) { e.preventDefault(); onSubmit(text) }
+        }}
+      />
+      {text && !disabled && (
+        <CloseButton size="sm" label={tt.clearSearch} tabIndex={-1} onClick={clear} className={`absolute ${end} top-1/2 -translate-y-1/2`} />
+      )}
+    </div>
+  )
+  if (!landmark) return field
+  return (
+    <form role="search" aria-label={label ?? tt.search} onSubmit={(e) => { e.preventDefault(); onSubmit?.(text) }}>
+      {field}
+    </form>
+  )
+}
+
+/* ── Label (DDR-DS-038) ───────────────────────────────────────────────────
+   The label that Field draws, for a control laid out on its own. Point it at
+   the control with htmlFor, or give it an id and pass that id to the control
+   (Toggle's labelledBy, aria-labelledby). */
+export function Label({
+  children,
+  htmlFor,
+  id,
+  required,
+  optional,
+  className = '',
+}: {
+  children: ReactNode
+  /** The id of a native control (input, select, textarea, button). */
+  htmlFor?: string
+  /** Give it an id to name a control through aria-labelledby. */
+  id?: string
+  /** Draws the required mark. Set aria-required or required on the control too. */
+  required?: boolean
+  optional?: boolean
+  className?: string
+}) {
+  const tt = useLabels()
+  return (
+    <label data-pance-label="" htmlFor={htmlFor} id={id} className={`text-sm font-medium text-ink-soft ${className}`}>
+      {children}
+      {required && <span className="ms-0.5 text-danger" aria-hidden="true">*</span>}
+      {optional && <span className="ms-1.5 font-normal text-ink-muted">{tt.optional}</span>}
+    </label>
+  )
+}
+
+/* ── Fieldset (DDR-DS-038) ────────────────────────────────────────────────
+   A native fieldset that groups several fields under a legend, such as an
+   address. Screen readers say the legend when focus enters the group, and
+   disabled turns off every field inside it. */
+export function Fieldset({
+  legend,
+  hint,
+  disabled,
+  children,
+  className = '',
+}: {
+  legend: string
+  /** A line under the legend that describes the whole group. */
+  hint?: string
+  /** Disables every field inside the group. */
+  disabled?: boolean
+  children: ReactNode
+  className?: string
+}) {
+  const hintId = useId()
+  return (
+    <fieldset
+      disabled={disabled}
+      aria-describedby={hint ? hintId : undefined}
+      data-pance-edge=""
+      className={`m-0 min-w-0 rounded-xl border border-line px-4 pb-4 pt-2 disabled:opacity-(--pance-opacity-disabled) ${className}`}
+    >
+      <legend className="px-1 font-display text-sm font-semibold text-ink">{legend}</legend>
+      {hint && <p id={hintId} className="mb-3 text-xs text-ink-muted">{hint}</p>}
+      <div className="flex flex-col gap-4">{children}</div>
+    </fieldset>
   )
 }
 
