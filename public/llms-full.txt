@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 83 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 87 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -25,7 +25,7 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 
 ## Components
 
-83 components. Props are generated from the TypeScript source.
+87 components. Props are generated from the TypeScript source.
 
 ### Accordion
 
@@ -1567,6 +1567,52 @@ Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/b
 <FileDropzone accept=".csv" hint="CSV up to 10 MB" onFiles={(files) => upload(files)} />
 ```
 
+### FunnelChart
+
+> How a starting group drops out across ordered stages, with each stage's share of the start and of the stage before.
+
+```tsx
+import { FunnelChart } from '@pance/react'
+```
+
+Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/charts.tsx) · Figma: `Chart / Funnel` · Tokens: `chart.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Three stages or more, in order, where each stage is part of the one before: sign-up, trial, payment.
+
+#### When not to use
+
+- Two stages: one ratio reads better as a `Meter` or a stacked bar.
+- Stages that are not part of each other: use `BarChart`.
+- A tapered triangle shape: sloped edges make early losses look bigger, so Pance draws centred bars joined by bands (DDR-DS-039).
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | **required** |  |
+| `subtitle` | `string` |  |  |
+| `stages` | `FunnelStage[]` | **required** |  |
+| `format` | `ChartFormat` | `compact` |  |
+
+#### Accessibility
+
+- Every chart has a text alternative: arrow keys move between points and read out names and values, and "View as table" shows the same data.
+- Series are never told apart by colour alone: markers, patterns and labels repeat the meaning.
+- Colours follow dark mode through `color.dataviz.series.1…8`.
+- Up and down arrows move between stages and read the value and both shares; the shares are also written next to each bar.
+
+#### Related
+
+[`BarChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/bar-chart.md) · [`SankeyChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/sankey-chart.md) · [`Meter`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/meter.md)
+
+#### Example
+
+```tsx
+<FunnelChart title="Trial conversion" stages={[{ label: 'Visits', value: 12400 }, { label: 'Sign-ups', value: 4960 }, { label: 'Paid', value: 890 }]} />
+```
+
 ### Heatmap
 
 > A grid where cell intensity shows a value.
@@ -2478,6 +2524,54 @@ Source: [`src/components/feedback.tsx`](https://github.com/lermajonathan/pance-d
 <Progress label="Uploading report.csv" value={64} showValue />
 ```
 
+### RadarChart
+
+> A few series compared over the same 3 to 8 measures, on one scale.
+
+```tsx
+import { RadarChart } from '@pance/react'
+```
+
+Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/charts.tsx) · Figma: `Chart / Radar` · Tokens: `chart.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Profiles over the same measures, such as a score per area, with up to 3 series.
+
+#### When not to use
+
+- Measures with different scales, or when exact values matter: use `BarChart` with grouped bars.
+- More than 3 series or more than 8 axes: it warns in development (DDR-DS-039).
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | **required** |  |
+| `subtitle` | `string` |  |  |
+| `axes` | `string[]` | **required** |  |
+| `series` | `RadarSeries[]` | **required** |  |
+| `max` | `number` |  |  |
+| `size` | `number` | `320` |  |
+| `format` | `ChartFormat` | `compact` |  |
+
+#### Accessibility
+
+- Every chart has a text alternative: arrow keys move between points and read out names and values, and "View as table" shows the same data.
+- Series are never told apart by colour alone: markers, patterns and labels repeat the meaning.
+- Colours follow dark mode through `color.dataviz.series.1…8`.
+- Left and right arrows move between axes, up and down between series; the second and third series are dashed and use other marker shapes.
+
+#### Related
+
+[`BarChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/bar-chart.md) · [`LineChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/line-chart.md)
+
+#### Example
+
+```tsx
+<RadarChart title="System maturity" max={100} axes={['Docs', 'Tokens', 'Tests']} series={[{ name: 'Now', values: [70, 80, 60] }, { name: 'Goal', values: [90, 90, 85] }]} />
+```
+
 ### Radio
 
 > A single option in a set where exactly one can be chosen.
@@ -2756,6 +2850,53 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 
 ```tsx
 <RankedBarChart title="Top endpoints" data={[{ label: '/checkout', value: 420 }]} />
+```
+
+### SankeyChart
+
+> How a total splits and moves between stages, from left to right, with flows as thick as their value.
+
+```tsx
+import { SankeyChart } from '@pance/react'
+```
+
+Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/charts.tsx) · Figma: `Chart / Sankey` · Tokens: `chart.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Where a total comes from and where it goes, over a few columns: channels to sign-up to outcome.
+
+#### When not to use
+
+- Flows that come back to a node they left (cycles): they cannot be drawn left to right, and it warns in development.
+- One step only: use `BarChart` or `DonutChart`.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | **required** |  |
+| `subtitle` | `string` |  |  |
+| `nodes` | `SankeyNode[]` | **required** |  |
+| `links` | `SankeyLink[]` | **required** |  |
+| `height` | `number` | `320` |  |
+| `format` | `ChartFormat` | `compact` |  |
+
+#### Accessibility
+
+- Every chart has a text alternative: arrow keys move between points and read out names and values, and "View as table" shows the same data.
+- Series are never told apart by colour alone: markers, patterns and labels repeat the meaning.
+- Colours follow dark mode through `color.dataviz.series.1…8`.
+- Arrow keys move between nodes by column and read what comes in and goes out; "View as table" lists every flow with its two ends.
+
+#### Related
+
+[`FunnelChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/funnel-chart.md) · [`StageBarChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/stage-bar-chart.md)
+
+#### Example
+
+```tsx
+<SankeyChart title="How visitors pay" nodes={[{ id: 'ads', label: 'Ads' }, { id: 'trial', label: 'Trial' }, { id: 'paid', label: 'Pay' }]} links={[{ source: 'ads', target: 'trial', value: 2300 }, { source: 'trial', target: 'paid', value: 900 }]} />
 ```
 
 ### ScatterChart
@@ -3238,6 +3379,52 @@ Source: [`src/components/button.tsx`](https://github.com/lermajonathan/pance-ds/
   onClick={publish}
   items={[{ label: 'Save as draft', onSelect: saveDraft }, { label: 'Schedule…', onSelect: schedule }]}
 />
+```
+
+### StageBarChart
+
+> One 100% bar per item, split into the same stages, to compare how each item divides.
+
+```tsx
+import { StageBarChart } from '@pance/react'
+```
+
+Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/charts.tsx) · Figma: `Chart / Stage bars` · Tokens: `chart.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Comparing the split across items: share of time per stage for each component, share of tickets per state for each team.
+
+#### When not to use
+
+- Comparing totals: use `BarChart` with `mode="stacked"`.
+- More than about 5 stages.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | **required** |  |
+| `subtitle` | `string` |  |  |
+| `stages` | `string[]` | **required** |  |
+| `rows` | `StageBarRow[]` | **required** |  |
+| `format` | `ChartFormat` | `compact` |  |
+
+#### Accessibility
+
+- Every chart has a text alternative: arrow keys move between points and read out names and values, and "View as table" shows the same data.
+- Series are never told apart by colour alone: markers, patterns and labels repeat the meaning.
+- Colours follow dark mode through `color.dataviz.series.1…8`.
+- Left and right arrows move between stages and up and down between rows, reading the share and the value; each stage has a pattern as well as a colour.
+
+#### Related
+
+[`BarChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/bar-chart.md) · [`SankeyChart`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/sankey-chart.md)
+
+#### Example
+
+```tsx
+<StageBarChart title="Where the time goes" stages={['Design', 'Code', 'Docs']} rows={[{ label: 'Button', values: [6, 10, 4] }, { label: 'Data table', values: [14, 30, 10] }]} />
 ```
 
 ### Steps
@@ -4064,10 +4251,11 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-029 (Accepted, 2026-11-02): Agent access through llms.txt, a read-only MCP server and a skill
 - DDR-DS-030 (Accepted, 2026-11-02): Motion system and reduced motion
 - DDR-DS-031 (Accepted, 2026-11-02): Right-to-left support with logical properties
-- DDR-DS-032 (Proposed, 2026-12-21): High-contrast mode in light and dark
-- DDR-DS-033 (Proposed, 2026-12-21): Forced colours keep focus and state visible
-- DDR-DS-034 (Proposed, 2026-12-21): Command palette
-- DDR-DS-035 (Proposed, 2026-12-22): Tree view
-- DDR-DS-036 (Proposed, 2026-12-22): Context menu
-- DDR-DS-037 (Proposed, 2026-12-22): Slider, and RangeSlider deprecated
-- DDR-DS-038 (Proposed, 2026-12-22): Search field, close button, announcer, label and fieldset
+- DDR-DS-032 (Accepted, 2026-12-21): High-contrast mode in light and dark
+- DDR-DS-033 (Accepted, 2026-12-21): Forced colours keep focus and state visible
+- DDR-DS-034 (Accepted, 2026-12-21): Command palette
+- DDR-DS-035 (Accepted, 2026-12-22): Tree view
+- DDR-DS-036 (Accepted, 2026-12-22): Context menu
+- DDR-DS-037 (Accepted, 2026-12-22): Slider, and RangeSlider deprecated
+- DDR-DS-038 (Accepted, 2026-12-22): Search field, close button, announcer, label and fieldset
+- DDR-DS-039 (Proposed, 2026-12-22): Funnel, radar, Sankey and stage bar charts

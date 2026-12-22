@@ -55,6 +55,7 @@ jobs:
       - run: pnpm test:treeview
       - run: pnpm test:contextmenu
       - run: pnpm test:slider
+      - run: pnpm test:chartlogic
       - name: Publish @pance/tokens
         working-directory: packages/tokens
         run: npm publish ${{ inputs.dry-run && '--dry-run' || '' }}

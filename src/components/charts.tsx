@@ -1,4 +1,5 @@
-/* Pance · Charts — LineChart, BarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart, Meter
+/* Pance · Charts — LineChart, BarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart,
+   FunnelChart, RadarChart, SankeyChart, StageBarChart, Meter
    Every chart:
    - draws with `color.dataviz.*` tokens, so it follows light and dark mode;
    - never relies on colour alone: series get a marker shape and (in bars) a fill pattern, and the legend repeats them;
@@ -6,7 +7,8 @@
    - offers the same data as an HTML table ("View as table"). */
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useLabels } from './labels'
-import { focus, SERIES_BG, SERIES_FILL, SERIES_MARKERS, SERIES_STROKE, type SeriesMarker } from './shared'
+import { focus, SERIES_BG, SERIES_FILL, SERIES_MARKERS, SERIES_STROKE, warnDev, type SeriesMarker } from './shared'
+import { funnelSteps, radarIssues, radarPoint, sankeyLayout, stageShares, type FunnelStage, type FunnelStep, type SankeyLink, type SankeyNode, type SankeyNodeBox } from './chart-logic'
 import { hitArea } from './a11y'
 
 /* ── helpers ────────────────────────────────────────────────────────────── */
@@ -40,10 +42,10 @@ export type ChartFormat = (n: number) => string
 const compact: ChartFormat = (n) => new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(n)
 
 /** Roving index for arrow-key navigation across `count` points. */
-function useActive(count: number, step = 1) {
+function useActive(count: number, step = 1, vertical = false) {
   const [active, setActive] = useState<number | null>(null)
   const onKeyDown = (e: KeyboardEvent) => {
-    const k = e.key
+    const k = vertical ? ({ ArrowDown: 'ArrowRight', ArrowUp: 'ArrowLeft' } as Record<string, string>)[e.key] ?? e.key : e.key
     if (!['ArrowRight', 'ArrowLeft', 'Home', 'End', 'Escape'].includes(k)) return
     e.preventDefault()
     if (k === 'Escape') return setActive(null)
@@ -109,15 +111,15 @@ function Swatch({ i, kind }: { i: number; kind: 'line' | 'box' }) {
 /* ── frame: title, legend, table alternative, keyboard region, live status ── */
 type TableData = { head: string[]; rows: (string | number)[][] }
 
-function Frame({ title, subtitle, legend, summary, table, status, onKeyDown, onBlur, scroll, children }: {
-  scroll?: boolean; title: string; subtitle?: string; legend?: ReactNode; summary: string; table: TableData; status?: ReactNode
+function Frame({ kind, title, subtitle, legend, summary, table, status, onKeyDown, onBlur, scroll, children }: {
+  kind?: string; scroll?: boolean; title: string; subtitle?: string; legend?: ReactNode; summary: string; table: TableData; status?: ReactNode
   onKeyDown?: (e: KeyboardEvent) => void; onBlur?: () => void; children: ReactNode
 }) {
   const l = useLabels()
   const id = useId()
   const [asTable, setAsTable] = useState(false)
   return (
-    <figure className="m-0 rounded-(--pance-chart-radius) border border-(--pance-chart-border) bg-(--pance-chart-bg) p-(--pance-chart-padding) text-(--pance-color-dataviz-ink)">
+    <figure data-pance-chart={kind} className="m-0 rounded-(--pance-chart-radius) border border-(--pance-chart-border) bg-(--pance-chart-bg) p-(--pance-chart-padding) text-(--pance-color-dataviz-ink)">
       <figcaption className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
           <p className="text-sm font-semibold">{title}</p>
@@ -468,6 +470,262 @@ export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX 
           </g>
         </svg>
       </div>
+    </Frame>
+  )
+}
+
+/* ── shared by the block 3 charts (DDR-DS-039) ──────────────────────────── */
+const percentOf = (locale: string) => (r: number) => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: r > 0 && r < 0.1 ? 1 : 0 }).format(r)
+
+function TextReadout({ heading, parts }: { heading: string; parts: string[] }) {
+  return (
+    <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="font-medium text-(--pance-color-dataviz-ink-muted)">{heading}</span>
+      {parts.map((p) => <span key={p} className="font-mono font-semibold tabular-nums">{' '}{p}</span>)}
+    </p>
+  )
+}
+
+/* ── FunnelChart: how a starting group drops out across ordered stages ─── */
+export type FunnelChartStage = FunnelStage
+
+/** Centred bars joined by bands, one per stage, with each stage's share of the first stage and of the stage before it
+ *  written out. Use it for 3 stages or more, where each stage is part of the one before (DDR-DS-039). */
+export function FunnelChart({ title, subtitle, stages, format = compact }: { title: string; subtitle?: string; stages: FunnelChartStage[]; format?: ChartFormat }) {
+  const l = useLabels()
+  const pct = percentOf(l.locale)
+  const steps = funnelSteps(stages)
+  const { active, setActive, onKeyDown } = useActive(steps.length, 1, true)
+  const first = steps[0], last = steps[steps.length - 1]
+  const shares = (s: FunnelStep) => [l.ofFirst(pct(s.ofFirst)), ...(s.ofPrevious === null ? [] : [l.ofPrevious(pct(s.ofPrevious))])]
+  return (
+    <Frame
+      kind="funnel" title={title} subtitle={subtitle}
+      summary={first && last ? `${first.label} ${format(first.value)} → ${last.label} ${format(last.value)} (${l.ofFirst(pct(last.ofFirst))})` : ''}
+      table={{ head: ['', l.total, l.ofFirst('%'), l.ofPrevious('%')], rows: steps.map((s) => [s.label, format(s.value), pct(s.ofFirst), s.ofPrevious === null ? '—' : pct(s.ofPrevious)]) }}
+      onKeyDown={onKeyDown} onBlur={() => setActive(null)}
+      status={active !== null && <TextReadout heading={`${steps[active].label} · ${format(steps[active].value)}`} parts={shares(steps[active])} />}
+    >
+      <ol className="m-0 list-none p-0">
+        {steps.map((s, i) => {
+          const next = steps[i + 1]
+          return (
+            <li key={s.label} onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)} className={active === null || active === i ? '' : 'opacity-60'}>
+              <div className="grid grid-cols-[minmax(0,7rem)_1fr_minmax(0,9rem)] items-center gap-3">
+                <span className="min-w-0">
+                  <span className="block truncate text-xs font-medium">{s.label}</span>
+                  <span className="block font-mono text-xs tabular-nums text-(--pance-color-dataviz-ink-muted)">{format(s.value)}</span>
+                </span>
+                <span aria-hidden dir="ltr" data-pance-plot className="relative block h-7">
+                  <span className={`absolute inset-y-0 rounded-sm ${SERIES_BG[0]} ${active === i ? 'outline-2 outline-offset-2 outline-(--pance-color-dataviz-ink)' : ''}`} style={{ left: `${(1 - s.ofFirst) * 50}%`, width: `${Math.max(0.5, s.ofFirst * 100)}%` }} />
+                </span>
+                <span className="text-end text-xs">
+                  <span className="block">{shares(s)[0]}</span>
+                  {s.ofPrevious !== null && <span className="block text-(--pance-color-dataviz-ink-muted)">{shares(s)[1]}</span>}
+                </span>
+              </div>
+              {next && (
+                <div aria-hidden className="grid grid-cols-[minmax(0,7rem)_1fr_minmax(0,9rem)] gap-3">
+                  <span />
+                  <svg data-pance-plot viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-3 w-full">
+                    <polygon points={`${(1 - s.ofFirst) * 50},0 ${(1 + s.ofFirst) * 50},0 ${(1 + next.ofFirst) * 50},10 ${(1 - next.ofFirst) * 50},10`} className={SERIES_FILL[0]} opacity={0.22} />
+                  </svg>
+                  <span />
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </Frame>
+  )
+}
+
+/* ── RadarChart: a few series across 3 to 8 measures on one scale ──────── */
+export type RadarSeries = { name: string; values: number[] }
+
+/** One polygon per series over 3 to 8 axes that share a scale. At most 3 series; with more, or when exact
+ *  comparison matters, use grouped bars (DDR-DS-039). */
+export function RadarChart({ title, subtitle, axes, series, max, size = 320, format = compact }: {
+  title: string; subtitle?: string; axes: string[]; series: RadarSeries[]; max?: number; size?: number; format?: ChartFormat
+}) {
+  const issues = radarIssues(axes.length, series.length)
+  useEffect(() => { if (issues.length) warnDev(`RadarChart:${issues.join(',')}`, `RadarChart works with 3 to 8 axes and at most 3 series (got ${axes.length} axes and ${series.length} series). Use grouped bars instead.`) }, [issues.join(','), axes.length, series.length])
+  const [pos, setPos] = useState<[number, number] | null>(null)
+  const top = max ?? niceTicks(Math.max(1, ...series.flatMap((s) => s.values)))[niceTicks(Math.max(1, ...series.flatMap((s) => s.values))).length - 1]
+  const n = axes.length, c = size / 2, r = c - 56
+  const at = (i: number, v: number) => radarPoint(i, n, v / top, r, c, c)
+  const ring = (k: number) => axes.map((_, i) => at(i, top * k).join(',')).join(' ')
+  const onKeyDown = (e: KeyboardEvent) => {
+    const k = e.key
+    if (k === 'Escape') { e.preventDefault(); return setPos(null) }
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(k)) return
+    e.preventDefault()
+    setPos((p) => {
+      const [s, a] = p ?? [0, -1]
+      if (k === 'Home') return [s, 0]
+      if (k === 'End') return [s, n - 1]
+      if (k === 'ArrowRight') return [s, Math.min(n - 1, a + 1)]
+      if (k === 'ArrowLeft') return [s, Math.max(0, a < 0 ? 0 : a - 1)]
+      return [Math.max(0, Math.min(series.length - 1, s + (k === 'ArrowDown' ? 1 : -1))), Math.max(0, a)]
+    })
+  }
+  return (
+    <Frame
+      kind="radar" title={title} subtitle={subtitle} legend={<Legend names={series.map((s) => s.name)} kind="line" />}
+      summary={`${n} axes: ${axes.join(', ')}. ${series.map((s) => s.name).join(', ')}`}
+      table={{ head: ['', ...series.map((s) => s.name)], rows: axes.map((a, j) => [a, ...series.map((s) => format(s.values[j] ?? 0))]) }}
+      onKeyDown={onKeyDown} onBlur={() => setPos(null)}
+      status={pos && <Readout heading={`${series[pos[0]].name} · ${axes[pos[1]]}`} items={[{ i: pos[0], name: '', value: format(series[pos[0]].values[pos[1]] ?? 0) }]} />}
+    >
+      <div dir="ltr" data-pance-plot="surface">
+        <svg viewBox={`0 0 ${size} ${size}`} aria-hidden role="presentation" className="mx-auto block w-full" style={{ maxWidth: size }}>
+          {[0.25, 0.5, 0.75, 1].map((k) => <polygon key={k} points={ring(k)} fill="none" className="stroke-(--pance-color-dataviz-grid)" strokeWidth={1} />)}
+          {axes.map((a, i) => {
+            const [x, y] = at(i, top), [lx, ly] = radarPoint(i, n, 1.16, r, c, c)
+            return (
+              <g key={a}>
+                <line x1={c} y1={c} x2={x} y2={y} className="stroke-(--pance-color-dataviz-grid)" strokeWidth={1} />
+                <text x={lx} y={ly} textAnchor={Math.abs(lx - c) < 4 ? 'middle' : lx > c ? 'start' : 'end'} dominantBaseline="middle" className={TEXT}>{a}</text>
+              </g>
+            )
+          })}
+          <text x={c + 4} y={c - r} dominantBaseline="middle" className={`${TEXT} tabular-nums`}>{format(top)}</text>
+          {series.map((s, si) => (
+            <g key={s.name} className="pance-chart-fade" opacity={pos === null || pos[0] === si ? 1 : 0.45}>
+              <polygon points={axes.map((_, i) => at(i, s.values[i] ?? 0).join(',')).join(' ')} className={`${SERIES_FILL[si % 8]} ${SERIES_STROKE[si % 8]}`} fillOpacity={0.14} strokeWidth={2} strokeLinejoin="round" strokeDasharray={si % 3 === 1 ? '6 3' : si % 3 === 2 ? '2 3' : undefined} />
+              {axes.map((_, i) => { const [x, y] = at(i, s.values[i] ?? 0); return <Marker key={i} shape={SERIES_MARKERS[si % 8]} x={x} y={y} size={4} i={si} /> })}
+            </g>
+          ))}
+          {pos && (() => { const [x, y] = at(pos[1], series[pos[0]].values[pos[1]] ?? 0); return <circle cx={x} cy={y} r={9} fill="none" className="stroke-(--pance-color-dataviz-ink)" strokeWidth={2} /> })()}
+        </svg>
+      </div>
+    </Frame>
+  )
+}
+
+/* ── SankeyChart: how a total splits and moves across stages ──────────── */
+export type { SankeyNode, SankeyLink }
+
+/** Flows from left to right between named nodes, with link thickness proportional to value. No cycles: a flow that
+ *  comes back to a node it left cannot be drawn left to right (DDR-DS-039). */
+export function SankeyChart({ title, subtitle, nodes, links, height = 320, format = compact }: {
+  title: string; subtitle?: string; nodes: SankeyNode[]; links: SankeyLink[]; height?: number; format?: ChartFormat
+}) {
+  const l = useLabels()
+  const [ref, w] = useWidth<HTMLDivElement>()
+  const nodeW = 12
+  const layout = sankeyLayout({ nodes, links, width: w, height, nodeWidth: nodeW, gap: 16 })
+  useEffect(() => { if (layout.cycle) warnDev('SankeyChart:cycle', 'SankeyChart cannot draw links that come back to a node they left. Remove the cycle; the table still lists every flow.') }, [layout.cycle])
+  const cols = Array.from({ length: layout.columns }, (_, c) => layout.nodes.filter((b) => b.column === c).sort((a, b) => a.y - b.y))
+  const [pos, setPos] = useState<[number, number] | null>(null)
+  const activeNode = pos ? cols[pos[0]]?.[pos[1]] : undefined
+  const label = new Map(nodes.map((n) => [n.id, n.label]))
+  const colourOf = new Map(nodes.map((n, i) => [n.id, i]))
+  const onKeyDown = (e: KeyboardEvent) => {
+    const k = e.key
+    if (k === 'Escape') { e.preventDefault(); return setPos(null) }
+    if (!cols.length || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(k)) return
+    e.preventDefault()
+    setPos((p) => {
+      if (!p || k === 'Home') return [0, 0]
+      if (k === 'End') return [cols.length - 1, cols[cols.length - 1].length - 1]
+      const [c, i] = p
+      if (k === 'ArrowDown' || k === 'ArrowUp') return [c, Math.max(0, Math.min(cols[c].length - 1, i + (k === 'ArrowDown' ? 1 : -1)))]
+      const to = Math.max(0, Math.min(cols.length - 1, c + (k === 'ArrowRight' ? 1 : -1)))
+      if (to === c) return p
+      const mid = cols[c][i].y + cols[c][i].height / 2
+      const near = cols[to].reduce((best, b, j) => (Math.abs(b.y + b.height / 2 - mid) < Math.abs(cols[to][best].y + cols[to][best].height / 2 - mid) ? j : best), 0)
+      return [to, near]
+    })
+  }
+  const parts = (b: SankeyNodeBox) => [...(b.in > 0 ? [`${l.flowIn} ${format(b.in)}`] : []), ...(b.out > 0 ? [`${l.flowOut} ${format(b.out)}`] : [])]
+  return (
+    <Frame
+      kind="sankey" title={title} subtitle={subtitle}
+      summary={`${nodes.length} nodes, ${links.length} flows, ${layout.columns} columns`}
+      table={{ head: [l.flowFrom, l.flowTo, l.total], rows: links.map((k) => [label.get(k.source) ?? k.source, label.get(k.target) ?? k.target, format(k.value)]) }}
+      onKeyDown={onKeyDown} onBlur={() => setPos(null)}
+      status={activeNode && <TextReadout heading={activeNode.label} parts={parts(activeNode)} />}
+    >
+      <div ref={ref} dir="ltr" data-pance-plot="surface" className="relative w-full min-w-0" style={{ height }}>
+        {!layout.cycle && (
+          <svg width={w} height={height} className="absolute start-0 top-0" aria-hidden role="presentation" onMouseLeave={() => setPos(null)}>
+            {layout.links.map((k) => {
+              const s = layout.nodes.find((b) => b.id === k.source)!, t = layout.nodes.find((b) => b.id === k.target)!
+              const x0 = s.x + nodeW, x1 = t.x, mx = (x0 + x1) / 2
+              const hot = activeNode && (activeNode.id === k.source || activeNode.id === k.target)
+              return <path key={`${k.source}-${k.target}`} d={`M${x0},${k.sy} C${mx},${k.sy} ${mx},${k.ty} ${x1},${k.ty}`} fill="none" className={`${SERIES_STROKE[(colourOf.get(k.source) ?? 0) % 8]} transition-[stroke-opacity] duration-150`} strokeOpacity={activeNode ? (hot ? 0.6 : 0.15) : 0.35} strokeWidth={Math.max(1, k.width)} />
+            })}
+            {cols.map((col, c) => col.map((b, i) => {
+              const last = c === cols.length - 1 && cols.length > 1
+              const tx = last ? b.x - 6 : b.x + nodeW + 6
+              return (
+                <g key={b.id} onMouseEnter={() => setPos([c, i])}>
+                  <rect x={b.x} y={b.y} width={nodeW} height={Math.max(1, b.height)} rx={2} className="fill-(--pance-color-dataviz-ink)" />
+                  {activeNode?.id === b.id && <rect x={b.x - 3} y={b.y - 3} width={nodeW + 6} height={Math.max(1, b.height) + 6} rx={4} fill="none" className={SERIES_STROKE[0]} strokeWidth={2.5} />}
+                  <text x={tx} y={b.y + b.height / 2} textAnchor={last ? 'end' : 'start'} dominantBaseline="middle" paintOrder="stroke" strokeWidth={3} className="fill-(--pance-color-dataviz-ink) stroke-(--pance-color-dataviz-surface) text-xs font-medium">{b.label}</text>
+                </g>
+              )
+            }))}
+          </svg>
+        )}
+      </div>
+    </Frame>
+  )
+}
+
+/* ── StageBarChart: how each item splits across the same stages ───────── */
+export type StageBarRow = { label: string; values: number[] }
+
+/** One bar per row, split into the share of each stage (100% stacked). Each stage has its colour and a pattern,
+ *  so stages are never told apart by colour alone (DDR-DS-039). */
+export function StageBarChart({ title, subtitle, stages, rows, format = compact }: { title: string; subtitle?: string; stages: string[]; rows: StageBarRow[]; format?: ChartFormat }) {
+  const pid = useId().replace(/:/g, '')
+  const [ref, w] = useWidth<HTMLUListElement>()
+  const barW = Math.max(40, w - 124)
+  const shares = rows.map((r) => stageShares(r.values))
+  const [pos, setPos] = useState<[number, number] | null>(null)
+  const onKeyDown = (e: KeyboardEvent) => {
+    const d: Record<string, [number, number]> = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }
+    if (e.key === 'Escape') { e.preventDefault(); return setPos(null) }
+    if (!d[e.key] || !rows.length) return
+    e.preventDefault()
+    setPos((p) => { const [r, c] = p ?? [0, -1]; return [Math.max(0, Math.min(rows.length - 1, r + d[e.key][0])), Math.max(0, Math.min(stages.length - 1, c + d[e.key][1]))] })
+  }
+  return (
+    <Frame
+      kind="stage-bars" title={title} subtitle={subtitle} legend={<Legend names={stages} kind="box" />}
+      summary={`${rows.length} rows, stages ${stages.join(', ')}`}
+      table={{ head: ['', ...stages], rows: rows.map((r, i) => [r.label, ...r.values.map((v, j) => `${format(v)} (${shares[i][j]}%)`)]) }}
+      onKeyDown={onKeyDown} onBlur={() => setPos(null)}
+      status={pos && <Readout heading={`${rows[pos[0]].label} · ${stages[pos[1]]}`} items={[{ i: pos[1], name: '', value: `${shares[pos[0]][pos[1]]}% · ${format(rows[pos[0]].values[pos[1]] ?? 0)}` }]} />}
+    >
+      <ul ref={ref} className="m-0 list-none space-y-2 p-0">
+        {rows.map((r, i) => {
+          let acc = 0
+          return (
+            <li key={r.label} className={`grid grid-cols-[7rem_1fr] items-center gap-3 ${pos === null || pos[0] === i ? '' : 'opacity-60'}`}>
+              <span className="truncate text-xs text-(--pance-color-dataviz-ink-muted)">{r.label}</span>
+              <svg data-pance-plot aria-hidden role="presentation" width={barW} height={24} className="block">
+                <Patterns id={`${pid}-${i}`} count={stages.length} />
+                {shares[i].map((s, j) => {
+                  const x = (acc / 100) * barW, sw = Math.max(0, (s / 100) * barW - 2); acc += s
+                  if (s <= 0) return null
+                  const on = pos?.[0] === i && pos?.[1] === j
+                  return (
+                    <g key={j} onMouseEnter={() => setPos([i, j])} onMouseLeave={() => setPos(null)}>
+                      <rect x={x} y={0} width={sw} height={24} className={SERIES_FILL[j % 8]} />
+                      {patternOf(`${pid}-${i}`, j) && <rect x={x} y={0} width={sw} height={24} fill={patternOf(`${pid}-${i}`, j)} />}
+                      {on && <rect x={x + 1} y={1} width={Math.max(0, sw - 2)} height={22} fill="none" className="stroke-(--pance-color-dataviz-ink)" strokeWidth={2} />}
+                    </g>
+                  )
+                })}
+              </svg>
+            </li>
+          )
+        })}
+      </ul>
     </Frame>
   )
 }

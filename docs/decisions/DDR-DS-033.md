@@ -1,6 +1,6 @@
 # DDR-DS-033: Forced colours keep focus and state visible
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
 - **Owner:** Design (Jonathan Lerma)
 

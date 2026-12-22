@@ -1,6 +1,6 @@
 # DDR-DS-038: Search field, close button, announcer, label and fieldset
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
 - **Owner:** Design (Jonathan Lerma)
 

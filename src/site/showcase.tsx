@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Delta, Sparkline as LibSparkline, MetricCard as LibMetricCard, DataTable as LibDataTable, Pagination as LibPagination, type Column, LineChart as LibLineChart, BarChart as LibBarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart, Meter, NotificationCenter, ConfirmDialog, type NotificationItem, DatePicker, DateRangePicker, Calendar, toISODate, type DateRange, Spinner, EmptyState, Link as LibLink } from '../components'
+import { Delta, Sparkline as LibSparkline, MetricCard as LibMetricCard, DataTable as LibDataTable, Pagination as LibPagination, type Column, LineChart as LibLineChart, BarChart as LibBarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart, Meter, FunnelChart, RadarChart, SankeyChart, StageBarChart, NotificationCenter, ConfirmDialog, type NotificationItem, DatePicker, DateRangePicker, Calendar, toISODate, type DateRange, Spinner, EmptyState, Link as LibLink } from '../components'
 import { hitArea } from '../components/a11y'
 import {
   Waveform,
@@ -5227,6 +5227,41 @@ export function DataVizPage() {
       <Section title={t('dataviz.scatter.title')} hint={t('dataviz.scatter.hint')}>
         <ScatterChart points={scatterData} title={t('dataviz.scatter.chartTitle')} subtitle={t('dataviz.scatter.chartSub')}
           xLabel={t('dataviz.scatter.x')} yLabel={t('dataviz.scatter.y')} />
+      </Section>
+
+      {/* ── Funnel, radar, Sankey and stage bars (DDR-DS-039) ───────── */}
+      <Section title={t('dataviz.funnel.title')} hint={t('dataviz.funnel.hint')}>
+        <FunnelChart title={t('dataviz.funnel.chartTitle')} subtitle={t('dataviz.funnel.chartSub')} format={(n) => n.toLocaleString(locale)} stages={[
+          { label: t('dataviz.funnel.visits'), value: 12400 }, { label: t('dataviz.funnel.signups'), value: 4960 }, { label: t('dataviz.funnel.trials'), value: 2230 },
+          { label: t('dataviz.funnel.paid'), value: 890 }, { label: t('dataviz.funnel.renewed'), value: 610 },
+        ]} />
+      </Section>
+
+      <Section title={t('dataviz.radar.title')} hint={t('dataviz.radar.hint')}>
+        <RadarChart title={t('dataviz.radar.chartTitle')} subtitle={t('dataviz.radar.chartSub')} max={100}
+          axes={(['docs', 'a11y', 'tokens', 'figma', 'tests', 'governance'] as const).map((k) => t(`dataviz.radar.${k}`))}
+          series={[{ name: t('dataviz.radar.now'), values: [70, 85, 80, 65, 75, 50] }, { name: t('dataviz.radar.goal'), values: [90, 95, 85, 85, 90, 80] }]} />
+      </Section>
+
+      <Section title={t('dataviz.sankey.title')} hint={t('dataviz.sankey.hint')}>
+        <SankeyChart title={t('dataviz.sankey.chartTitle')} subtitle={t('dataviz.sankey.chartSub')} format={(n) => n.toLocaleString(locale)}
+          nodes={(['organic', 'ads', 'referrals', 'trial', 'direct', 'paid', 'left'] as const).map((id) => ({ id, label: t(`dataviz.sankey.${id}`) }))}
+          links={[
+            { source: 'organic', target: 'trial', value: 3600 }, { source: 'organic', target: 'direct', value: 1600 },
+            { source: 'ads', target: 'trial', value: 2300 }, { source: 'ads', target: 'direct', value: 2400 },
+            { source: 'referrals', target: 'trial', value: 1500 }, { source: 'referrals', target: 'direct', value: 1000 },
+            { source: 'trial', target: 'paid', value: 2900 }, { source: 'trial', target: 'left', value: 4500 },
+            { source: 'direct', target: 'paid', value: 1200 }, { source: 'direct', target: 'left', value: 3800 },
+          ]} />
+      </Section>
+
+      <Section title={t('dataviz.stage.title')} hint={t('dataviz.stage.hint')}>
+        <StageBarChart title={t('dataviz.stage.chartTitle')} subtitle={t('dataviz.stage.chartSub')} format={(n) => `${n} h`}
+          stages={(['proposal', 'design', 'code', 'docs'] as const).map((k) => t(`dataviz.stage.${k}`))}
+          rows={[
+            { label: t('dataviz.stage.button'), values: [2, 6, 10, 4] }, { label: t('dataviz.stage.table'), values: [6, 14, 30, 10] },
+            { label: t('dataviz.stage.date'), values: [4, 12, 24, 8] }, { label: t('dataviz.stage.palette'), values: [3, 8, 16, 6] },
+          ]} />
       </Section>
 
       {/* ── Meters / progress ─────────────────────────────────────── */}

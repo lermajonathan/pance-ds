@@ -353,6 +353,7 @@ function SiteLabels({ children }: { children: ReactNode }) {
     previousPage: t('ui.data.previousPage'), nextPage: t('ui.data.nextPage'), page: (n: number) => t('ui.data.page', { n }),
     range: (from: number, to: number, total: number) => t('ui.data.range', { from, to, total }),
     viewAsTable: t('ui.data.viewAsTable'), viewAsChart: t('ui.data.viewAsChart'), chartKeyboardHint: t('ui.data.chartKeyboardHint'),
+    ofFirst: (percent: string) => t('ui.data.ofFirst', { percent }), ofPrevious: (percent: string) => t('ui.data.ofPrevious', { percent }), flowIn: t('ui.data.flowIn'), flowOut: t('ui.data.flowOut'), flowFrom: t('ui.data.flowFrom'), flowTo: t('ui.data.flowTo'),
     locale: t('ui.date.locale'), firstDayOfWeek: Number(t('ui.date.firstDay')), previousMonth: t('ui.date.previousMonth'),
     nextMonth: t('ui.date.nextMonth'), chooseDate: t('ui.date.chooseDate'), chooseDateRange: t('ui.date.chooseRange'),
     today: t('ui.date.today'), clearDate: t('ui.date.clear'), rangeStart: t('ui.date.rangeStart'), rangeEnd: t('ui.date.rangeEnd'),

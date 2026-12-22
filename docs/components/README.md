@@ -1,6 +1,6 @@
 # Components
 
-83 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+87 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -42,11 +42,15 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 | [`BarChart`](bar-chart.md) | Compares values across categories, grouped or stacked. |
 | [`DivergingBarChart`](diverging-bar-chart.md) | Bars growing left and right of a zero line for positive and negative values. |
 | [`DonutChart`](donut-chart.md) | Shows parts of a whole. |
+| [`FunnelChart`](funnel-chart.md) | How a starting group drops out across ordered stages, with each stage's share of the start and of the stage before. |
 | [`Heatmap`](heatmap.md) | A grid where cell intensity shows a value. |
 | [`LineChart`](line-chart.md) | Trends over a continuous or ordered axis. |
 | [`Meter`](meter.md) | One measurement against a known maximum, such as storage used. |
+| [`RadarChart`](radar-chart.md) | A few series compared over the same 3 to 8 measures, on one scale. |
 | [`RankedBarChart`](ranked-bar-chart.md) | Horizontal bars sorted by value, for rankings. |
+| [`SankeyChart`](sankey-chart.md) | How a total splits and moves between stages, from left to right, with flows as thick as their value. |
 | [`ScatterChart`](scatter-chart.md) | Two numeric measures per point, to show correlation or outliers. |
+| [`StageBarChart`](stage-bar-chart.md) | One 100% bar per item, split into the same stages, to compare how each item divides. |
 
 ## Navigation
 
