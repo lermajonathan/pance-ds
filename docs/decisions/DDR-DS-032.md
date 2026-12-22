@@ -1,6 +1,6 @@
 # DDR-DS-032: High-contrast mode in light and dark
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
 - **Owner:** Design (Jonathan Lerma)
 

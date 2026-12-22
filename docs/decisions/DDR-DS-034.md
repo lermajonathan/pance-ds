@@ -1,6 +1,6 @@
 # DDR-DS-034: Command palette
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
 - **Owner:** Design (Jonathan Lerma)
 

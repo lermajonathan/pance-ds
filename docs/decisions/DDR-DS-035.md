@@ -1,6 +1,6 @@
 # DDR-DS-035: Tree view
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
 - **Owner:** Design (Jonathan Lerma)
 

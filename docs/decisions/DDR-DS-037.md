@@ -1,6 +1,6 @@
 # DDR-DS-037: Slider, and RangeSlider deprecated
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
 - **Owner:** Design (Jonathan Lerma)
 
