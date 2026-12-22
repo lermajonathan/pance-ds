@@ -56,6 +56,8 @@ jobs:
         run: pnpm test:commandpalette
       - name: Tree view logic (visible nodes, keys, typeahead)
         run: pnpm test:treeview
+      - name: Context menu logic (keys, native menu in text fields, placement)
+        run: pnpm test:contextmenu
       - name: Install Chromium for accessibility tests
         run: pnpm exec playwright install --with-deps chromium
       - name: Accessibility (keyboard patterns + axe-core)

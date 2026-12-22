@@ -77,6 +77,7 @@ import {
   Divider,
   TagInput,
   Panel,
+  ContextMenu,
   type DropdownItem,
   type ToastItem,
   type AccordionItem,
@@ -105,6 +106,7 @@ import {
   IconDownload,
   IconEdit,
   IconExternal,
+  IconArticle,
   IconFolder,
   IconGauge,
   IconGear,
@@ -2924,6 +2926,49 @@ function CommandPaletteDemo() {
   )
 }
 
+const CONTEXT_FILES = [
+  { name: 'q3-report.pdf', size: '2.4 MB' },
+  { name: 'logo-final.svg', size: '18 KB' },
+  { name: 'budget.xlsx', size: '96 KB' },
+]
+
+/* ContextMenu (DDR-DS-036): a right-click or Shift+F10 opens the actions of a file,
+   and the row's More button opens the same actions, so they can always be found. */
+function ContextMenuDemo() {
+  const { t } = useI18n()
+  const [last, setLast] = useState<string | null>(null)
+  const actionsFor = (name: string): DropdownItem[] => {
+    const run = (action: string) => () => setLast(t('overlays.context.last', { action, name }))
+    return [
+      { label: t('overlays.context.rename'), Icon: IconEdit, onClick: run(t('overlays.context.rename')) },
+      { label: t('overlays.context.duplicate'), Icon: IconCopy, onClick: run(t('overlays.context.duplicate')) },
+      { label: t('overlays.context.openTab'), Icon: IconExternal, onClick: run(t('overlays.context.openTab')) },
+      { label: t('overlays.context.download'), Icon: IconDownload, disabled: true },
+      { type: 'separator' },
+      { label: t('overlays.context.delete'), Icon: IconTrash, danger: true, onClick: run(t('overlays.context.delete')) },
+    ]
+  }
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-3">
+      <ul aria-label={t('overlays.context.files')} data-pance-edge="" className="flex flex-col gap-0.5 rounded-xl border border-line bg-surface p-1.5">
+        {CONTEXT_FILES.map((f) => (
+          <li key={f.name}>
+            <ContextMenu label={t('overlays.context.label', { name: f.name })} items={actionsFor(f.name)} className="flex items-center gap-2 rounded-lg pe-1.5 ps-3 hover:bg-ground">
+              <IconArticle className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+              <button type="button" onClick={() => setLast(t('overlays.context.opened', { name: f.name }))} className="pance-focus min-w-0 flex-1 truncate rounded-md py-2.5 text-start text-sm text-ink-soft">
+                {f.name}
+              </button>
+              <span className="font-mono text-11 text-ink-muted">{f.size}</span>
+              <DropdownMenu align="end" label={t('overlays.context.label', { name: f.name })} trigger={<IconButton Icon={IconDots} label={t('overlays.context.more', { name: f.name })} />} items={actionsFor(f.name)} />
+            </ContextMenu>
+          </li>
+        ))}
+      </ul>
+      <p data-context-result="" aria-live="polite" className="text-sm text-ink-muted">{last ?? t('overlays.context.none')}</p>
+    </div>
+  )
+}
+
 export function OverlaysPage() {
   /* Modal state */
   const { t } = useI18n()
@@ -3086,6 +3131,13 @@ export function OverlaysPage() {
       <Section title={t('overlays.command.title')} hint={t('overlays.command.hint')}>
         <Demo>
           <CommandPaletteDemo />
+        </Demo>
+      </Section>
+
+      {/* Context menu */}
+      <Section title={t('overlays.context.title')} hint={t('overlays.context.hint')}>
+        <Demo>
+          <ContextMenuDemo />
         </Demo>
       </Section>
 

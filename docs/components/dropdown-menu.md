@@ -37,7 +37,7 @@ Source: [`src/components/overlays.tsx`](../../src/components/overlays.tsx) · Fi
 
 ## Related
 
-[`SplitButton`](split-button.md) · [`Popover`](popover.md) · [`Select`](select.md)
+[`ContextMenu`](context-menu.md) · [`SplitButton`](split-button.md) · [`Popover`](popover.md) · [`Select`](select.md)
 
 ## Example
 

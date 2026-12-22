@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 77 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 78 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -25,7 +25,7 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 
 ## Components
 
-77 components. Props are generated from the TypeScript source.
+78 components. Props are generated from the TypeScript source.
 
 ### Accordion
 
@@ -794,6 +794,58 @@ Source: [`src/components/dialogs.tsx`](https://github.com/lermajonathan/pance-ds
 <ConfirmDialog open={open} onClose={close} onConfirm={remove} title="Delete stream?" description="Events will be lost." confirmLabel="Delete stream" requireText="checkout-events" />
 ```
 
+### ContextMenu
+
+> Actions on the thing under the pointer, opened with a right-click or Shift+F10. It draws the same menu as DropdownMenu.
+
+```tsx
+import { ContextMenu } from '@pance/react'
+```
+
+Source: [`src/components/overlays.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/overlays.tsx) · Figma: `Menu`, `Menu item` · Tokens: `dropdown-menu.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Actions on an item in a dense list or canvas: files, rows, cards, nodes.
+- Pass the same items to a DropdownMenu behind a visible More button on that item.
+
+#### When not to use
+
+- The only way to reach an action: a context menu cannot be seen and many people never try a right-click. Every action must also be behind a visible button.
+- Text fields: the browser keeps its own menu there for copy, paste and spelling.
+- Touch-only layouts: there is no long press; use the visible button.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | **required** | The area that opens the menu, such as a row or a card. |
+| `items` | `DropdownItem[]` | **required** | The same items as DropdownMenu. |
+| `label` | `string` | **required** | Accessible name for the menu, naming the thing it acts on: "Actions for report.pdf". |
+| `disabled` | `boolean` | `false` | Leaves the browser's own menu in place. |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- The same WAI-ARIA menu as DropdownMenu, named by `label`: arrows and Home/End move and skip disabled actions; Enter runs an action and closes; Escape closes and focus returns; Tab closes and moves on.
+- A right-click opens the menu at the pointer; Shift+F10 or the Menu key opens it below the area that holds focus. Focus moves to the first action.
+- The menu flips to fit the screen and keeps the reading direction in right-to-left.
+- In forced colours the focused action takes the system colours; in high contrast the menu gets its 2 px edge.
+
+#### Content
+
+- Name the menu after the thing it acts on: "Actions for report.pdf". Items are verbs; put destructive items last and mark them `danger`.
+
+#### Related
+
+[`DropdownMenu`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/dropdown-menu.md) · [`Popover`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/popover.md)
+
+#### Example
+
+```tsx
+<ContextMenu label="Actions for report.pdf" items={items}><div className="flex items-center gap-2"><button type="button">report.pdf</button><DropdownMenu label="Actions for report.pdf" items={items} trigger={<IconButton Icon={IconDots} label="More actions for report.pdf" />} /></div></ContextMenu>
+```
+
 ### CountBadge
 
 > A compact numeric counter, capped at `max` (shows `99+`).
@@ -1252,7 +1304,7 @@ Source: [`src/components/overlays.tsx`](https://github.com/lermajonathan/pance-d
 
 #### Related
 
-[`SplitButton`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/split-button.md) · [`Popover`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/popover.md) · [`Select`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/select.md)
+[`ContextMenu`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/context-menu.md) · [`SplitButton`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/split-button.md) · [`Popover`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/popover.md) · [`Select`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/select.md)
 
 #### Example
 
@@ -3736,3 +3788,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-033 (Proposed, 2026-12-21): Forced colours keep focus and state visible
 - DDR-DS-034 (Proposed, 2026-12-21): Command palette
 - DDR-DS-035 (Proposed, 2026-12-22): Tree view
+- DDR-DS-036 (Proposed, 2026-12-22): Context menu

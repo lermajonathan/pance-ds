@@ -1,8 +1,10 @@
-/* Pance · Overlays — Tooltip, Modal, Drawer, Popover, DropdownMenu */
-import { createElement, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+/* Pance · Overlays — Tooltip, Modal, Drawer, Popover, DropdownMenu, ContextMenu */
+import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useLabels } from './labels'
 import { IconX, type IconType } from '../icons'
-import { focusableIn, listKeyNav, mergeTriggerProps, useDialogFocus, useKeepInView } from './a11y'
+import { focusableIn, isRtl, listKeyNav, mergeTriggerProps, useDialogFocus, useKeepInView } from './a11y'
+import { isContextMenuKey, placeMenu, wantsNativeMenu } from './context-menu-logic'
 import { type Severity, TONE } from './shared'
 
 /* Closes a floating layer on outside pointer-down. */
@@ -276,6 +278,11 @@ export type DropdownItem =
 
 type ActionItem = Extract<DropdownItem, { label: string; type?: 'item' }>
 const isAction = (i: DropdownItem): i is ActionItem => i.type === undefined || i.type === 'item'
+/* Index of the first (Home) or last (End) action that is not disabled. */
+const edgeAction = (items: DropdownItem[], key: 'Home' | 'End') => {
+  const actions = items.filter(isAction)
+  return listKeyNav(key, 0, actions.length, (i) => !!actions[i].disabled) ?? 0
+}
 
 export function DropdownMenu({
   trigger, items, align = 'start', label,
@@ -289,7 +296,6 @@ export function DropdownMenu({
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
-  const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
   const menuId = useId()
   const menuRef = useRef<HTMLUListElement>(null)
   const fit = useKeepInView(menuRef, open)
@@ -298,11 +304,7 @@ export function DropdownMenu({
     const raf = requestAnimationFrame(() => menuRef.current?.scrollIntoView({ block: 'nearest' }))
     return () => cancelAnimationFrame(raf)
   }, [open])
-  const actions = items.filter(isAction)
   useOutsideClose(ref, open, () => setOpen(false))
-  useEffect(() => {
-    if (open) itemRefs.current[active]?.focus({ preventScroll: true })
-  }, [open, active])
 
   const openAt = (i: number) => {
     setActive(i)
@@ -312,68 +314,212 @@ export function DropdownMenu({
     setOpen(false)
     if (refocus) focusableIn(ref.current)[0]?.focus()
   }
-  const firstEnabled = () => listKeyNav('Home', 0, actions.length, (i) => !!actions[i].disabled) ?? 0
-  const lastEnabled = () => listKeyNav('End', 0, actions.length, (i) => !!actions[i].disabled) ?? 0
 
   const onTriggerKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); openAt(firstEnabled()) }
-    if (e.key === 'ArrowUp') { e.preventDefault(); openAt(lastEnabled()) }
-  }
-  const onMenuKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() ; return }
-    if (e.key === 'Tab') { close(false); return }
-    const next = listKeyNav(e.key, active, actions.length, (i) => !!actions[i].disabled)
-    if (next !== null) { e.preventDefault(); setActive(next) }
+    if (e.key === 'ArrowDown') { e.preventDefault(); openAt(edgeAction(items, 'Home')) }
+    if (e.key === 'ArrowUp') { e.preventDefault(); openAt(edgeAction(items, 'End')) }
   }
 
-  let actionIndex = -1
   return (
     <div ref={ref} className="relative inline-flex">
       {mergeTriggerProps(trigger, {
         'aria-haspopup': 'menu',
         'aria-expanded': open,
         'aria-controls': open ? menuId : undefined,
-        onClick: () => (open ? close(false) : openAt(firstEnabled())),
+        onClick: () => (open ? close(false) : openAt(edgeAction(items, 'Home'))),
         onKeyDown: onTriggerKey,
       })}
       {open && (
-        <ul
-          ref={menuRef}
+        <MenuList
+          menuRef={menuRef}
           id={menuId}
-          role="menu"
-          data-pance-edge=""
-          aria-label={label}
-          onKeyDown={onMenuKey}
+          label={label}
+          items={items}
+          active={active}
+          setActive={setActive}
+          onClose={close}
           style={fit.dx ? { transform: `translateX(${fit.dx}px)` } : undefined}
-          className={`absolute z-40 min-w-(--pance-dropdown-menu-min-width) overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-popover ${fit.up ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} ${align === 'end' ? 'end-0' : 'start-0'}`}
-        >
-          {items.map((item, i) => {
-            if (item.type === 'separator') return <li key={i} role="separator" className="my-1 border-t border-line-soft" />
-            if (item.type === 'label') return (
-              <li key={i} role="presentation" className="px-2.5 pb-1 pt-2 font-mono text-10 font-semibold uppercase tracking-wider text-ink-muted">{item.label}</li>
-            )
-            const idx = ++actionIndex
-            return (
-              <li key={i} role="none">
-                <button
-                  ref={(el) => { itemRefs.current[idx] = el }}
-                  type="button"
-                  role="menuitem"
-                  tabIndex={idx === active ? 0 : -1}
-                  disabled={item.disabled}
-                  aria-disabled={item.disabled || undefined}
-                  onMouseEnter={() => !item.disabled && setActive(idx)}
-                  onClick={() => { item.onClick?.(); close() }}
-                  className={`pance-focus flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-(--pance-opacity-disabled) ${item.danger ? 'text-danger hover:bg-danger-soft focus-visible:bg-danger-soft' : 'text-ink-soft hover:bg-ground hover:text-ink focus-visible:bg-ground'}`}
-                >
-                  {item.Icon && <item.Icon className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />}
-                  <span className="flex-1 text-start">{item.label}</span>
-                  {item.shortcut && <kbd className="font-mono text-10 text-ink-muted">{item.shortcut}</kbd>}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+          className={`absolute z-40 ${fit.up ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} ${align === 'end' ? 'end-0' : 'start-0'}`}
+        />
+      )}
+    </div>
+  )
+}
+
+/* The menu that DropdownMenu and ContextMenu share (DDR-DS-036): one keyboard, one look.
+   Arrows and Home/End move and skip disabled actions; Enter or Space runs an action and closes;
+   Escape closes and returns focus; Tab closes and lets focus move on. */
+function MenuList({ items, label, id, active, setActive, onClose, menuRef, className, style, ...rest }: {
+  items: DropdownItem[]
+  label?: string
+  id?: string
+  active: number
+  setActive: (i: number) => void
+  onClose: (refocus: boolean) => void
+  menuRef: React.RefObject<HTMLUListElement | null>
+  className: string
+  style?: React.CSSProperties
+  dir?: 'ltr' | 'rtl'
+  'data-pance-context-menu'?: string
+}) {
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const actions = items.filter(isAction)
+  useEffect(() => {
+    itemRefs.current[active]?.focus({ preventScroll: true })
+  }, [active])
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(true); return }
+    if (e.key === 'Tab') { onClose(false); return }
+    const next = listKeyNav(e.key, active, actions.length, (i) => !!actions[i].disabled)
+    if (next !== null) { e.preventDefault(); setActive(next) }
+  }
+
+  let actionIndex = -1
+  return (
+    <ul
+      ref={menuRef}
+      id={id}
+      role="menu"
+      data-pance-edge=""
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      style={style}
+      {...rest}
+      className={`min-w-(--pance-dropdown-menu-min-width) overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-popover ${className}`}
+    >
+      {items.map((item, i) => {
+        if (item.type === 'separator') return <li key={i} role="separator" className="my-1 border-t border-line-soft" />
+        if (item.type === 'label') return (
+          <li key={i} role="presentation" className="px-2.5 pb-1 pt-2 font-mono text-10 font-semibold uppercase tracking-wider text-ink-muted">{item.label}</li>
+        )
+        const idx = ++actionIndex
+        return (
+          <li key={i} role="none">
+            <button
+              ref={(el) => { itemRefs.current[idx] = el }}
+              type="button"
+              role="menuitem"
+              tabIndex={idx === active ? 0 : -1}
+              disabled={item.disabled}
+              aria-disabled={item.disabled || undefined}
+              onMouseEnter={() => !item.disabled && setActive(idx)}
+              onClick={() => { item.onClick?.(); onClose(true) }}
+              className={`pance-focus flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-(--pance-opacity-disabled) ${item.danger ? 'text-danger hover:bg-danger-soft focus-visible:bg-danger-soft' : 'text-ink-soft hover:bg-ground hover:text-ink focus-visible:bg-ground'}`}
+            >
+              {item.Icon && <item.Icon className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />}
+              <span className="flex-1 text-start">{item.label}</span>
+              {item.shortcut && <kbd className="font-mono text-10 text-ink-muted">{item.shortcut}</kbd>}
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/* ── ContextMenu ───────────────────────────────────────────────────────────
+   Actions on the thing under the pointer (DDR-DS-036). A right-click opens the menu
+   at the pointer; Shift+F10 or the Menu key opens it below the area that holds focus.
+   It draws the same menu as DropdownMenu. Text fields keep the browser's own menu.
+   The menu cannot be seen before it opens, so put every action behind a visible
+   button too, such as a DropdownMenu with the same items. */
+export function ContextMenu({
+  children, items, label, disabled = false, className = '',
+}: {
+  /** The area that opens the menu, such as a row or a card. */
+  children: ReactNode
+  /** The same items as DropdownMenu. */
+  items: DropdownItem[]
+  /** Accessible name for the menu, naming the thing it acts on: "Actions for report.pdf". */
+  label: string
+  /** Leaves the browser's own menu in place. */
+  disabled?: boolean
+  className?: string
+}) {
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null)
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null)
+  const [active, setActive] = useState(0)
+  const [dir, setDir] = useState<'ltr' | 'rtl'>('ltr')
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const menuRef = useRef<HTMLUListElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
+  const openRef = useRef(false)
+  const menuId = useId()
+  const open = at !== null
+
+  const show = (x: number, y: number, from: HTMLElement | null) => {
+    returnTo.current = from
+    openRef.current = true
+    setDir(isRtl(wrapRef.current) ? 'rtl' : 'ltr')
+    setActive(edgeAction(items, 'Home'))
+    setPos(null)
+    setAt({ x, y })
+  }
+  const close = (refocus = true) => {
+    openRef.current = false
+    setAt(null)
+    if (refocus) returnTo.current?.focus({ preventScroll: true })
+  }
+
+  useLayoutEffect(() => {
+    const el = menuRef.current
+    if (!at || !el) return
+    const r = el.getBoundingClientRect()
+    setPos(placeMenu({ x: at.x, y: at.y, width: r.width, height: r.height, viewW: window.innerWidth, viewH: window.innerHeight, rtl: dir === 'rtl' }))
+  }, [at, dir])
+  useOutsideClose(menuRef, open, () => close(false))
+  useEffect(() => {
+    if (!open) return
+    const onResize = () => close(false)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  const inMenu = (t: EventTarget | null) => t instanceof Element && !!t.closest('[role="menu"]')
+  const keyAnchor = () => {
+    const r = wrapRef.current!.getBoundingClientRect()
+    return { x: isRtl(wrapRef.current) ? r.right : r.left, y: r.bottom }
+  }
+
+  const onContextMenu = (e: React.MouseEvent) => {
+    if (disabled) return
+    // Our own menu, or the browser's second event after Shift+F10: never the browser menu on top.
+    if (openRef.current || menuRef.current?.contains(e.target as Node)) { e.preventDefault(); return }
+    if (inMenu(e.target) || wantsNativeMenu(e.target as HTMLElement)) return
+    e.preventDefault()
+    const target = e.target as Node
+    const from = focusableIn(wrapRef.current).find((el) => el.contains(target)) ?? focusableIn(wrapRef.current)[0] ?? null
+    // A menu key that the browser turned into a contextmenu event has no pointer position.
+    if (e.clientX === 0 && e.clientY === 0) { const a = keyAnchor(); show(a.x, a.y, from); return }
+    show(e.clientX, e.clientY, from)
+  }
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled || openRef.current || !isContextMenuKey(e)) return
+    if (inMenu(e.target) || wantsNativeMenu(e.target as HTMLElement)) return
+    e.preventDefault()
+    const a = keyAnchor()
+    show(a.x, a.y, document.activeElement instanceof HTMLElement ? document.activeElement : null)
+  }
+
+  return (
+    <div ref={wrapRef} data-pance-context="" onContextMenu={onContextMenu} onKeyDown={onKeyDown} className={className}>
+      {children}
+      {open && typeof document !== 'undefined' && createPortal(
+        <MenuList
+          menuRef={menuRef}
+          id={menuId}
+          label={label}
+          items={items}
+          active={active}
+          setActive={setActive}
+          onClose={close}
+          dir={dir}
+          data-pance-context-menu=""
+          style={{ left: pos?.left ?? at.x, top: pos?.top ?? at.y }}
+          className="fixed z-50"
+        />,
+        document.body,
       )}
     </div>
   )

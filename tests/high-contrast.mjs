@@ -48,9 +48,14 @@ const sys = flat.indexOf('@media (prefers-contrast: more) {')
 check(sys >= 0 && flat.slice(sys).includes(`:root:not([data-contrast]) [data-pance-edge] ${EDGE}`), 'components.css: [data-pance-edge] needs the same outline under prefers-contrast: more when the page sets no data-contrast')
 const src = (f) => fs.readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8')
 const fnBody = (file, name) => { const s = src(file); const i = s.indexOf(`export function ${name}(`); return i < 0 ? '' : s.slice(i, s.indexOf('\nexport ', i + 1) > 0 ? s.indexOf('\nexport ', i + 1) : undefined) }
-for (const [file, name] of [['layout.tsx', 'Card'], ['layout.tsx', 'Panel'], ['overlays.tsx', 'Modal'], ['overlays.tsx', 'Drawer'], ['overlays.tsx', 'Popover'], ['overlays.tsx', 'DropdownMenu'], ['button.tsx', 'Button']]) {
+for (const [file, name] of [['layout.tsx', 'Card'], ['layout.tsx', 'Panel'], ['overlays.tsx', 'Modal'], ['overlays.tsx', 'Drawer'], ['overlays.tsx', 'Popover'], ['button.tsx', 'Button']]) {
   check(/data-pance-edge/.test(fnBody(file, name)), `${name} must carry data-pance-edge so it gets the high-contrast edge`)
 }
+// DropdownMenu and ContextMenu draw the same menu (DDR-DS-036): the shared MenuList carries the edge for both.
+const ov = src('overlays.tsx')
+const menuList = ov.indexOf('function MenuList(')
+check(menuList >= 0 && /data-pance-edge/.test(ov.slice(menuList, ov.indexOf('\nexport ', menuList) > 0 ? ov.indexOf('\nexport ', menuList) : undefined)), 'the shared MenuList must carry data-pance-edge so both menus get the high-contrast edge')
+for (const name of ['DropdownMenu', 'ContextMenu']) check(/<MenuList\b/.test(fnBody('overlays.tsx', name)), `${name} must draw its menu with the shared MenuList`)
 check(/data-pance-edge=\{variant === 'filled' \|\| variant === 'outlined'/.test(fnBody('button.tsx', 'Button')), 'Button gets the edge only when filled or outlined (text and link buttons have no surface)')
 const files = Object.fromEntries(['primitives', 'semantic', 'components'].map((f) => [f, JSON.parse(fs.readFileSync(new URL(`../tokens/${f}.json`, import.meta.url), 'utf8'))]))
 const c = createContrast(files)
