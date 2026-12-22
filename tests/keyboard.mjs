@@ -325,7 +325,8 @@ await test('DateRangePicker: two picks make a range, band cells are aria-selecte
   await page.keyboard.press('Enter')
   const grid = page.locator('[role="dialog"] [role="grid"]').first()
   await grid.waitFor()
-  await page.getByRole('button', { name: /Clear/ }).click()
+  // Scoped to the open dialog: the Forms page also has "Clear search" buttons.
+  await page.locator('[role="dialog"]').getByRole('button', { name: /Clear/ }).click()
   await trig.focus(); await page.keyboard.press('Enter'); await grid.waitFor()
   await page.locator('[role="dialog"] button[data-date$="-06"]').first().click()
   await page.locator('[role="dialog"] button[data-date$="-09"]').first().click()
