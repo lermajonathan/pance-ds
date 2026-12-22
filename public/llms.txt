@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 76 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 77 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -58,6 +58,7 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 - [Steps](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/steps.md): Shows progress through an ordered process.
 - [TabPanel](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tab-panel.md): The content region linked to a tab.
 - [Tabs](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tabs.md): Switches between related views of the same content without leaving the page.
+- [TreeView](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tree-view.md): A tree for folders, files and other deep hierarchies, with one chosen node.
 
 ## Actions
 

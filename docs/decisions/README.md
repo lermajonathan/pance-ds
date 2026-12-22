@@ -44,3 +44,4 @@ Owned by Design (Jonathan Lerma). The DDR-DS series records decisions about the 
 | [DDR-DS-032](DDR-DS-032.md) | High-contrast mode in light and dark | 2026-12-21 | Proposed |
 | [DDR-DS-033](DDR-DS-033.md) | Forced colours keep focus and state visible | 2026-12-21 | Proposed |
 | [DDR-DS-034](DDR-DS-034.md) | Command palette | 2026-12-21 | Proposed |
+| [DDR-DS-035](DDR-DS-035.md) | Tree view | 2026-12-22 | Proposed |

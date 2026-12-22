@@ -118,6 +118,8 @@ export type PanceLabels = {
   commandHintClose: string
   /** Names screen readers say for drawn keys, e.g. { '⌘': 'Command', '⇧': 'Shift' }. */
   keyNames: Record<string, string>
+  /** TreeView: a branch whose children failed to load. */
+  treeLoadFailed: string
 }
 
 export const defaultLabels: PanceLabels = {
@@ -209,6 +211,7 @@ export const defaultLabels: PanceLabels = {
   commandHintMove: 'to move',
   commandHintSelect: 'to choose',
   commandHintClose: 'to close',
+  treeLoadFailed: 'Could not load the contents',
   keyNames: { '⌘': 'Command', '⇧': 'Shift', '⌥': 'Option', '⌃': 'Control', Ctrl: 'Control', Alt: 'Alt', Shift: 'Shift', '↵': 'Enter', Esc: 'Escape', '↑': 'Up', '↓': 'Down' },
 }
 
