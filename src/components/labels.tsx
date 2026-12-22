@@ -59,6 +59,8 @@ export type PanceLabels = {
   expandRow: (name: string) => string
   collapseRow: (name: string) => string
   clearSearch: string
+  /** Announced when a SearchField is cleared. */
+  searchCleared: string
   pagination: string
   previousPage: string
   nextPage: string
@@ -167,6 +169,7 @@ export const defaultLabels: PanceLabels = {
   expandRow: (n) => `Show details for ${n}`,
   collapseRow: (n) => `Hide details for ${n}`,
   clearSearch: 'Clear search',
+  searchCleared: 'Search cleared',
   pagination: 'Pagination',
   previousPage: 'Previous page',
   nextPage: 'Next page',

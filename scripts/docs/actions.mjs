@@ -27,6 +27,22 @@ export const actions = {
     figma: '`IconButton`',
     example: `<IconButton Icon={IconCopy} label="Copy link" onClick={copy} />`,
   },
+  CloseButton: {
+    cat: 'Actions',
+    summary: 'The × that closes a dialog or dismisses a message. Always a named `type="button"` of at least 24 px.',
+    use: ['Closing a custom dialog, panel or popover.', 'Dismissing a message, a card or a notification: name what goes away.'],
+    avoid: ['Removing a value from a field or a chip: `TagInput` has its own remove button.', 'Cancelling a task: a `Button` that says "Cancel" is clearer.'],
+    a11y: ['Named by `label`, "Close" by default. For a dismissal, name what goes away: "Dismiss Saved".', 'Always `type="button"`, so it never submits the form around it.', '`sm` is 24 px and `md` is 32 px, so both meet WCAG 2.5.8.', 'Modal, Drawer, Alert, Toast, NotificationCenter and SearchField use it.'],
+    content: ['Do not add a visible "Close" next to it; one way to close is enough.'],
+    related: ['IconButton', 'Modal', 'Alert'],
+    tokens: 'button',
+    figma: '`Close button`',
+    props: {
+      size: '`sm` (24 px) for messages and fields, `md` (32 px) for dialogs and drawers.',
+      tone: '`inherit` takes the text colour of the surface it sits on, for solid alerts.',
+    },
+    example: `<CloseButton label="Dismiss Saved" size="sm" onClick={close} />`,
+  },
   ButtonGroup: {
     cat: 'Actions',
     summary: 'Joins related buttons into one control by collapsing inner borders and radii.',

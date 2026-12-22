@@ -125,7 +125,8 @@ check('SearchField renders a named search input', searches.some((t) => t['aria-l
 check('SearchField shows a clear button out of the Tab order when it has text', startTags.some((t) => t.tag === 'button' && t.type === 'button' && t.tabindex === '-1' && t['aria-label'] === 'Clear search'))
 check('SearchField adds a named search region only with landmark', startTags.filter((t) => t.role === 'search').length === 1 && startTags.some((t) => t.role === 'search' && t['aria-label'] === 'Search the docs'))
 const closes = startTags.filter((t) => 'data-pance-close' in t)
-check('CloseButton is a named type="button"', closes.length >= 2 && closes.every((t) => t.tag === 'button' && t.type === 'button') && closes.some((t) => t['aria-label'] === 'Close') && closes.some((t) => t['aria-label'] === 'Dismiss Saved'))
+// The render sits in PanceProvider with close: 'Cerrar', so the default name comes from the labels.
+check('CloseButton is a named type="button" that takes its default name from the labels', closes.length >= 2 && closes.every((t) => t.tag === 'button' && t.type === 'button') && closes.some((t) => t['aria-label'] === 'Cerrar') && closes.some((t) => t['aria-label'] === 'Dismiss Saved'))
 check('Fieldset is a native fieldset with its legend, described by its hint and disabled as a whole', startTags.some((t) => t.tag === 'fieldset' && 'disabled' in t && t['aria-describedby']) && /<legend[^>]*>Shipping address<\/legend>/.test(html))
 check('Label is a label for its control, with the optional marker', startTags.some((t) => t.tag === 'label' && t.for === 'theme-color' && 'data-pance-label' in t) && html.includes('Theme colour'))
 check('useAnnounce and announce are exported', html.includes('EXPORTS:function,function'))

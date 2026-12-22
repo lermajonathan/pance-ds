@@ -1,8 +1,9 @@
 /* Pance · Feedback — Alert, Progress, Skeleton, Spinner, EmptyState, Toast, ToastStack */
 import { type ReactNode } from 'react'
 import { useLabels } from './labels'
-import { IconAlert, IconCheck, IconCheckCircle, IconInfo, IconQuestion, IconSparkle, IconX, type IconType } from '../icons'
+import { IconAlert, IconCheck, IconCheckCircle, IconInfo, IconQuestion, IconSparkle, type IconType } from '../icons'
 import { focus, type Severity, type SurfaceVariant, TONE } from './shared'
+import { CloseButton } from './close-button'
 
 /* ── Alert ──────────────────────────────────────────────────────────────────
    Shares the severity × variant model. Each severity owns a default glyph
@@ -58,13 +59,7 @@ export function Alert({
         {actions && <div className="mt-3 flex flex-wrap gap-2">{actions}</div>}
       </div>
       {onClose && (
-        <button
-          onClick={onClose}
-          aria-label={tt.dismiss}
-          className={`${focus} -m-1 rounded-lg p-1 transition-colors ${solid ? `${t.onSolid} opacity-80 hover:bg-current/15 hover:opacity-100` : 'text-ink-muted hover:bg-current/5 hover:text-ink'}`}
-        >
-          <IconX size={16} />
-        </button>
+        <CloseButton size="sm" label={tt.dismiss} tone={solid ? 'inherit' : 'default'} onClick={onClose} className={`-m-1 ${solid ? t.onSolid : ''}`} />
       )}
     </div>
   )
@@ -197,9 +192,7 @@ export function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: (id: st
           <button type="button" onClick={() => { item.action!.onClick(); onDismiss(item.id) }} className="pance-focus mt-1.5 rounded text-xs font-semibold text-ink-link underline underline-offset-2 hover:no-underline">{item.action.label}</button>
         )}
       </div>
-      <button onClick={() => onDismiss(item.id)} aria-label={tt.dismiss} className="pance-focus -m-1 rounded-lg p-1 text-ink-muted hover:text-ink">
-        <IconX className="h-4 w-4" />
-      </button>
+      <CloseButton size="sm" label={tt.dismiss} onClick={() => onDismiss(item.id)} className="-m-1" />
     </div>
   )
 }

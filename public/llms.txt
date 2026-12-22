@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 79 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 83 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -64,6 +64,7 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 
 - [Button](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/button.md): The primary way to trigger an action.
 - [ButtonGroup](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/button-group.md): Joins related buttons into one control by collapsing inner borders and radii.
+- [CloseButton](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/close-button.md): The × that closes a dialog or dismisses a message.
 - [IconButton](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/icon-button.md): A square, bordered button that shows only an icon.
 - [Link](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/link.md): An inline navigation link that is always underlined, so it never depends on colour alone.
 - [SplitButton](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/split-button.md): A primary action with a menu of alternatives attached.
@@ -91,13 +92,16 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 
 - [Combobox](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/combobox.md): A text field with an autocomplete list of options.
 - [Field](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/field.md): Labels a control and connects its hint, error and character count to it for assistive technology.
+- [Fieldset](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/fieldset.md): Groups several fields under a legend, such as an address, with a native `<fieldset>`.
 - [FileDropzone](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/file-dropzone.md): A drag-and-drop area built on a native file input.
 - [InlineEdit](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/inline-edit.md): Text that turns into an input on click and commits on Enter.
 - [Input](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input.md): A single-line text field in three sizes, with optional leading and trailing icons and error or success states.
 - [InputGroup](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input-group.md): An input with attached prefix, suffix, icons or a button that share one focus ring.
+- [Label](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/label.md): The label that `Field` draws, for a control laid out on its own, with the same required and optional marks.
 - [NumberField](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/number-field.md): A numeric field with − and + buttons.
 - [PinInput](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/pin-input.md): A row of single-character boxes for one-time codes.
 - [RangeSlider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/range-slider.md): Deprecated: use `Slider`.
+- [SearchField](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/search-field.md): A search input with a magnifier and a × that clears it.
 - [Select](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/select.md): A select-only dropdown built as a button plus listbox, with typeahead.
 - [Slider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/slider.md): One value in an interval, picked by dragging or with the arrow keys: a threshold, a volume, a number of replicas.
 - [TagInput](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/tag-input.md): Collects a list of short values as removable chips, with optional suggestions.

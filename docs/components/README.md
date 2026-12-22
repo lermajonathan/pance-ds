@@ -1,6 +1,6 @@
 # Components
 
-79 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+83 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -66,6 +66,7 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 |---|---|
 | [`Button`](button.md) | The primary way to trigger an action. |
 | [`ButtonGroup`](button-group.md) | Joins related buttons into one control by collapsing inner borders and radii. |
+| [`CloseButton`](close-button.md) | The × that closes a dialog or dismisses a message. |
 | [`IconButton`](icon-button.md) | A square, bordered button that shows only an icon. |
 | [`Link`](link.md) | An inline navigation link that is always underlined, so it never depends on colour alone. |
 | [`SplitButton`](split-button.md) | A primary action with a menu of alternatives attached. |
@@ -99,13 +100,16 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 |---|---|
 | [`Combobox`](combobox.md) | A text field with an autocomplete list of options. |
 | [`Field`](field.md) | Labels a control and connects its hint, error and character count to it for assistive technology. |
+| [`Fieldset`](fieldset.md) | Groups several fields under a legend, such as an address, with a native `<fieldset>`. |
 | [`FileDropzone`](file-dropzone.md) | A drag-and-drop area built on a native file input. |
 | [`InlineEdit`](inline-edit.md) | Text that turns into an input on click and commits on Enter. |
 | [`Input`](input.md) | A single-line text field in three sizes, with optional leading and trailing icons and error or success states. |
 | [`InputGroup`](input-group.md) | An input with attached prefix, suffix, icons or a button that share one focus ring. |
+| [`Label`](label.md) | The label that `Field` draws, for a control laid out on its own, with the same required and optional marks. |
 | [`NumberField`](number-field.md) | A numeric field with − and + buttons. |
 | [`PinInput`](pin-input.md) | A row of single-character boxes for one-time codes. |
 | [`RangeSlider`](range-slider.md) | Deprecated: use `Slider`. |
+| [`SearchField`](search-field.md) | A search input with a magnifier and a × that clears it. |
 | [`Select`](select.md) | A select-only dropdown built as a button plus listbox, with typeahead. |
 | [`Slider`](slider.md) | One value in an interval, picked by dragging or with the arrow keys: a threshold, a volume, a number of replicas. |
 | [`TagInput`](tag-input.md) | Collects a list of short values as removable chips, with optional suggestions. |

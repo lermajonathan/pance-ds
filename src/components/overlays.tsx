@@ -2,7 +2,8 @@
 import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useLabels } from './labels'
-import { IconX, type IconType } from '../icons'
+import { type IconType } from '../icons'
+import { CloseButton } from './close-button'
 import { focusableIn, isRtl, listKeyNav, mergeTriggerProps, useDialogFocus, useKeepInView } from './a11y'
 import { isContextMenuKey, placeMenu, wantsNativeMenu } from './context-menu-logic'
 import { type Severity, TONE } from './shared'
@@ -128,9 +129,7 @@ export function Modal({
               <h2 id={titleId} className="font-display text-lg font-bold text-ink">{title}</h2>
               {description && <p id={descId} className="mt-1 text-sm text-ink-muted">{description}</p>}
             </div>
-            <button type="button" onClick={onClose} aria-label={tt.close} className="pance-focus -m-1 shrink-0 rounded-lg p-1 text-ink-muted hover:bg-ground hover:text-ink">
-              <IconX className="h-5 w-5" />
-            </button>
+            <CloseButton onClick={onClose} className="-m-1.5" />
           </div>
           {children && <div className="mt-5">{children}</div>}
         </div>
@@ -202,9 +201,7 @@ export function Drawer({
             <h2 id={titleId} className="font-display text-lg font-bold text-ink">{title}</h2>
             {description && <p id={descId} className="mt-0.5 text-sm text-ink-muted">{description}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label={tt.close} className="pance-focus -m-1 rounded-lg p-1 text-ink-muted hover:bg-ground hover:text-ink">
-            <IconX className="h-5 w-5" />
-          </button>
+          <CloseButton onClick={onClose} className="-m-1.5" />
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
         {footer && <div className="flex justify-end gap-3 border-t border-line-soft px-6 py-4">{footer}</div>}

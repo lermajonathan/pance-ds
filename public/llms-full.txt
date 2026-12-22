@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 79 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 83 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -25,7 +25,7 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 
 ## Components
 
-79 components. Props are generated from the TypeScript source.
+83 components. Props are generated from the TypeScript source.
 
 ### Accordion
 
@@ -636,6 +636,58 @@ Source: [`src/components/selection.tsx`](https://github.com/lermajonathan/pance-
 
 ```tsx
 <CheckboxGroup title="Channels" options={channels} values={selected} onChange={setSelected} />
+```
+
+### CloseButton
+
+> The × that closes a dialog or dismisses a message. Always a named `type="button"` of at least 24 px.
+
+```tsx
+import { CloseButton } from '@pance/react'
+```
+
+Source: [`src/components/close-button.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/close-button.tsx) · Figma: `Close button` · Tokens: `button.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Closing a custom dialog, panel or popover.
+- Dismissing a message, a card or a notification: name what goes away.
+
+#### When not to use
+
+- Removing a value from a field or a chip: `TagInput` has its own remove button.
+- Cancelling a task: a `Button` that says "Cancel" is clearer.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` |  | Accessible name. Defaults to the built-in "Close" text; for a dismissal, name what goes away: "Dismiss Saved". |
+| `size` | `"sm" \| "md"` | `'md'` | `sm` (24 px) for messages and fields, `md` (32 px) for dialogs and drawers. |
+| `tone` | `"default" \| "inherit"` | `'default'` | `inherit` takes the text colour of the surface it sits on, for solid alerts. |
+| `onClick` | `((e: MouseEvent<HTMLButtonElement>) => void)` |  |  |
+| `tabIndex` | `number` |  | Pass -1 to keep it out of the Tab order when a key does the same (SearchField clears with Escape). |
+| `className` | `string` | `''` | Position and margins, e.g. "-m-1". |
+
+#### Accessibility
+
+- Named by `label`, "Close" by default. For a dismissal, name what goes away: "Dismiss Saved".
+- Always `type="button"`, so it never submits the form around it.
+- `sm` is 24 px and `md` is 32 px, so both meet WCAG 2.5.8.
+- Modal, Drawer, Alert, Toast, NotificationCenter and SearchField use it.
+
+#### Content
+
+- Do not add a visible "Close" next to it; one way to close is enough.
+
+#### Related
+
+[`IconButton`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/icon-button.md) · [`Modal`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/modal.md) · [`Alert`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/alert.md)
+
+#### Example
+
+```tsx
+<CloseButton label="Dismiss Saved" size="sm" onClick={close} />
 ```
 
 ### Combobox
@@ -1417,6 +1469,57 @@ Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/b
 </Field>
 ```
 
+### Fieldset
+
+> Groups several fields under a legend, such as an address, with a native `<fieldset>`. `disabled` turns off every field inside it.
+
+```tsx
+import { Fieldset } from '@pance/react'
+```
+
+Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/forms.tsx) · Figma: `Fieldset`
+
+#### When to use
+
+- Fields that only make sense together: an address, a card, a date of birth in three parts.
+- A section of a form that can be turned off as a whole.
+
+#### When not to use
+
+- One question with several options: use `Field` with `group`, and `RadioGroup` or `CheckboxGroup`.
+- Visual grouping only: use `Card` or spacing.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `legend` | `string` | **required** |  |
+| `hint` | `string` |  | A line under the legend that describes the whole group. |
+| `disabled` | `boolean` |  | Disables every field inside the group. |
+| `children` | `ReactNode` | **required** |  |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- A native `<fieldset>` with a `<legend>`: screen readers say the legend when focus enters the group.
+- `hint` describes the whole group through `aria-describedby`.
+- `disabled` disables every field inside, the way the browser does.
+- In high contrast it gets the 2 px edge.
+
+#### Content
+
+- Write the legend as a noun: "Shipping address".
+
+#### Related
+
+[`Field`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/field.md) · [`Label`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/label.md) · [`Card`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/card.md)
+
+#### Example
+
+```tsx
+<Fieldset legend="Shipping address" hint="Where the order goes"><Field label="Street"><Input /></Field><Field label="City"><Input /></Field></Fieldset>
+```
+
 ### FileDropzone
 
 > A drag-and-drop area built on a native file input.
@@ -1701,6 +1804,55 @@ Also accepts native `<input>` attributes.
 
 ```tsx
 <Field label="Website"><InputGroup prefix="https://" suffix=".com"><Input /></InputGroup></Field>
+```
+
+### Label
+
+> The label that `Field` draws, for a control laid out on its own, with the same required and optional marks.
+
+```tsx
+import { Label } from '@pance/react'
+```
+
+Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/forms.tsx) · Figma: `Label`
+
+#### When to use
+
+- A control placed apart from its label, such as a switch at the end of a row.
+- Custom controls named through `aria-labelledby`.
+
+#### When not to use
+
+- A label above a field: use `Field`, which also wires the hint and the error.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | **required** |  |
+| `htmlFor` | `string` |  | The id of a native control (input, select, textarea, button). |
+| `id` | `string` |  | Give it an id to name a control through aria-labelledby. |
+| `required` | `boolean` |  | Draws the required mark. Set aria-required or required on the control too. |
+| `optional` | `boolean` |  |  |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- `htmlFor` points it at a native control; or give it an `id` and pass it to the control (`Toggle`'s `labelledBy`).
+- The required mark is hidden from screen readers: set `required` or `aria-required` on the control too.
+
+#### Content
+
+- Write it as the thing the control sets: "Email me about incidents".
+
+#### Related
+
+[`Field`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/field.md) · [`Fieldset`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/fieldset.md) · [`Toggle`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/toggle.md)
+
+#### Example
+
+```tsx
+<div className="flex items-center justify-between"><Label id="notify-label">Email me about incidents</Label><Toggle on={on} onChange={setOn} labelledBy="notify-label" /></div>
 ```
 
 ### LineChart
@@ -2650,6 +2802,68 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 
 ```tsx
 <ScatterChart title="Latency vs load" xLabel="Requests/s" yLabel="p95 ms" points={[{ label: 'api-1', x: 120, y: 80 }]} />
+```
+
+### SearchField
+
+> A search input with a magnifier and a × that clears it. Escape clears, Enter runs `onSubmit`.
+
+```tsx
+import { SearchField } from '@pance/react'
+```
+
+Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/forms.tsx) · Figma: `Search field` · Tokens: `input.*` in [tokens.md](https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md)
+
+#### When to use
+
+- Filtering a list or a table as the person types.
+- The search of a site or app: add `landmark` so it gets a search region.
+
+#### When not to use
+
+- Suggestions while typing: use `Combobox`, or `CommandPalette` for pages and actions.
+- A field that is not a search: use `Input`.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string` |  | The text, when you control it. Leave it out and use `defaultValue` to let the field keep it. |
+| `defaultValue` | `string` | `''` |  |
+| `onValueChange` | `((value: string) => void)` |  |  |
+| `onSubmit` | `((value: string) => void)` |  | Called with the text on Enter. |
+| `onClear` | `(() => void)` |  | Called after the × or Escape clears the text. |
+| `label` | `string` |  | Accessible name when the field is not inside a Field. With `landmark`, it also names the search region. |
+| `placeholder` | `string` |  | Defaults to the built-in "Search…" text. |
+| `inputSize` | `InputSize` | `'md'` |  |
+| `disabled` | `boolean` |  |  |
+| `landmark` | `boolean` | `false` | Wraps the field in a role="search" region. Use it for the search of a site or app, not for filters. |
+| `name` | `string` |  |  |
+| `id` | `string` |  |  |
+| `className` | `string` | `''` |  |
+
+Also accepts native `<input type="search">`.
+
+#### Accessibility
+
+- The input is `type="search"`, so screen readers announce it as a search.
+- Escape clears the text and keeps focus in the field; on an empty field Escape is left alone, so a dialog around it can still close.
+- The × is named "Clear search" and kept out of the Tab order, because Escape does the same from the keyboard; touch screen readers still reach it.
+- Clearing is announced as "Search cleared" through the announcer (`useAnnounce`).
+- `landmark` wraps it in a `role="search"` region named by `label`. Leave it off for filters, so the page does not fill with search regions.
+
+#### Content
+
+- Say what is searched in the label or placeholder: "Search streams", not just "Search".
+
+#### Related
+
+[`Input`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/input.md) · [`Combobox`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/combobox.md) · [`CommandPalette`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/command-palette.md)
+
+#### Example
+
+```tsx
+<SearchField label="Search streams" value={v} onValueChange={setV} onSubmit={(q) => go('/search?q=' + q)} />
 ```
 
 ### SegmentedControl
@@ -3856,3 +4070,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-035 (Proposed, 2026-12-22): Tree view
 - DDR-DS-036 (Proposed, 2026-12-22): Context menu
 - DDR-DS-037 (Proposed, 2026-12-22): Slider, and RangeSlider deprecated
+- DDR-DS-038 (Proposed, 2026-12-22): Search field, close button, announcer, label and fieldset
