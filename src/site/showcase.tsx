@@ -53,7 +53,7 @@ import {
   Progress,
   Radio,
   RadioCard,
-  RangeSlider,
+  Slider,
   SegmentedControl,
   Select,
   Skeleton,
@@ -1214,29 +1214,21 @@ export function FormsPage() {
         </Card>
       </Section>
 
-      {/* ── 7. Range slider ── */}
+      {/* ── 7. Slider (DDR-DS-037) ── */}
       <Section title={t('forms.slider.title')} hint={t('forms.slider.hint')}>
-        <Card className="space-y-8 p-6">
-          {[
-            { label: t('forms.slider.ingest'), sev: 'primary' as const, val: slider, set: setSlider, hint: t('forms.slider.ingestHint') },
-            { label: t('forms.slider.disk'), sev: 'warning' as const, val: sliderWarn, set: setSliderWarn, hint: t('forms.slider.diskHint') },
-          ].map((r) => (
-            <div key={r.label} className="grid gap-3 md:grid-cols-[1fr_auto]">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-ink-soft">{r.label}</span>
-                  <span className="font-mono font-semibold text-ink">{r.val}%</span>
-                </div>
-                <RangeSlider value={r.val} onChange={r.set} severity={r.sev} label={r.label} valueText={`${r.val}%`} />
-                <p className="text-xs text-ink-muted">{r.hint}</p>
-              </div>
-            </div>
-          ))}
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-ink-soft">{t('forms.slider.danger')}</p>
-            <RangeSlider value={94} onChange={() => {}} severity="danger" label={t('forms.slider.danger')} valueText="94%" />
-            <p className="text-xs text-ink-muted">{t('forms.slider.static')}</p>
-          </div>
+        <Card className="grid gap-8 p-6 md:grid-cols-2">
+          <Field label={t('forms.slider.ingest')} hint={t('forms.slider.ingestHint')}>
+            <Slider value={slider} onValueChange={setSlider} format={(v) => `${v}%`} showValue showLimits />
+          </Field>
+          <Field label={t('forms.slider.disk')} hint={t('forms.slider.diskHint')}>
+            <Slider value={sliderWarn} onValueChange={setSliderWarn} severity="warning" format={(v) => `${v}%`} showValue showLimits />
+          </Field>
+          <Field label={t('forms.slider.replicas')} hint={t('forms.slider.replicasHint')}>
+            <Slider defaultValue={3} min={1} max={5} format={(v) => t('forms.slider.replicasValue', { n: v })} marks={[1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }))} showValue />
+          </Field>
+          <Field label={t('forms.slider.danger')} hint={t('forms.slider.static')}>
+            <Slider value={94} severity="danger" format={(v) => `${v}%`} showValue disabled />
+          </Field>
         </Card>
       </Section>
 
