@@ -3788,3 +3788,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-033 (Proposed, 2026-12-21): Forced colours keep focus and state visible
 - DDR-DS-034 (Proposed, 2026-12-21): Command palette
 - DDR-DS-035 (Proposed, 2026-12-22): Tree view
+- DDR-DS-036 (Proposed, 2026-12-22): Context menu
