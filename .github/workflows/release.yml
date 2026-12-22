@@ -53,6 +53,7 @@ jobs:
       - run: pnpm test:timefield
       - run: pnpm test:commandpalette
       - run: pnpm test:treeview
+      - run: pnpm test:contextmenu
       - name: Publish @pance/tokens
         working-directory: packages/tokens
         run: npm publish ${{ inputs.dry-run && '--dry-run' || '' }}

@@ -860,6 +860,84 @@ await test('TreeView: * opens every closed branch at the same level', async () =
   assert((await src.getAttribute('aria-expanded')) === 'true', '* did not open the branch it was pressed on')
 })
 
+// ContextMenu (DDR-DS-036): the shared WAI-ARIA menu, opened at the pointer or with Shift+F10, with every action
+// also behind a visible More button.
+const ctxRow = () => page.locator('[data-pance-context]').first()
+const ctxMenu = () => page.locator('[role="menu"][data-pance-context-menu]')
+const centerRow = async () => {
+  await page.goto(`${BASE}/overlays`, { waitUntil: 'networkidle' })
+  await ctxRow().evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  return ctxRow()
+}
+
+await test('ContextMenu: a right-click opens a named menu at the pointer with focus on the first action; Escape returns focus', async () => {
+  const row = await centerRow()
+  const b = await row.boundingBox()
+  const x = b.x + 60, y = b.y + b.height / 2
+  await page.mouse.click(x, y, { button: 'right' })
+  const menu = ctxMenu()
+  assert((await settle(() => menu.count(), 1)) === 1, 'no menu after a right-click')
+  assert(((await menu.getAttribute('aria-label')) || '').length > 0, 'the menu has no accessible name')
+  const mb = await menu.boundingBox()
+  assert(Math.abs(mb.x - x) < 4 && Math.abs(mb.y - y) < 4, `the menu is not at the pointer (menu ${Math.round(mb.x)},${Math.round(mb.y)}, pointer ${Math.round(x)},${Math.round(y)})`)
+  const a = await settled((v) => v.role === 'menuitem')
+  assert(a.role === 'menuitem', `expected the first action focused, got ${a.role}`)
+  await page.keyboard.press('Escape')
+  assert((await settle(() => menu.count(), 0)) === 0, 'Escape did not close the menu')
+  assert(await row.evaluate((el) => el.contains(document.activeElement) && document.activeElement !== el), 'focus did not return to the row')
+})
+
+await test('ContextMenu: Shift+F10 on a focused row opens one menu below it; arrows skip the disabled action; Enter runs it and closes', async () => {
+  const row = await centerRow()
+  const btn = row.locator('button').first()
+  await btn.focus()
+  await page.keyboard.press('Shift+F10')
+  const menu = ctxMenu()
+  assert((await settle(() => menu.count(), 1)) === 1, 'Shift+F10 did not open exactly one menu')
+  const rb = await row.boundingBox(), mb = await menu.boundingBox()
+  assert(mb.y >= rb.y + rb.height - 2, 'the menu does not open below the row')
+  const items = await menu.locator('[role="menuitem"]').evaluateAll((els) => els.map((e) => ({ text: e.textContent.trim(), disabled: e.getAttribute('aria-disabled') === 'true' })))
+  const off = items.find((i) => i.disabled)
+  assert(off, 'the demo has no disabled action to check')
+  await settled((v) => v.role === 'menuitem')
+  const seen = []
+  for (let n = 0; n < items.length; n++) {
+    const prev = (await active()).text
+    await page.keyboard.press('ArrowDown')
+    seen.push((await settled((v) => v.text !== prev)).text)
+  }
+  assert(!seen.includes(off.text), 'ArrowDown landed on the disabled action')
+  await page.keyboard.press('Home')
+  const first = (await settled((v) => v.text === items[0].text)).text
+  assert(first === items[0].text, 'Home did not go to the first action')
+  await page.keyboard.press('Enter')
+  assert((await settle(() => menu.count(), 0)) === 0, 'Enter did not close the menu')
+  const said = await page.locator('[data-context-result]').textContent()
+  assert(said.includes(first), `the action did not run: "${said}"`)
+  assert(await btn.evaluate((el) => el === document.activeElement), 'focus did not return to the row')
+})
+
+await test('ContextMenu: every action in the menu is also behind the visible More button of the row', async () => {
+  const row = await centerRow()
+  await row.locator('button').first().focus()
+  await page.keyboard.press('Shift+F10')
+  const menu = ctxMenu()
+  await menu.waitFor()
+  const inContext = await menu.locator('[role="menuitem"]').allTextContents()
+  await page.keyboard.press('Escape')
+  await settle(() => menu.count(), 0)
+  const more = row.locator('[aria-haspopup="menu"]')
+  assert((await more.count()) === 1, 'the row has no visible More button')
+  assert(((await more.getAttribute('aria-label')) || '').length > 0, 'the More button has no name')
+  await more.focus()
+  await page.keyboard.press('Enter')
+  const dd = row.locator('[role="menu"]')
+  await dd.waitFor()
+  const inMore = await dd.locator('[role="menuitem"]').allTextContents()
+  await page.keyboard.press('Escape')
+  assert(inContext.length > 0 && JSON.stringify(inMore) === JSON.stringify(inContext), `the More menu has other actions: [${inMore.join(', ')}] vs [${inContext.join(', ')}]`)
+})
+
 await browser.close()
 for (const r of results) console.log(r.join('  '))
 const failed = results.filter((r) => r[0] === '✗').length
