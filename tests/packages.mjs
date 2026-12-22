@@ -54,7 +54,7 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
     { id: 'src', label: 'src', children: [{ id: 'button', label: 'button.tsx', meta: '8 KB' }, { id: 'site', label: 'site', children: [{ id: 'app', label: 'App.tsx' }] }] },
     { id: 'docs', label: 'docs', hasChildren: true },
   ] }),
-  h(Field, { label: 'Replicas', hint: 'One to five' }, h(Slider, { min: 1, max: 5, defaultValue: 3, showValue: true, marks: [1, 2, 3, 4, 5], format: (v) => `${v} replicas` })),
+  h(Field, { label: 'Replicas', hint: 'One to five' }, h(Slider, { min: 1, max: 5, defaultValue: 3, showValue: true, marks: [1, 2, 3, 4, 5], format: (v) => v + ' replicas' })),
   h(RangeSlider, { value: 40, onChange() {}, label: 'Threshold', valueText: '40 percent' }),
   h(ContextMenu, { label: 'Actions for report.pdf', items: [{ label: 'Rename' }, { type: 'separator' }, { label: 'Delete', danger: true }] }, h('button', { type: 'button' }, 'report.pdf')),
   h(CommandPalette, { open: true, onOpenChange() {}, label: 'Search the docs', groups: [

@@ -3,6 +3,19 @@
 /** Class that applies the Pance focus ring on :focus-visible (see styles/index.css). */
 export const focus = 'pance-focus'
 
+/* Bundlers replace process.env.NODE_ENV in the app that uses Pance; where nothing does, there is no process. */
+declare const process: { env: { NODE_ENV?: string } }
+const warned = new Set<string>()
+/** In development builds only, logs one warning per session for a deprecated API, with its replacement
+ *  (docs/deprecation.md). Production builds stay quiet. */
+export function warnDeprecated(name: string, replacement: string) {
+  let dev = false
+  try { dev = process.env.NODE_ENV !== 'production' } catch { dev = false }
+  if (!dev || warned.has(name)) return
+  warned.add(name)
+  console.warn(`Pance: ${name} is deprecated and will be removed in the next major version. ${replacement}`)
+}
+
 
 /** Severity = what it means. Orthogonal to variant (how loud it is). */
 export type Severity = 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'help' | 'danger' | 'contrast'

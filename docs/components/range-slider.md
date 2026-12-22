@@ -1,20 +1,20 @@
 # RangeSlider
 
-> A native range input for picking a number in an interval.
+> Deprecated: use `Slider`. It is the same control, with `onValueChange` in place of `onChange`, and it is removed in the next major version (DDR-DS-037).
 
 ```tsx
 import { RangeSlider } from '@pance/react'
 ```
 
-Source: [`src/components/forms.tsx`](../../src/components/forms.tsx) · Figma: `Range slider` · Tokens: `range-slider.*` in [tokens.md](../tokens.md)
+Source: [`src/components/forms.tsx`](../../src/components/forms.tsx) · Figma: `Slider` · Tokens: `range-slider.*` in [tokens.md](../tokens.md)
 
 ## When to use
 
-- Approximate values where precision is not critical: volume, thresholds.
+- Existing code only, until you move to `Slider`.
 
 ## When not to use
 
-- Exact values: add an `Input` or use steps. Do not use for two-handle ranges (not supported).
+- New code: use `Slider`.
 
 ## Props
 
@@ -32,12 +32,15 @@ Source: [`src/components/forms.tsx`](../../src/components/forms.tsx) · Figma: `
 
 ## Accessibility
 
-- Native `<input type="range">`: arrows, Home, End and Page keys work.
-- `label` is required outside a `Field`; `valueText` gives a readable value such as "40 percent".
+- Renders a `Slider`, so it has the same keyboard and screen reader behaviour.
+
+## Content
+
+- Move with search and replace: `<RangeSlider value={v} onChange={setV}` becomes `<Slider value={v} onValueChange={setV}`.
 
 ## Related
 
-[`Input`](input.md) · [`Meter`](meter.md)
+[`Slider`](slider.md)
 
 ## Example
 

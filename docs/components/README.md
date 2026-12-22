@@ -1,6 +1,6 @@
 # Components
 
-78 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+79 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -105,8 +105,9 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 | [`InputGroup`](input-group.md) | An input with attached prefix, suffix, icons or a button that share one focus ring. |
 | [`NumberField`](number-field.md) | A numeric field with − and + buttons. |
 | [`PinInput`](pin-input.md) | A row of single-character boxes for one-time codes. |
-| [`RangeSlider`](range-slider.md) | A native range input for picking a number in an interval. |
+| [`RangeSlider`](range-slider.md) | Deprecated: use `Slider`. |
 | [`Select`](select.md) | A select-only dropdown built as a button plus listbox, with typeahead. |
+| [`Slider`](slider.md) | One value in an interval, picked by dragging or with the arrow keys: a threshold, a volume, a number of replicas. |
 | [`TagInput`](tag-input.md) | Collects a list of short values as removable chips, with optional suggestions. |
 | [`Textarea`](textarea.md) | A multi-line text field with a fixed 80px minimum height. |
 | [`TimeField`](time-field.md) | A time-of-day field. |

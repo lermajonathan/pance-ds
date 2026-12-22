@@ -57,7 +57,13 @@ for (const pg of PAGES) {
   const thumb = page.locator('main [data-pance-slider] input[type="range"]:not([disabled])').first()
   if (await thumb.count()) {
     checked++
-    const keeps = await thumb.evaluate((el) => getComputedStyle(el, '::-webkit-slider-thumb').forcedColorAdjust === 'none')
+    // The handle is a pseudo-element, which getComputedStyle does not read reliably, so read the rule itself.
+    const keeps = await thumb.evaluate((el) => {
+      const rules = []
+      const walk = (list) => { for (const r of list) { if (r.cssRules) walk(r.cssRules); if (r.selectorText) rules.push(r) } }
+      for (const sheet of document.styleSheets) { try { walk(sheet.cssRules) } catch {} }
+      return rules.some((r) => r.selectorText.includes('::-webkit-slider-thumb') && r.style.forcedColorAdjust === 'none' && r.parentRule?.conditionText?.includes('forced-colors') && el.matches(r.selectorText.split('::')[0]))
+    })
     if (!keeps) failures.push(`${pg}: a slider handle loses its colour in forced colours, so it disappears`)
   }
   // A checked checkbox or radio is told apart by its fill, which forced colours remove: it must keep a system

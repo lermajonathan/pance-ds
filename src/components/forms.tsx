@@ -2,9 +2,10 @@
 import { createContext, createElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes, type KeyboardEvent, type ClipboardEvent } from 'react'
 import { useLabels } from './labels'
 import { IconAlert, IconCheck, IconCheckCircle, IconChevronDown, IconEdit, IconEye, IconEyeOff, IconMinus, IconPlus, IconSearch, IconX, type IconType } from '../icons'
-import { focus } from './shared'
+import { focus, warnDeprecated } from './shared'
 import { flipArrow, hitArea, isRtl, listKeyNav } from './a11y'
 import { clampNumber, formatNumber, isPartialNumber, parseNumber, stepNumber, type NumberFormatOptions } from './number-field-logic'
+import { normalizeMarks, percentOf, snapValue, type SliderMark } from './slider-logic'
 import { clampTime, formatTime, isPartialTime, parseTime, segmentAt, stepTime, toMinutes, type TimeSegment } from './time-field-logic'
 
 /* ── Inputs ────────────────────────────────────────────────────────────── */
@@ -505,7 +506,130 @@ export function InputGroup({
   )
 }
 
-/* ── Range slider ──────────────────────────────────────────────────────── */
+
+/* ── Slider (DDR-DS-037) ─────────────────────────────────────────────────
+   A native range input for one value in an interval: the browser gives it the
+   slider role, its keys (arrows, Page Up/Down, Home, End) and forced colours.
+   The visible value, limits and marks are hidden from screen readers, because
+   the value is already spoken through aria-valuetext. */
+export function Slider({
+  value,
+  defaultValue,
+  onValueChange,
+  min = 0,
+  max = 100,
+  step = 1,
+  severity = 'primary',
+  label,
+  valueText,
+  format,
+  showValue = false,
+  showLimits = false,
+  marks,
+  disabled,
+  name,
+  id,
+}: {
+  /** The value, when you control it. Leave it out and use `defaultValue` to let the slider keep it. */
+  value?: number
+  defaultValue?: number
+  onValueChange?: (value: number) => void
+  min?: number
+  max?: number
+  step?: number
+  severity?: 'primary' | 'success' | 'warning' | 'danger'
+  /** Accessible name when the slider is not inside a Field. */
+  label?: string
+  /** The value as it is read out, e.g. "40 percent" (aria-valuetext). Defaults to `format(value)`. */
+  valueText?: string | ((value: number) => string)
+  /** Text for the visible value, the limits and marks without a label, e.g. `(v) => v + ' %'`. */
+  format?: (value: number) => string
+  /** Shows the value at the end of the track. */
+  showValue?: boolean
+  /** Shows `min` and `max` under the track. */
+  showLimits?: boolean
+  /** Marks under the track: numbers, or `{ value, label }`. */
+  marks?: SliderMark[]
+  disabled?: boolean
+  name?: string
+  id?: string
+}) {
+  const a11y = useFieldControl({ id })
+  const autoId = useId()
+  const inputId = a11y.id ?? autoId
+  const [own, setOwn] = useState(() => snapValue(defaultValue ?? min, min, max, step))
+  const current = value ?? own
+  const show = format ?? String
+  const spoken = typeof valueText === 'function' ? valueText(current) : valueText ?? (format ? format(current) : undefined)
+  const fill: Record<string, string> = {
+    primary: 'var(--pance-color-intent-primary-solid)',
+    success: 'var(--pance-color-intent-success-solid)',
+    warning: 'var(--pance-color-intent-warning-solid)',
+    danger: 'var(--pance-color-intent-danger-solid)',
+  }
+  const color = fill[severity]
+  const ticks = normalizeMarks(marks, min, max, show)
+  return (
+    <div data-pance-slider="" className="flex items-start gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex h-5 items-center">
+          <input
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            value={current}
+            name={name}
+            disabled={disabled}
+            aria-label={a11y.id ? undefined : label}
+            aria-valuetext={spoken}
+            data-pance-edge=""
+            {...a11y}
+            id={inputId}
+            onChange={(e) => {
+              const v = Number(e.target.value)
+              if (value === undefined) setOwn(v)
+              onValueChange?.(v)
+            }}
+            className={`${focus} h-1.5 w-full cursor-pointer appearance-none rounded-full [background:linear-gradient(calc(90deg*var(--pance-dir)),var(--fill)_var(--pct),var(--pance-color-border-default)_var(--pct))] disabled:cursor-not-allowed disabled:opacity-(--pance-opacity-disabled) [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110`}
+            style={{
+              ['--fill' as string]: color,
+              ['--pct' as string]: `${percentOf(current, min, max)}%`,
+              ['--thumb' as string]: color,
+            }}
+          />
+        </div>
+        {ticks.length > 0 && (
+          <div data-slider-marks="" aria-hidden="true" className={`relative h-8 ${disabled ? 'opacity-(--pance-opacity-disabled)' : ''}`}>
+            {ticks.map((m) => (
+              <span
+                key={m.value}
+                className="absolute top-0 flex flex-col items-center gap-1"
+                style={{ insetInlineStart: `calc(var(--pance-range-slider-thumb) / 2 + (100% - var(--pance-range-slider-thumb)) * ${m.pct / 100})`, translate: 'calc(-50% * var(--pance-dir)) 0' }}
+              >
+                <span className="h-1.5 w-0.5 rounded-full bg-(--pance-color-border-strong)" />
+                <span className="whitespace-nowrap font-mono text-11 text-ink-muted">{m.label}</span>
+              </span>
+            ))}
+          </div>
+        )}
+        {showLimits && (
+          <div aria-hidden="true" className="flex justify-between font-mono text-11 text-ink-muted">
+            <span>{show(min)}</span>
+            <span>{show(max)}</span>
+          </div>
+        )}
+      </div>
+      {showValue && (
+        <output htmlFor={inputId} aria-hidden="true" className="shrink-0 text-end font-mono text-sm font-semibold leading-5 text-ink">
+          {show(current)}
+        </output>
+      )}
+    </div>
+  )
+}
+
+/** @deprecated Use `Slider` instead: the same control, with `onValueChange` in place of `onChange`. It is removed in the next major version (DDR-DS-037). */
 export function RangeSlider({
   value,
   onChange,
@@ -529,37 +653,8 @@ export function RangeSlider({
   valueText?: string
   disabled?: boolean
 }) {
-  const a11y = useFieldControl({})
-  const pct = ((value - min) / (max - min)) * 100
-  const trackColor: Record<string, string> = {
-    primary: 'var(--pance-color-intent-primary-solid)',
-    success: 'var(--pance-color-intent-success-solid)',
-    warning: 'var(--pance-color-intent-warning-solid)',
-    danger: 'var(--pance-color-intent-danger-solid)',
-  }
-  const thumb = trackColor[severity]
-  return (
-    <div className="relative flex flex-col gap-1">
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        disabled={disabled}
-        aria-label={a11y.id ? undefined : label}
-        aria-valuetext={valueText}
-        {...a11y}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className={`${focus} h-1.5 w-full cursor-pointer appearance-none rounded-full [background:linear-gradient(calc(90deg*var(--pance-dir)),var(--fill)_var(--pct),var(--pance-color-border-default)_var(--pct))] disabled:cursor-not-allowed disabled:opacity-(--pance-opacity-disabled) [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110`}
-        style={{
-          ['--fill' as string]: thumb,
-          ['--pct' as string]: `${pct}%`,
-          ['--thumb' as string]: thumb,
-        }}
-      />
-    </div>
-  )
+  warnDeprecated('RangeSlider', 'Use Slider instead: the same control, with onValueChange in place of onChange.')
+  return <Slider value={value} onValueChange={onChange} min={min} max={max} step={step} severity={severity} label={label} valueText={valueText} disabled={disabled} />
 }
 
 /* ── File drop zone ────────────────────────────────────────────────────── */
