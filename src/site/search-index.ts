@@ -115,6 +115,7 @@ export const SECTIONS: SectionEntry[] = [
   { page: 'layout', key: 'layout.block.title' },
   { page: 'layout', key: 'layout.content.title' },
   { page: 'layout', key: 'layout.gap.title' },
+  { page: 'layout', key: 'layout.pieces.title' },
   { page: 'cards', key: 'cards.anatomy.title' },
   { page: 'cards', key: 'cards.interactive.title' },
   { page: 'cards', key: 'cards.media.title' },

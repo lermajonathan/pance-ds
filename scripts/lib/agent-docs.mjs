@@ -37,11 +37,22 @@ function pageToSection(md) {
     .trimEnd()
 }
 
+// Page templates (DDR-DS-040): recipe files on the docs site, read straight from src/site/templates.
+export function readTemplates() {
+  const index = fs.readFileSync(path.join(root, 'src/site/templates/index.tsx'), 'utf8')
+  return [...index.matchAll(/\{ id: '([a-z0-9-]+)', file: '([a-z0-9-]+\.tsx)'/g)].map(([, id, file]) => {
+    const code = fs.readFileSync(path.join(root, 'src/site/templates', file), 'utf8')
+    const summary = code.match(/^\/\* Page template: ([^.]+)\./m)?.[1] ?? id
+    return { id, file, code: code.trimEnd(), summary }
+  })
+}
+
 export function buildAgentDocs({ comps, content, pages }) {
   const version = json('packages/react/package.json').version
   const tokenTiers = readTokenGroups()
   const total = tokenTiers.reduce((n, t) => n + t.groups.reduce((m, g) => m + g.count, 0), 0)
   const decisions = readDecisions()
+  const templates = readTemplates()
   const cats = [...new Set(comps.map((c) => content[c.name]?.cat).filter(Boolean))]
   const first = (s) => s.split(/(?<=\.)\s/)[0]
   const intro = `Pance is an accessible React design system for social and data-heavy products: ${comps.length} components, ${total} design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version ${version}, MIT.`
@@ -54,6 +65,7 @@ export function buildAgentDocs({ comps, content, pages }) {
     'Status always carries an icon and a label, never colour alone. A chart series that means good or bad uses the status tokens; any other series uses the categorical palette, and a chart never mixes both.',
     'Scatter charts take at most two series. Beyond two, group the rest as "Other" or use facets.',
     'Built-in strings are props or `PanceProvider` labels. The library has no router or i18n dependency.',
+    'For a whole page, start from a page template and keep its `PageLayout`: one `main`, one h1 from `PageHeader`, a named pane and no skipped heading levels. Templates are recipes to copy, not components.',
     'Deprecated APIs stay for two minor releases and 90 days. Check the component page and the changelog before using something marked `@deprecated`.',
   ]
 
@@ -80,6 +92,10 @@ export function buildAgentDocs({ comps, content, pages }) {
       ...comps.filter((c) => content[c.name]?.cat === cat).map((c) => `- [${c.name}](${REPO}docs/components/${kebab(c.name)}.md): ${first(content[c.name].summary)}`),
       '',
     ]),
+    '## Page templates',
+    '',
+    ...templates.map((t) => `- [${t.summary[0].toUpperCase() + t.summary.slice(1)}](${SITE}/en/template-${t.id}): recipe to copy, source in ${REPO}src/site/templates/${t.file}`),
+    '',
   ].join('\n')
 
   const fullTxt = [
@@ -106,6 +122,11 @@ export function buildAgentDocs({ comps, content, pages }) {
     `${comps.length} components. Props are generated from the TypeScript source.`,
     '',
     ...comps.flatMap((c) => [pageToSection(pages.get(`${kebab(c.name)}.md`)), '']),
+    '## Page templates',
+    '',
+    `${templates.length} page templates. Each is a recipe to copy into an app, built only from what \`@pance/react\` exports; the layout classes need Tailwind. Each uses \`PageLayout\` for its landmarks and \`PageHeader\` for its one h1.`,
+    '',
+    ...templates.flatMap((t) => [`### Template: ${t.summary}`, '', `Docs page: ${SITE}/en/template-${t.id}`, '', '```tsx', t.code, '```', '']),
     '## Tokens',
     '',
     `${total} tokens in three tiers. CSS variable = \`--pance-\` + the token path in kebab-case (\`color.intent.primary.solid\` becomes \`--pance-color-intent-primary-solid\`). Product code reads semantic and component tokens; primitives are raw values. Every token with its value is in ${REPO}docs/tokens.md.`,

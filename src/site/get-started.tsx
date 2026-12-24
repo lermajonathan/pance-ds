@@ -4,7 +4,7 @@ import { useI18n, type Key } from '../i18n'
 import { LINKS, VERSION } from './version'
 
 /* ─── Copyable code block ──────────────────────────────────────────────── */
-function Snippet({ code, label, className = '' }: { code: string; label: string; className?: string }) {
+export function Snippet({ code, label, className = '', scroll = false }: { code: string; label: string; className?: string; /** Long code: cap the height and let the keyboard scroll it (WCAG 2.1.1). */ scroll?: boolean }) {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
   const copy = () => {
@@ -26,7 +26,10 @@ function Snippet({ code, label, className = '' }: { code: string; label: string;
           <span aria-live="polite">{copied ? t('home.install.copied') : t('home.install.copy')}</span>
         </button>
       </div>
-      <pre className="flex-1 overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-relaxed text-(--code-fg)"><code>{code}</code></pre>
+      <pre
+        tabIndex={scroll ? 0 : undefined}
+        className={`flex-1 overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-relaxed text-(--code-fg) ${scroll ? 'max-h-[40rem] overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--code-focus)' : ''}`}
+      ><code>{code}</code></pre>
     </div>
   )
 }

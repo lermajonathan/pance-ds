@@ -11,6 +11,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // The page template recipes import the library by its package name (src/site/templates).
+      '@pance/react': path.resolve(__dirname, './src/site/pance-react.ts'),
     },
   },
   build: {

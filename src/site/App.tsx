@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react'
-import { Link, Outlet, RouterProvider, createBrowserRouter, createHashRouter, redirect, useParams, useNavigate } from 'react-router'
+import { Link, Outlet, RouterProvider, createBrowserRouter, createHashRouter, redirect, useParams, useNavigate, useSearchParams } from 'react-router'
 import {
   IconArticle,
   IconBell,
@@ -26,6 +26,11 @@ import {
   IconMapPin,
   IconMoon,
   IconSun,
+  IconGrid,
+  IconUser,
+  IconGear,
+  IconPlus,
+  IconLock,
   type IconType as IconComp,
 } from '../icons'
 import { Badge, Button, PanceProvider, SkipLink, ThemeToggle, useTheme, type PanceLabels } from '../components'
@@ -62,6 +67,7 @@ import { RtlPage } from './rtl'
 import { ContrastPage } from './contrast'
 import { DirSwitch } from './direction'
 import { LINKS, VERSION } from './version'
+import { TemplatePage, TemplatePreview } from './templates-page'
 
 /* ═══════════════════════════════════════════════════════════════════════
    PANCE — design system explorer shell
@@ -110,6 +116,18 @@ const NAV: Group[] = [
       { key: 'metrics', labelKey: 'nav.metrics', Icon: IconStar, Page: MetricsPage },
       { key: 'dataviz', labelKey: 'nav.dataviz', Icon: IconChart, Page: DataVizPage },
       { key: 'gallery', labelKey: 'nav.gallery', Icon: IconCards, Page: GalleryPage },
+    ],
+  },
+  {
+    // Page templates (DDR-DS-040): recipes built from PageLayout, PageHeader and the components.
+    titleKey: 'nav.group.templates',
+    items: [
+      { key: 'template-dashboard', labelKey: 'nav.template.dashboard', Icon: IconGrid, Page: () => <TemplatePage id="dashboard" /> },
+      { key: 'template-list', labelKey: 'nav.template.list', Icon: IconList, Page: () => <TemplatePage id="list" /> },
+      { key: 'template-detail', labelKey: 'nav.template.detail', Icon: IconUser, Page: () => <TemplatePage id="detail" /> },
+      { key: 'template-settings', labelKey: 'nav.template.settings', Icon: IconGear, Page: () => <TemplatePage id="settings" /> },
+      { key: 'template-create', labelKey: 'nav.template.create', Icon: IconPlus, Page: () => <TemplatePage id="create" /> },
+      { key: 'template-sign-in', labelKey: 'nav.template.sign-in', Icon: IconLock, Page: () => <TemplatePage id="sign-in" /> },
     ],
   },
   {
@@ -378,12 +396,27 @@ function LangRoute() {
   )
 }
 
+/* A page template on a page of its own (the docs preview frame and "Open full size"): no docs shell,
+   so the template's own landmarks and h1 are the page's. */
+function PreviewRoute() {
+  const { lang, template } = useParams()
+  const [params] = useSearchParams()
+  return (
+    <LangProvider lang={isLang(lang) ? lang : 'en'}>
+      <SiteLabels>
+        <TemplatePreview id={template ?? ''} state={params.get('state')} />
+      </SiteLabels>
+    </LangProvider>
+  )
+}
+
 const PAGE_KEYS = new Set(ALL.map((e) => e.key))
 const basename = import.meta.env.BASE_URL.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') : ''
 
 // VITE_HASH_ROUTER=1 builds a preview that works from any static path (no server rewrites).
 const router = (import.meta.env.VITE_HASH_ROUTER ? createHashRouter : createBrowserRouter)(
   [
+    { path: '/:lang/preview/:template', Component: PreviewRoute },
     {
       path: '/:lang',
       loader: ({ params }) => {
