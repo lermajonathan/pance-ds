@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce, FunnelChart, RadarChart, SankeyChart, StageBarChart } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce, FunnelChart, RadarChart, SankeyChart, StageBarChart, Stack, Heading, List, ListItem, Icon, IconInfo, PageHeader, PageLayout } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -67,6 +67,16 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(RadarChart, { title: 'System maturity', axes: ['Docs', 'Tokens', 'Tests'], series: [{ name: 'Now', values: [70, 80, 60] }, { name: 'Goal', values: [90, 90, 85] }], max: 100 }),
   h(SankeyChart, { title: 'How people pay', nodes: [{ id: 'org', label: 'Organic' }, { id: 'trial', label: 'Trial' }, { id: 'paid', label: 'Paid' }], links: [{ source: 'org', target: 'trial', value: 60 }, { source: 'trial', target: 'paid', value: 20 }] }),
   h(StageBarChart, { title: 'Where the time goes', stages: ['Design', 'Code'], rows: [{ label: 'Carbon', values: [1, 3] }] }),
+  h(Stack, { direction: 'horizontal', gap: 3, align: 'center', wrap: true, 'data-test': 'stack' }, 'a', 'b'),
+  h(Heading, { level: 2, size: 'h4' }, 'Small h2'),
+  h(Heading, { level: 3 }, 'Default h3'),
+  h(List, { variant: 'divided', ordered: true }, h(ListItem, null, 'One'), h(ListItem, null, 'Two')),
+  h(Icon, { icon: IconInfo, size: 'lg' }),
+  h(Icon, { icon: IconInfo, label: 'More information' }),
+  h(PageLayout, {
+    header: h(PageHeader, { title: 'Streams', description: 'Every stream in this workspace.', breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Streams' }], actions: h(Button, null, 'New stream') }),
+    pane: 'Filters', paneLabel: 'Stream filters', footer: 'Footer text',
+  }, 'Main content'),
   h(CommandPalette, { open: true, onOpenChange() {}, label: 'Search the docs', groups: [
     { label: 'Pages', items: [{ id: 'forms', label: 'Forms', onSelect() {} }, { id: 'tables', label: 'Tables', description: 'Components', onSelect() {} }] },
     { label: 'Actions', items: [{ id: 'dark', label: 'Dark theme', shortcut: ['⌘', '⇧', 'D'], onSelect() {} }] },
@@ -149,6 +159,19 @@ check('SankeyChart summarises its nodes and flows', (groupAfter('sankey')?.['ari
 check('StageBarChart names its stages in the summary', (groupAfter('stage-bars')?.['aria-label'] ?? '').includes('Design, Code'))
 check('ContextMenu renders its area and the content inside it', startTags.some((t) => 'data-pance-context' in t) && html.includes('report.pdf'))
 check('ContextMenu renders no menu until it opens', !html.includes('Actions for report.pdf') && !startTags.some((t) => t.role === 'menu'))
+const stack = startTags.find((t) => t['data-test'] === 'stack')
+check('Stack lays out its children in a row with a gap from the spacing scale', !!stack && /\bflex\b/.test(stack.class) && /\bflex-row\b/.test(stack.class) && /\bgap-3\b/.test(stack.class) && /\bitems-center\b/.test(stack.class) && /\bflex-wrap\b/.test(stack.class))
+check('Heading renders the level as the tag and the size as the look', /<h2[^>]*data-pance-heading="h4"[^>]*>Small h2<\/h2>/.test(html))
+check('Heading takes the size of its level when no size is given', /<h3[^>]*data-pance-heading="h3"[^>]*>Default h3<\/h3>/.test(html))
+check('List renders a native list with its items', /<ol[^>]*data-pance-list="divided"[^>]*><li[^>]*>One<\/li><li[^>]*>Two<\/li><\/ol>/.test(html))
+const svgs = startTags.filter((t) => t.tag === 'svg' && 'data-pance-icon' in t)
+check('Icon is hidden from screen readers by default', svgs.some((t) => t['aria-hidden'] === 'true' && t['data-pance-icon'] === 'lg'))
+check('Icon with a label is an image named by it', svgs.some((t) => t.role === 'img' && t['aria-label'] === 'More information' && t['aria-hidden'] === undefined))
+const layout = startTags.find((t) => 'data-pance-page-layout' in t)
+const mainTag = startTags.find((t) => t.tag === 'main')
+check('PageLayout renders header, main, a named aside and footer as landmarks', !!layout && startTags.some((t) => t.tag === 'header') && mainTag?.id === 'main' && startTags.some((t) => t.tag === 'aside' && t['aria-label'] === 'Stream filters') && startTags.some((t) => t.tag === 'footer'))
+check('PageLayout puts the pane after the main content in the source order', html.indexOf('Main content') < html.indexOf('Filters'))
+check('PageHeader renders one h1 with its description, breadcrumbs and actions', /<h1[^>]*>Streams<\/h1>/.test(html) && html.includes('Every stream in this workspace.') && html.includes('New stream') && startTags.some((t) => t.tag === 'nav' && t['aria-label']))
 check('Modal is an accessible dialog', html.includes('role="dialog"') && html.includes('aria-modal="true"'))
 
 // Stylesheets

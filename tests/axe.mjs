@@ -12,7 +12,7 @@ const RTL = process.argv.includes('--dir=rtl')
 const setDir = (page) => (RTL ? page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl')) : null)
 const CONTRAST_BASELINE = 36
 const axeSrc = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
-const pages = ['', 'colors', 'type', 'spacing', 'gradients', 'icons', 'layout', 'rtl', 'contrast', 'buttons', 'forms', 'selection', 'badges', 'feedback', 'navigation', 'overlays', 'table', 'cards', 'content', 'metrics', 'dataviz', 'gallery', 'dashboard', 'afterquake']
+const pages = ['', 'colors', 'type', 'spacing', 'gradients', 'icons', 'layout', 'rtl', 'contrast', 'buttons', 'forms', 'selection', 'badges', 'feedback', 'navigation', 'overlays', 'table', 'cards', 'content', 'metrics', 'dataviz', 'gallery', 'dashboard', 'afterquake', 'template-dashboard', 'template-list', 'template-detail', 'template-settings', 'template-create', 'template-sign-in', 'preview/dashboard', 'preview/list', 'preview/detail', 'preview/settings', 'preview/create', 'preview/sign-in']
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {})
 const agg = {}
 for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
