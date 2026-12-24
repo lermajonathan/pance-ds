@@ -1,5 +1,5 @@
 /* Pance · Table — DataTable, Pagination */
-import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, createElement, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLabels } from './labels'
 import { IconChevron, IconChevronDown, IconColumns, IconSearch } from '../icons'
 import { focus } from './shared'
@@ -96,7 +96,7 @@ function useScrollFocusable<E extends HTMLElement>() {
 export function DataTable<T>({
   columns, rows, rowKey, rowLabel, caption,
   sort: sortProp, onSortChange, selectable, selected: selectedProp, onSelectedChange,
-  density = 'default', pageSize, loading, search, onSearchChange, searchPlaceholder, actions, rowActions, empty, renderExpanded, columnToggle,
+  density = 'default', pageSize, loading, search, onSearchChange, searchPlaceholder, actions, rowActions, empty, renderExpanded, columnToggle, headingLevel = 3,
 }: {
   columns: Column<T>[]
   rows: T[]
@@ -129,6 +129,8 @@ export function DataTable<T>({
   renderExpanded?: (row: T) => ReactNode
   /** Adds a "Columns" menu to hide and show columns. The first column is the row header and always stays. */
   columnToggle?: boolean
+  /** Level of the caption heading. Match it to the page outline: 2 when the table sits right under the page title. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6
 }) {
   const l = useLabels()
   const [tableScroll, tableTab] = useScrollFocusable<HTMLDivElement>()
@@ -181,7 +183,7 @@ export function DataTable<T>({
     <section className="flex max-h-[inherit] flex-col overflow-hidden rounded-(--pance-data-table-radius) border border-(--pance-data-table-border) bg-(--pance-data-table-bg) shadow-card-rest">
       <header className={`flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-line-soft ${px} py-4`}>
         <div>
-          <h3 className="font-display text-base font-bold tracking-tight text-ink">{caption}</h3>
+          {createElement(`h${headingLevel}`, { className: 'font-display text-base font-bold tracking-tight text-ink' }, caption)}
           <p aria-live="polite" className="mt-0.5 text-sm text-ink-muted">{selected.size > 0 ? l.rowsSelected(selected.size) : l.range(sorted.length ? (current - 1) * (pageSize ?? sorted.length) + 1 : 0, pageSize ? Math.min(current * pageSize, sorted.length) : sorted.length, sorted.length)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

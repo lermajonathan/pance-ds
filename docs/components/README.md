@@ -1,6 +1,6 @@
 # Components
 
-87 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
+94 components, one page each. Every page has a short summary, when to use it and when not to, props (generated from the TypeScript source, so they cannot drift), accessibility behaviour, content guidance, related components and a working example.
 
 Cross-cutting reference stays in [components.md](../components.md) (shared model, keyboard contract, built-in strings) and [tokens.md](../tokens.md). Figma component names and prop mapping are in [figma-code-map.md](../figma-code-map.md).
 
@@ -143,6 +143,18 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 | [`MetricCard`](metric-card.md) | A key figure with context: label, value, change, trend and state. |
 | [`Pagination`](pagination.md) | Page navigation for lists and tables. |
 | [`Sparkline`](sparkline.md) | A tiny line or bar chart for trends inside other components. |
+
+## Page structure
+
+| Component | Use it for |
+|---|---|
+| [`Heading`](heading.md) | A heading whose level, for the page outline, is set apart from its size, for the eye. |
+| [`Icon`](icon.md) | One of the Pance icon aliases at a size of the scale, decorative unless it has a label. |
+| [`List`](list.md) | A native list, with bullets or numbers (`plain`) or with a rule between items (`divided`). |
+| [`ListItem`](list-item.md) | One item of a `List`. |
+| [`PageHeader`](page-header.md) | The top of a page: breadcrumbs, the one h1, a line on what the page is for and the page actions. |
+| [`PageLayout`](page-layout.md) | The regions of a whole page, each its own landmark: header, main, an optional named pane and footer. |
+| [`Stack`](stack.md) | Lays out children in a column or a row with a gap from the spacing scale. |
 
 ## Theme
 

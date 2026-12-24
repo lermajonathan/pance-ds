@@ -42,6 +42,7 @@ Source: [`src/components/table.tsx`](../../src/components/table.tsx) · Figma: `
 | `empty` | `ReactNode` |  | Replaces the default "No results" state. |
 | `renderExpanded` | `((row: T) => ReactNode)` |  | Adds an expand button to each row; its content renders in a full-width row below. |
 | `columnToggle` | `boolean` |  | Adds a "Columns" menu to hide and show columns. The first column is the row header and always stays. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the caption heading. Match it to the page outline: 2 when the table sits right under the page title. |
 
 ## Accessibility
 

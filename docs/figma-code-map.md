@@ -74,6 +74,10 @@ Import everything from `@pance/react`. Each component lives on its own Figma pag
 | Chart / Radar | `RadarChart` | axes → `axes`, series → `series`, scale → `max` |
 | Chart / Sankey | `SankeyChart` | nodes → `nodes`, flows → `links` |
 | Chart / Stage bars | `StageBarChart` | stages → `stages`, rows → `rows` |
+| Heading | `Heading` | level → `level`, size → `size`, text → children |
+| Icon | `Icon` | icon → `icon`, size → `size`, labelled → `label` |
+| Page header | `PageHeader` | title → `title`, description → `description`, breadcrumbs → `breadcrumbs`, actions → `actions` |
+| Page layout | `PageLayout` | header → `header`, pane → `pane` (with `paneLabel`), footer → `footer`, content → children |
 | Notification bell, Notification panel | `NotificationCenter` | unread is derived from `items` |
 | Confirm dialog | `ConfirmDialog` | phrase → `requireText` |
 | Toast / With action | `Toast` | action → `item.action` |

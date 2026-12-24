@@ -1,4 +1,98 @@
 export const layout = {
+  PageLayout: {
+    cat: 'Page structure',
+    summary: 'The regions of a whole page, each its own landmark: header, main, an optional named pane and footer.',
+    use: ['The root of every page of an app, and of every page template (DDR-DS-040).', 'A page with secondary content beside the main content, such as filters or a summary: pass it as `pane` with a `paneLabel`.'],
+    avoid: ['A section inside a page: it adds landmarks, so use it once per page. Use `Stack` or `Card` inside it.', 'App navigation: keep the app\'s own `NavMenu` around it; `PageLayout` has no sidebar.'],
+    a11y: ['Renders `header` (banner), `main`, `aside` (complementary, named by `paneLabel`) and `footer` (contentinfo), so screen-reader users can jump between regions. In development it warns when a pane has no `paneLabel`.', 'Starts with a `SkipLink` to `main` (turn it off with `skipLink={false}` when the app already has one). `main` gets `tabIndex={-1}` so the skip link can move focus to it.', 'The pane comes after the main content in the source, so it is read after it; on wide screens it sits beside it, on narrow screens below it.'],
+    content: ['Put a `PageHeader` in `header`, so the page has exactly one h1.'],
+    related: ['PageHeader', 'Stack', 'SkipLink', 'NavMenu'],
+    tokens: null,
+    figma: '`Page layout`',
+    example: `<PageLayout header={<PageHeader title="Streams" />} pane={<p>Filters</p>} paneLabel="Filters" footer="Updated a minute ago">
+  <p>Main content</p>
+</PageLayout>`,
+  },
+  PageHeader: {
+    cat: 'Page structure',
+    summary: 'The top of a page: breadcrumbs, the one h1, a line on what the page is for and the page actions.',
+    use: ['The `header` of a `PageLayout`.', 'Actions that apply to the whole page, such as Export or Save.'],
+    avoid: ['Section titles inside the page: use `Heading` with level 2 or lower.', 'More than three actions: group the rest in a `DropdownMenu`.'],
+    a11y: ['The title is an h1 (`headingLevel` 2 only when the app already shows an h1 above it). Breadcrumbs render as `Breadcrumb`, a named navigation landmark.', 'Actions follow the title in the source and wrap under it when there is no room, so the reading and Tab order stay the same.'],
+    content: ['Title: the name of the page or item, a few words, sentence case.', 'Description: one sentence on what people do here.', 'Put the most important action last.'],
+    related: ['PageLayout', 'Heading', 'Breadcrumb', 'Button'],
+    tokens: null,
+    figma: '`Page header`',
+    example: `<PageHeader
+  breadcrumbs={[{ label: 'Streams', href: '/streams' }, { label: 'New stream' }]}
+  title="New stream"
+  description="A stream collects events from one source."
+  actions={<Button>Create stream</Button>}
+/>`,
+  },
+  Stack: {
+    cat: 'Page structure',
+    summary: 'Lays out children in a column or a row with a gap from the spacing scale.',
+    use: ['Spacing between the blocks of a page or a card without margins.', 'A row of buttons or badges that wraps with `wrap`.'],
+    avoid: ['Grids with columns: use CSS grid.', 'Adding meaning: a Stack is a `div` unless you pick `as`.'],
+    a11y: ['Adds no role. Pick `as` (`ul`, `section`, `nav`, `form`) when the group is one; a `section` or `form` needs a name to become a landmark.'],
+    related: ['PageLayout', 'List'],
+    tokens: null,
+    figma: 'Auto layout (no component)',
+    example: `<Stack direction="horizontal" gap={2} wrap align="center">
+  <Button variant="outlined" severity="secondary">Cancel</Button>
+  <Button>Save</Button>
+</Stack>`,
+  },
+  Heading: {
+    cat: 'Page structure',
+    summary: 'A heading whose level, for the page outline, is set apart from its size, for the eye.',
+    use: ['Section titles in a page or a card.', 'A heading that has to look smaller or bigger than its level, such as an h2 in a narrow card.'],
+    avoid: ['Text that only looks bold and names no section: use a `p` with a type utility.', 'The page title: `PageHeader` already renders it as the h1.'],
+    a11y: ['`level` sets the tag (h1 to h6), which is what screen readers list and jump between. Keep one h1 per page and never skip a level.', '`size` changes only the look (display, h1 to h4), so the outline can be fixed without changing the design (DDR-DS-040).'],
+    related: ['PageHeader', 'Accordion', 'EmptyState'],
+    tokens: null,
+    figma: '`Heading`',
+    example: `<Heading level={2} size="h4">Notifications</Heading>`,
+  },
+  List: {
+    cat: 'Page structure',
+    summary: 'A native list, with bullets or numbers (`plain`) or with a rule between items (`divided`).',
+    use: ['Items people read as a set: steps, activity, the members of a team.'],
+    avoid: ['Rows people compare by column: use `DataTable`.', 'Choices: use `RadioGroup` or `CheckboxGroup`.'],
+    a11y: ['Renders `ul` or `ol` (`ordered`), so screen readers announce the count. The `divided` variant has no markers and adds `role="list"`, which some browsers drop with the markers.'],
+    related: ['ListItem', 'Stack', 'DataTable'],
+    tokens: null,
+    figma: 'Text with bullets (no component)',
+    example: `<List variant="divided">
+  <ListItem>Paused the billing stream</ListItem>
+  <ListItem>Invited Luis Pérez</ListItem>
+</List>`,
+  },
+  ListItem: {
+    cat: 'Page structure',
+    summary: 'One item of a `List`.',
+    use: ['Inside `List` only.'],
+    avoid: ['Outside a `List`: a bare `li` is not valid HTML.'],
+    a11y: ['A native `li`, so its position in the list is announced.'],
+    related: ['List'],
+    tokens: null,
+    figma: null,
+    example: `<List>
+  <ListItem>Docs</ListItem>
+</List>`,
+  },
+  Icon: {
+    cat: 'Page structure',
+    summary: 'One of the Pance icon aliases at a size of the scale, decorative unless it has a label.',
+    use: ['An icon on its own in a layout, such as a brand mark or a status icon next to text.'],
+    avoid: ['Inside components that take an `Icon` prop (`Button`, `Input`, `Alert`): pass the alias there.', 'An icon as the only content of a button: use `IconButton`, which needs a label.'],
+    a11y: ['Hidden from screen readers by default (`aria-hidden`). With `label` it is `role="img"` named by the label; give one only when no text next to it says the same.', 'Sizes come from the scale: sm 16, md 20 and lg 24 px.'],
+    related: ['IconButton', 'Button'],
+    tokens: null,
+    figma: '`Icon`',
+    example: `<Icon icon={IconInfo} size="sm" label="More information" />`,
+  },
   Card: {
     cat: 'Layout',
     summary: 'A bordered surface with a resting shadow for grouping content.',
