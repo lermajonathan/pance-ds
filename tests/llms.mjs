@@ -45,6 +45,14 @@ if (short !== null && full !== null) {
     }
   }
 
+  // Every page template recipe (DDR-DS-040) is listed in llms.txt and its full code is in llms-full.txt.
+  const tplDir = path.join(root, 'src/site/templates')
+  for (const f of fs.readdirSync(tplDir).filter((f) => f.endsWith('.tsx') && f !== 'index.tsx')) {
+    const code = fs.readFileSync(path.join(tplDir, f), 'utf8').trimEnd()
+    check(short.includes(`${REPO}src/site/templates/${f}`), `llms.txt does not list the page template ${f}`)
+    check(full.includes(code), `llms-full.txt does not have the current code of the page template ${f}`)
+  }
+
   // Every link points to something that exists.
   for (const [, url] of short.matchAll(/\]\(([^)]+)\)/g)) {
     if (url.startsWith(REPO)) check(fs.existsSync(path.join(root, url.slice(REPO.length))), `llms.txt links a file that does not exist: ${url}`)

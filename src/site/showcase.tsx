@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Delta, Sparkline as LibSparkline, MetricCard as LibMetricCard, DataTable as LibDataTable, Pagination as LibPagination, type Column, LineChart as LibLineChart, BarChart as LibBarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart, Meter, FunnelChart, RadarChart, SankeyChart, StageBarChart, NotificationCenter, ConfirmDialog, type NotificationItem, DatePicker, DateRangePicker, Calendar, toISODate, type DateRange, Spinner, EmptyState, Link as LibLink } from '../components'
+import { Delta, Sparkline as LibSparkline, MetricCard as LibMetricCard, DataTable as LibDataTable, Pagination as LibPagination, type Column, LineChart as LibLineChart, BarChart as LibBarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart, Meter, FunnelChart, RadarChart, SankeyChart, StageBarChart, NotificationCenter, ConfirmDialog, type NotificationItem, DatePicker, DateRangePicker, Calendar, toISODate, type DateRange, Spinner, EmptyState, Link as LibLink, Stack, Heading, List, ListItem, Icon } from '../components'
 import { hitArea } from '../components/a11y'
 import {
   Waveform,
@@ -4321,6 +4321,38 @@ export function LayoutPage() {
             </div>
           </div>
         </Card>
+      </Section>
+
+      <Section title={t('layout.pieces.title')} hint={t('layout.pieces.hint')}>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card className="p-5">
+            <Stack gap={3}>
+              <p className="font-mono text-11 uppercase tracking-[0.16em] text-ink-muted">Heading</p>
+              {([[2, 'h2'], [2, 'h4'], [3, 'h3']] as const).map(([level, size]) => (
+                <Stack key={`${level}-${size}`} direction="horizontal" gap={3} align="baseline">
+                  <span className="w-28 shrink-0 font-mono text-11 text-primary-fg">level={level} size={size}</span>
+                  <Heading level={level} size={size}>{t('layout.pieces.heading')}</Heading>
+                </Stack>
+              ))}
+            </Stack>
+          </Card>
+          <Card className="p-5">
+            <Stack gap={3}>
+              <p className="font-mono text-11 uppercase tracking-[0.16em] text-ink-muted">List · Icon</p>
+              <List variant="divided">
+                {(['layout.pieces.item1', 'layout.pieces.item2', 'layout.pieces.item3'] as const).map((k) => (
+                  <ListItem key={k}>
+                    <Stack direction="horizontal" gap={2} align="center"><Icon icon={IconCheckCircle} size="sm" className="text-success" />{t(k)}</Stack>
+                  </ListItem>
+                ))}
+              </List>
+              <Stack direction="horizontal" gap={2} align="center" className="text-sm text-ink-muted">
+                <Icon icon={IconInfo} label={t('layout.pieces.info')} />
+                <span>{t('layout.pieces.infoText')}</span>
+              </Stack>
+            </Stack>
+          </Card>
+        </div>
       </Section>
 
     </Page>

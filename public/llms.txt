@@ -1,6 +1,6 @@
 # Pance Design System
 
-> Pance is an accessible React design system for social and data-heavy products: 87 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 94 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 Pance is MIT and open source. Read the full text in one file at the first link, or open one page per component.
 
@@ -132,8 +132,27 @@ Pance is MIT and open source. Read the full text in one file at the first link, 
 - [Pagination](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/pagination.md): Page navigation for lists and tables.
 - [Sparkline](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/sparkline.md): A tiny line or bar chart for trends inside other components.
 
+## Page structure
+
+- [Heading](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/heading.md): A heading whose level, for the page outline, is set apart from its size, for the eye.
+- [Icon](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/icon.md): One of the Pance icon aliases at a size of the scale, decorative unless it has a label.
+- [List](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/list.md): A native list, with bullets or numbers (`plain`) or with a rule between items (`divided`).
+- [ListItem](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/list-item.md): One item of a `List`.
+- [PageHeader](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/page-header.md): The top of a page: breadcrumbs, the one h1, a line on what the page is for and the page actions.
+- [PageLayout](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/page-layout.md): The regions of a whole page, each its own landmark: header, main, an optional named pane and footer.
+- [Stack](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/stack.md): Lays out children in a column or a row with a gap from the spacing scale.
+
 ## Theme
 
 - [ThemeProvider](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-provider.md): Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`.
 - [ThemeToggle](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/theme-toggle.md): A Light / Dark / System radio group wired to `ThemeProvider`, with an optional More contrast switch.
+
+## Page templates
+
+- [Dashboard](https://pance-ds.jonathanlerma.com/en/template-dashboard): recipe to copy, source in https://github.com/lermajonathan/pance-ds/blob/main/src/site/templates/dashboard.tsx
+- [List with filters, and its empty, loading and error states](https://pance-ds.jonathanlerma.com/en/template-list): recipe to copy, source in https://github.com/lermajonathan/pance-ds/blob/main/src/site/templates/list.tsx
+- [Detail or profile](https://pance-ds.jonathanlerma.com/en/template-detail): recipe to copy, source in https://github.com/lermajonathan/pance-ds/blob/main/src/site/templates/detail.tsx
+- [Settings](https://pance-ds.jonathanlerma.com/en/template-settings): recipe to copy, source in https://github.com/lermajonathan/pance-ds/blob/main/src/site/templates/settings.tsx
+- [Create form](https://pance-ds.jonathanlerma.com/en/template-create): recipe to copy, source in https://github.com/lermajonathan/pance-ds/blob/main/src/site/templates/create.tsx
+- [Sign in](https://pance-ds.jonathanlerma.com/en/template-sign-in): recipe to copy, source in https://github.com/lermajonathan/pance-ds/blob/main/src/site/templates/sign-in.tsx
 

@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 87 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 94 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -21,11 +21,12 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 - Status always carries an icon and a label, never colour alone. A chart series that means good or bad uses the status tokens; any other series uses the categorical palette, and a chart never mixes both.
 - Scatter charts take at most two series. Beyond two, group the rest as "Other" or use facets.
 - Built-in strings are props or `PanceProvider` labels. The library has no router or i18n dependency.
+- For a whole page, start from a page template and keep its `PageLayout`: one `main`, one h1 from `PageHeader`, a named pane and no skipped heading levels. Templates are recipes to copy, not components.
 - Deprecated APIs stay for two minor releases and 90 days. Check the component page and the changelog before using something marked `@deprecated`.
 
 ## Components
 
-87 components. Props are generated from the TypeScript source.
+94 components. Props are generated from the TypeScript source.
 
 ### Accordion
 
@@ -982,6 +983,7 @@ Source: [`src/components/table.tsx`](https://github.com/lermajonathan/pance-ds/b
 | `empty` | `ReactNode` |  | Replaces the default "No results" state. |
 | `renderExpanded` | `((row: T) => ReactNode)` |  | Adds an expand button to each row; its content renders in a full-width row below. |
 | `columnToggle` | `boolean` |  | Adds a "Columns" menu to hide and show columns. The first column is the row header and always stays. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the caption heading. Match it to the page outline: 2 when the table sits right under the page title. |
 
 #### Accessibility
 
@@ -1613,6 +1615,51 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 <FunnelChart title="Trial conversion" stages={[{ label: 'Visits', value: 12400 }, { label: 'Sign-ups', value: 4960 }, { label: 'Paid', value: 890 }]} />
 ```
 
+### Heading
+
+> A heading whose level, for the page outline, is set apart from its size, for the eye.
+
+```tsx
+import { Heading } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx) · Figma: `Heading`
+
+#### When to use
+
+- Section titles in a page or a card.
+- A heading that has to look smaller or bigger than its level, such as an h2 in a narrow card.
+
+#### When not to use
+
+- Text that only looks bold and names no section: use a `p` with a type utility.
+- The page title: `PageHeader` already renders it as the h1.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `level` | `HeadingLevel` | **required** | The heading level in the page outline: one h1 per page, then no skipped levels. |
+| `size` | `"display" \| "h1" \| "h2" \| "h3" \| "h4"` |  | The look. Defaults to the size of the level (h4 for levels 4 to 6). |
+| `id` | `string` |  |  |
+| `className` | `string` | `''` |  |
+| `children` | `ReactNode` | **required** |  |
+
+#### Accessibility
+
+- `level` sets the tag (h1 to h6), which is what screen readers list and jump between. Keep one h1 per page and never skip a level.
+- `size` changes only the look (display, h1 to h4), so the outline can be fixed without changing the design (DDR-DS-040).
+
+#### Related
+
+[`PageHeader`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/page-header.md) · [`Accordion`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/accordion.md) · [`EmptyState`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/empty-state.md)
+
+#### Example
+
+```tsx
+<Heading level={2} size="h4">Notifications</Heading>
+```
+
 ### Heatmap
 
 > A grid where cell intensity shows a value.
@@ -1657,6 +1704,50 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 
 ```tsx
 <Heatmap title="Traffic by hour" rows={days} cols={hours} data={grid} />
+```
+
+### Icon
+
+> One of the Pance icon aliases at a size of the scale, decorative unless it has a label.
+
+```tsx
+import { Icon } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx) · Figma: `Icon`
+
+#### When to use
+
+- An icon on its own in a layout, such as a brand mark or a status icon next to text.
+
+#### When not to use
+
+- Inside components that take an `Icon` prop (`Button`, `Input`, `Alert`): pass the alias there.
+- An icon as the only content of a button: use `IconButton`, which needs a label.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | `Icon` | **required** | An icon alias from `@pance/react`, such as `IconInfo`. |
+| `size` | `"sm" \| "md" \| "lg"` | `'md'` |  |
+| `label` | `string` |  | Give it a name only when the icon carries meaning that no text next to it gives; it is then an image. |
+| `weight` | `"thin" \| "light" \| "regular" \| "bold" \| "fill" \| "duotone"` |  |  |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- Hidden from screen readers by default (`aria-hidden`). With `label` it is `role="img"` named by the label; give one only when no text next to it says the same.
+- Sizes come from the scale: sm 16, md 20 and lg 24 px.
+
+#### Related
+
+[`IconButton`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/icon-button.md) · [`Button`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/button.md)
+
+#### Example
+
+```tsx
+<Icon icon={IconInfo} size="sm" label="More information" />
 ```
 
 ### IconButton
@@ -1997,6 +2088,92 @@ Also accepts native `<a>` attributes.
 <Link href="https://example.com" external>Status page</Link>
 ```
 
+### List
+
+> A native list, with bullets or numbers (`plain`) or with a rule between items (`divided`).
+
+```tsx
+import { List } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx) · Figma: Text with bullets (no component)
+
+#### When to use
+
+- Items people read as a set: steps, activity, the members of a team.
+
+#### When not to use
+
+- Rows people compare by column: use `DataTable`.
+- Choices: use `RadioGroup` or `CheckboxGroup`.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `ordered` | `boolean` | `false` | Render an `ol`, for steps or rankings where the order matters. |
+| `variant` | `"plain" \| "divided"` | `'plain'` |  |
+| `className` | `string` | `''` |  |
+| `children` | `ReactNode` | **required** |  |
+
+#### Accessibility
+
+- Renders `ul` or `ol` (`ordered`), so screen readers announce the count. The `divided` variant has no markers and adds `role="list"`, which some browsers drop with the markers.
+
+#### Related
+
+[`ListItem`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/list-item.md) · [`Stack`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/stack.md) · [`DataTable`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/data-table.md)
+
+#### Example
+
+```tsx
+<List variant="divided">
+  <ListItem>Paused the billing stream</ListItem>
+  <ListItem>Invited Luis Pérez</ListItem>
+</List>
+```
+
+### ListItem
+
+> One item of a `List`.
+
+```tsx
+import { ListItem } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx)
+
+#### When to use
+
+- Inside `List` only.
+
+#### When not to use
+
+- Outside a `List`: a bare `li` is not valid HTML.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | `''` |  |
+| `children` | `ReactNode` | **required** |  |
+
+#### Accessibility
+
+- A native `li`, so its position in the list is announced.
+
+#### Related
+
+[`List`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/list.md)
+
+#### Example
+
+```tsx
+<List>
+  <ListItem>Docs</ListItem>
+</List>
+```
+
 ### Meter
 
 > One measurement against a known maximum, such as storage used.
@@ -2303,6 +2480,118 @@ Also accepts native `<input>` attributes (`id`, `placeholder`, `autoComplete`, `
 <Field label="Guests" hint="Between 1 and 10">
   <NumberField defaultValue={2} min={1} max={10} largeStep={5} onValueChange={setGuests} />
 </Field>
+```
+
+### PageHeader
+
+> The top of a page: breadcrumbs, the one h1, a line on what the page is for and the page actions.
+
+```tsx
+import { PageHeader } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx) · Figma: `Page header`
+
+#### When to use
+
+- The `header` of a `PageLayout`.
+- Actions that apply to the whole page, such as Export or Save.
+
+#### When not to use
+
+- Section titles inside the page: use `Heading` with level 2 or lower.
+- More than three actions: group the rest in a `DropdownMenu`.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `ReactNode` | **required** |  |
+| `description` | `ReactNode` |  |  |
+| `breadcrumbs` | `BreadcrumbItem[]` |  |  |
+| `actions` | `ReactNode` |  | Buttons for the whole page, most important last. They move under the title when there is no room. |
+| `headingLevel` | `2 \| 1` | `1` | 1 on a page of its own. Use 2 only when the header sits under a heading the app already shows. |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- The title is an h1 (`headingLevel` 2 only when the app already shows an h1 above it). Breadcrumbs render as `Breadcrumb`, a named navigation landmark.
+- Actions follow the title in the source and wrap under it when there is no room, so the reading and Tab order stay the same.
+
+#### Content
+
+- Title: the name of the page or item, a few words, sentence case.
+- Description: one sentence on what people do here.
+- Put the most important action last.
+
+#### Related
+
+[`PageLayout`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/page-layout.md) · [`Heading`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/heading.md) · [`Breadcrumb`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/breadcrumb.md) · [`Button`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/button.md)
+
+#### Example
+
+```tsx
+<PageHeader
+  breadcrumbs={[{ label: 'Streams', href: '/streams' }, { label: 'New stream' }]}
+  title="New stream"
+  description="A stream collects events from one source."
+  actions={<Button>Create stream</Button>}
+/>
+```
+
+### PageLayout
+
+> The regions of a whole page, each its own landmark: header, main, an optional named pane and footer.
+
+```tsx
+import { PageLayout } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx) · Figma: `Page layout`
+
+#### When to use
+
+- The root of every page of an app, and of every page template (DDR-DS-040).
+- A page with secondary content beside the main content, such as filters or a summary: pass it as `pane` with a `paneLabel`.
+
+#### When not to use
+
+- A section inside a page: it adds landmarks, so use it once per page. Use `Stack` or `Card` inside it.
+- App navigation: keep the app's own `NavMenu` around it; `PageLayout` has no sidebar.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `header` | `ReactNode` |  | Usually a `PageHeader`. Rendered in a `header` element, the page's banner. |
+| `children` | `ReactNode` | **required** | The main content, in a `main` element. |
+| `pane` | `ReactNode` |  | Secondary content beside the main content on wide screens, such as filters or related details. |
+| `paneLabel` | `string` |  | Name of the pane's landmark, such as "Filters". Required with a pane. |
+| `footer` | `ReactNode` |  |  |
+| `mainId` | `string` | `'main'` | Id of the main element, which the skip link points at. |
+| `skipLink` | `boolean` | `true` | Render a skip link to the main content first. Turn it off only when the app already has one. |
+| `className` | `string` | `''` |  |
+
+#### Accessibility
+
+- Renders `header` (banner), `main`, `aside` (complementary, named by `paneLabel`) and `footer` (contentinfo), so screen-reader users can jump between regions. In development it warns when a pane has no `paneLabel`.
+- Starts with a `SkipLink` to `main` (turn it off with `skipLink={false}` when the app already has one). `main` gets `tabIndex={-1}` so the skip link can move focus to it.
+- The pane comes after the main content in the source, so it is read after it; on wide screens it sits beside it, on narrow screens below it.
+
+#### Content
+
+- Put a `PageHeader` in `header`, so the page has exactly one h1.
+
+#### Related
+
+[`PageHeader`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/page-header.md) · [`Stack`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/stack.md) · [`SkipLink`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/skip-link.md) · [`NavMenu`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/nav-menu.md)
+
+#### Example
+
+```tsx
+<PageLayout header={<PageHeader title="Streams" />} pane={<p>Filters</p>} paneLabel="Filters" footer="Updated a minute ago">
+  <p>Main content</p>
+</PageLayout>
 ```
 
 ### Pagination
@@ -3381,6 +3670,56 @@ Source: [`src/components/button.tsx`](https://github.com/lermajonathan/pance-ds/
 />
 ```
 
+### Stack
+
+> Lays out children in a column or a row with a gap from the spacing scale.
+
+```tsx
+import { Stack } from '@pance/react'
+```
+
+Source: [`src/components/page-layout.tsx`](https://github.com/lermajonathan/pance-ds/blob/main/src/components/page-layout.tsx) · Figma: Auto layout (no component)
+
+#### When to use
+
+- Spacing between the blocks of a page or a card without margins.
+- A row of buttons or badges that wraps with `wrap`.
+
+#### When not to use
+
+- Grids with columns: use CSS grid.
+- Adding meaning: a Stack is a `div` unless you pick `as`.
+
+#### Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `direction` | `"horizontal" \| "vertical"` | `'vertical'` |  |
+| `gap` | `0 \| 2 \| 3 \| 4 \| 5 \| 6 \| 1 \| 8 \| 10 \| 12` | `4` | Step of the spacing scale between children. |
+| `align` | `"start" \| "end" \| "center" \| "stretch" \| "baseline"` |  | Cross-axis alignment. Defaults to stretch in a column and to the start in a row. |
+| `justify` | `"start" \| "end" \| "center" \| "between"` |  |  |
+| `wrap` | `boolean` | `false` | Let a row wrap onto more lines when it runs out of room. |
+| `as` | `"form" \| "div" \| "section" \| "ul" \| "ol" \| "nav" \| "span"` | `'div'` |  |
+| `className` | `string` | `''` |  |
+| `children` | `ReactNode` |  |  |
+
+#### Accessibility
+
+- Adds no role. Pick `as` (`ul`, `section`, `nav`, `form`) when the group is one; a `section` or `form` needs a name to become a landmark.
+
+#### Related
+
+[`PageLayout`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/page-layout.md) · [`List`](https://github.com/lermajonathan/pance-ds/blob/main/docs/components/list.md)
+
+#### Example
+
+```tsx
+<Stack direction="horizontal" gap={2} wrap align="center">
+  <Button variant="outlined" severity="secondary">Cancel</Button>
+  <Button>Save</Button>
+</Stack>
+```
+
 ### StageBarChart
 
 > One 100% bar per item, split into the same stages, to compare how each item divides.
@@ -4149,6 +4488,462 @@ Source: [`src/components/utility.tsx`](https://github.com/lermajonathan/pance-ds
 <p>12 <VisuallyHidden>new messages</VisuallyHidden></p>
 ```
 
+## Page templates
+
+6 page templates. Each is a recipe to copy into an app, built only from what `@pance/react` exports; the layout classes need Tailwind. Each uses `PageLayout` for its landmarks and `PageHeader` for its one h1.
+
+### Template: dashboard
+
+Docs page: https://pance-ds.jonathanlerma.com/en/template-dashboard
+
+```tsx
+/* Page template: dashboard. A recipe to copy, not a component (DDR-DS-040).
+   Built only from what @pance/react exports. Replace the text and the data with your own. */
+import { Button, DataTable, Heading, IconCalendar, IconDownload, LineChart, MetricCard, PageHeader, PageLayout, Stack } from '@pance/react'
+
+export const dashboardText = {
+  title: 'Overview',
+  description: 'How your streams did this week.',
+  period: 'Last 7 days',
+  export: 'Export',
+  numbers: 'This week',
+  vsBefore: 'vs. the week before',
+  events: 'Events',
+  errors: 'Error rate',
+  streams: 'Active streams',
+  chart: 'Events per day',
+  days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  series: 'Events',
+  table: 'Busiest streams',
+  stream: 'Stream',
+  region: 'Region',
+  count: 'Events',
+  footer: 'Numbers refresh every minute.',
+}
+
+const rows = [
+  { name: 'checkout', region: 'us-east', events: 4120 },
+  { name: 'auth', region: 'eu-west', events: 2980 },
+  { name: 'billing', region: 'us-east', events: 1204 },
+  { name: 'ledger', region: 'ap-south', events: 880 },
+]
+
+export function DashboardTemplate({ text = dashboardText, locale = 'en-US' }: { text?: typeof dashboardText; locale?: string }) {
+  const n = (v: number) => v.toLocaleString(locale)
+  return (
+    <PageLayout
+      header={
+        <PageHeader
+          title={text.title}
+          description={text.description}
+          actions={
+            <>
+              <Button variant="outlined" severity="secondary" Icon={IconCalendar}>{text.period}</Button>
+              <Button Icon={IconDownload}>{text.export}</Button>
+            </>
+          }
+        />
+      }
+      footer={text.footer}
+    >
+      <Stack gap={6}>
+        <Stack as="section" gap={3} aria-labelledby="dashboard-numbers">
+          <Heading level={2} size="h4" id="dashboard-numbers">{text.numbers}</Heading>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <MetricCard label={text.events} value={n(18204)} delta={6.2} caption={text.vsBefore} trend={[12, 14, 13, 16, 15, 17, 18]} />
+            <MetricCard label={text.errors} value={(0.42).toLocaleString(locale)} unit="%" delta={-8.1} upIsGood={false} caption={text.vsBefore} />
+            <MetricCard label={text.streams} value={n(36)} />
+          </div>
+        </Stack>
+        <LineChart title={text.chart} labels={text.days} series={[{ name: text.series, data: [2100, 2400, 2250, 2900, 2700, 3100, 3300] }]} />
+        <DataTable
+          caption={text.table}
+          headingLevel={2}
+          columns={[
+            { key: 'name', header: text.stream },
+            { key: 'region', header: text.region },
+            { key: 'events', header: text.count, align: 'end', render: (r) => n(r.events) },
+          ]}
+          rows={rows}
+          rowKey={(r) => r.name}
+          rowLabel={(r) => r.name}
+        />
+      </Stack>
+    </PageLayout>
+  )
+}
+```
+
+### Template: list with filters, and its empty, loading and error states
+
+Docs page: https://pance-ds.jonathanlerma.com/en/template-list
+
+```tsx
+/* Page template: list with filters, and its empty, loading and error states. A recipe to copy, not a
+   component (DDR-DS-040). Built only from what @pance/react exports. Replace the text and the data. */
+import { useMemo, useState } from 'react'
+import { Alert, Badge, Button, DataTable, EmptyState, Field, IconPlus, IconStream, PageHeader, PageLayout, Select, Stack } from '@pance/react'
+
+export const listText = {
+  title: 'Streams',
+  description: 'Every stream in this workspace.',
+  create: 'New stream',
+  filters: 'Filters',
+  region: 'Region',
+  allRegions: 'All regions',
+  status: 'Status',
+  allStatuses: 'All statuses',
+  flowing: 'Flowing',
+  paused: 'Paused',
+  table: 'All streams',
+  search: 'Search streams',
+  name: 'Name',
+  emptyTitle: 'No streams yet',
+  emptyText: 'Create a stream to start sending events.',
+  errorTitle: 'The streams could not load',
+  errorText: 'Check your connection and try again.',
+  retry: 'Try again',
+}
+
+export type ListState = 'ready' | 'empty' | 'loading' | 'error'
+type Stream = { name: string; region: string; status: 'flowing' | 'paused' }
+
+const streams: Stream[] = [
+  { name: 'checkout', region: 'us-east', status: 'flowing' },
+  { name: 'auth', region: 'eu-west', status: 'flowing' },
+  { name: 'billing', region: 'us-east', status: 'paused' },
+  { name: 'ledger', region: 'ap-south', status: 'flowing' },
+  { name: 'search', region: 'eu-west', status: 'paused' },
+]
+
+export function ListTemplate({ text = listText, state = 'ready' }: { text?: typeof listText; state?: ListState }) {
+  const [search, setSearch] = useState('')
+  const [region, setRegion] = useState(text.allRegions)
+  const [status, setStatus] = useState(text.allStatuses)
+  const statusName = { flowing: text.flowing, paused: text.paused }
+  const rows = useMemo(() => streams.filter((s) =>
+    s.name.includes(search.trim().toLowerCase()) &&
+    (region === text.allRegions || s.region === region) &&
+    (status === text.allStatuses || statusName[s.status] === status)), [search, region, status, text])
+  const create = <Button Icon={IconPlus}>{text.create}</Button>
+
+  let body
+  if (state === 'error') {
+    body = <Alert severity="danger" title={text.errorTitle} actions={<Button size="sm" variant="outlined" severity="danger">{text.retry}</Button>}>{text.errorText}</Alert>
+  } else if (state === 'empty') {
+    body = <EmptyState Icon={IconStream} title={text.emptyTitle} description={text.emptyText} action={create} headingLevel={2} />
+  } else {
+    body = (
+      <Stack gap={4}>
+        <Stack as="section" direction="horizontal" gap={3} wrap align="end" aria-label={text.filters}>
+          <div className="w-48"><Field label={text.region}><Select options={[text.allRegions, 'us-east', 'eu-west', 'ap-south']} value={region} onChange={setRegion} /></Field></div>
+          <div className="w-48"><Field label={text.status}><Select options={[text.allStatuses, text.flowing, text.paused]} value={status} onChange={setStatus} /></Field></div>
+        </Stack>
+        <DataTable
+          caption={text.table}
+          headingLevel={2}
+          loading={state === 'loading'}
+          search={search}
+          onSearchChange={setSearch}
+          searchPlaceholder={text.search}
+          columns={[
+            { key: 'name', header: text.name, sortable: true },
+            { key: 'region', header: text.region, sortable: true },
+            { key: 'status', header: text.status, render: (s) => <Badge severity={s.status === 'flowing' ? 'success' : 'secondary'} dot>{statusName[s.status]}</Badge> },
+          ]}
+          rows={rows}
+          rowKey={(s) => s.name}
+          rowLabel={(s) => s.name}
+        />
+      </Stack>
+    )
+  }
+
+  return (
+    <PageLayout header={<PageHeader title={text.title} description={text.description} actions={state === 'empty' ? undefined : create} />}>
+      {body}
+    </PageLayout>
+  )
+}
+```
+
+### Template: detail or profile
+
+Docs page: https://pance-ds.jonathanlerma.com/en/template-detail
+
+```tsx
+/* Page template: detail or profile. A recipe to copy, not a component (DDR-DS-040).
+   Built only from what @pance/react exports. Replace the text and the data with your own. */
+import { Avatar, Badge, Button, Card, Heading, IconEdit, List, ListItem, PageHeader, PageLayout, Stack } from '@pance/react'
+
+export const detailText = {
+  team: 'Team',
+  name: 'Ana Gómez',
+  description: 'Payments team, Bogotá.',
+  edit: 'Edit',
+  contact: 'Contact and role',
+  details: [['Email', 'ana@example.com'], ['Role', 'Admin'], ['Team', 'Payments'], ['Member since', 'March 2025']],
+  activity: 'Recent activity',
+  events: ['Paused the billing stream', 'Invited Luis Pérez', 'Changed the retention of checkout to 30 days'],
+  times: ['2 hours ago', 'Yesterday', 'Monday'],
+  summary: 'Profile summary',
+  role: 'Admin',
+  status: 'Active',
+}
+
+export function DetailTemplate({ text = detailText }: { text?: typeof detailText }) {
+  return (
+    <PageLayout
+      header={
+        <PageHeader
+          breadcrumbs={[{ label: text.team, href: '#' }, { label: text.name }]}
+          title={text.name}
+          description={text.description}
+          actions={<Button variant="outlined" severity="secondary" Icon={IconEdit}>{text.edit}</Button>}
+        />
+      }
+      pane={
+        <Card className="p-5">
+          <Stack gap={3} align="start">
+            <Heading level={2} size="h4">{text.summary}</Heading>
+            <Avatar name={text.name} size={56} />
+            <Stack direction="horizontal" gap={2} wrap>
+              <Badge severity="primary">{text.role}</Badge>
+              <Badge severity="success" dot>{text.status}</Badge>
+            </Stack>
+          </Stack>
+        </Card>
+      }
+      paneLabel={text.summary}
+    >
+      <Stack gap={6}>
+        <Card className="p-5">
+          <Stack gap={4}>
+            <Heading level={2} size="h4">{text.contact}</Heading>
+            <dl className="m-0 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
+              {text.details.map(([k, v]) => (
+                <div key={k} className="contents">
+                  <dt className="text-ink-muted">{k}</dt>
+                  <dd className="m-0 min-w-0 break-words text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Stack>
+        </Card>
+        <Card className="p-5">
+          <Stack gap={4}>
+            <Heading level={2} size="h4">{text.activity}</Heading>
+            <List variant="divided">
+              {text.events.map((e, i) => (
+                <ListItem key={e}>
+                  <Stack direction="horizontal" justify="between" gap={4}>
+                    <span>{e}</span>
+                    <span className="shrink-0 text-ink-muted">{text.times[i]}</span>
+                  </Stack>
+                </ListItem>
+              ))}
+            </List>
+          </Stack>
+        </Card>
+      </Stack>
+    </PageLayout>
+  )
+}
+```
+
+### Template: settings
+
+Docs page: https://pance-ds.jonathanlerma.com/en/template-settings
+
+```tsx
+/* Page template: settings. A recipe to copy, not a component (DDR-DS-040).
+   Built only from what @pance/react exports. Replace the text and the settings with your own. */
+import { useState } from 'react'
+import { Button, Card, Heading, PageHeader, PageLayout, Stack, SwitchRow } from '@pance/react'
+
+export const settingsText = {
+  title: 'Settings',
+  description: 'Choose how this workspace tells you about changes.',
+  cancel: 'Cancel',
+  save: 'Save changes',
+  notifications: 'Notifications',
+  email: 'Email',
+  emailHint: 'A message when a stream stops.',
+  inApp: 'In the app',
+  inAppHint: 'A badge on the bell for every alert.',
+  digest: 'Weekly summary',
+  digestHint: 'Every Monday, the week in numbers.',
+  privacy: 'Privacy',
+  share: 'Share usage data',
+  shareHint: 'Helps us improve the product. No event content is sent.',
+}
+
+export function SettingsTemplate({ text = settingsText }: { text?: typeof settingsText }) {
+  const [on, setOn] = useState({ email: true, inApp: false, digest: true, share: false })
+  const set = (key: keyof typeof on) => (v: boolean) => setOn((p) => ({ ...p, [key]: v }))
+  return (
+    <PageLayout
+      header={
+        <PageHeader
+          title={text.title}
+          description={text.description}
+          actions={
+            <>
+              <Button variant="outlined" severity="secondary">{text.cancel}</Button>
+              <Button>{text.save}</Button>
+            </>
+          }
+        />
+      }
+    >
+      <Stack gap={6} className="max-w-2xl">
+        <Card className="p-5">
+          <Stack gap={4}>
+            <Heading level={2} size="h4">{text.notifications}</Heading>
+            <SwitchRow label={text.email} description={text.emailHint} on={on.email} onChange={set('email')} />
+            <SwitchRow label={text.inApp} description={text.inAppHint} on={on.inApp} onChange={set('inApp')} />
+            <SwitchRow label={text.digest} description={text.digestHint} on={on.digest} onChange={set('digest')} />
+          </Stack>
+        </Card>
+        <Card className="p-5">
+          <Stack gap={4}>
+            <Heading level={2} size="h4">{text.privacy}</Heading>
+            <SwitchRow label={text.share} description={text.shareHint} on={on.share} onChange={set('share')} />
+          </Stack>
+        </Card>
+      </Stack>
+    </PageLayout>
+  )
+}
+```
+
+### Template: create form
+
+Docs page: https://pance-ds.jonathanlerma.com/en/template-create
+
+```tsx
+/* Page template: create form. A recipe to copy, not a component (DDR-DS-040).
+   Built only from what @pance/react exports. Replace the text and the fields with your own. */
+import { useState, type FormEvent } from 'react'
+import { Button, Card, Field, Heading, Input, NumberField, PageHeader, PageLayout, Select, Stack } from '@pance/react'
+
+export const createText = {
+  streams: 'Streams',
+  title: 'New stream',
+  description: 'A stream collects events from one source.',
+  cancel: 'Cancel',
+  create: 'Create stream',
+  form: 'Stream details',
+  name: 'Name',
+  nameHint: 'Lowercase letters, numbers and dashes.',
+  nameError: 'Give the stream a name.',
+  region: 'Region',
+  retention: 'Retention in days',
+  retentionHint: 'From 1 to 90 days.',
+}
+
+export function CreateTemplate({ text = createText }: { text?: typeof createText }) {
+  const [name, setName] = useState('')
+  const [region, setRegion] = useState('us-east')
+  const [days, setDays] = useState<number | null>(30)
+  const [tried, setTried] = useState(false)
+  const submit = (e: FormEvent) => { e.preventDefault(); setTried(true) }
+  const nameError = tried && !name.trim() ? text.nameError : undefined
+  return (
+    <PageLayout
+      header={
+        <PageHeader
+          breadcrumbs={[{ label: text.streams, href: '#' }, { label: text.title }]}
+          title={text.title}
+          description={text.description}
+          actions={
+            <>
+              <Button variant="outlined" severity="secondary">{text.cancel}</Button>
+              <Button type="submit" form="new-stream">{text.create}</Button>
+            </>
+          }
+        />
+      }
+    >
+      <form id="new-stream" onSubmit={submit} noValidate aria-labelledby="new-stream-title" className="max-w-xl">
+        <Card className="p-5">
+          <Stack gap={5}>
+            <Heading level={2} size="h4" id="new-stream-title">{text.form}</Heading>
+            <Field label={text.name} hint={text.nameHint} error={nameError} required>
+              <Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
+            </Field>
+            <Field label={text.region}>
+              <Select options={['us-east', 'eu-west', 'ap-south']} value={region} onChange={setRegion} />
+            </Field>
+            <Field label={text.retention} hint={text.retentionHint}>
+              <NumberField value={days} onValueChange={setDays} min={1} max={90} />
+            </Field>
+          </Stack>
+        </Card>
+      </form>
+    </PageLayout>
+  )
+}
+```
+
+### Template: sign in
+
+Docs page: https://pance-ds.jonathanlerma.com/en/template-sign-in
+
+```tsx
+/* Page template: sign in. A recipe to copy, not a component (DDR-DS-040).
+   Built only from what @pance/react exports. Replace the text and the brand with your own. */
+import { type FormEvent } from 'react'
+import { Button, Card, Field, Heading, IconWave, Icon, Input, Link, PageLayout, Stack } from '@pance/react'
+
+export const signInText = {
+  brand: 'Pance',
+  title: 'Sign in',
+  description: 'Use the email you signed up with.',
+  email: 'Email',
+  password: 'Password',
+  submit: 'Sign in',
+  forgot: 'Forgot your password?',
+  footer: 'Need an account? Ask an admin of your workspace.',
+}
+
+export function SignInTemplate({ text = signInText }: { text?: typeof signInText }) {
+  const submit = (e: FormEvent) => e.preventDefault()
+  return (
+    <PageLayout
+      header={
+        <Stack direction="horizontal" gap={2} align="center" className="font-display text-lg font-extrabold text-ink">
+          <Icon icon={IconWave} size="lg" className="text-primary-fg" />
+          {text.brand}
+        </Stack>
+      }
+      footer={text.footer}
+    >
+      <div className="mx-auto w-full max-w-sm py-6">
+        <Card className="p-6">
+          <form onSubmit={submit} aria-labelledby="sign-in-title">
+            <Stack gap={5}>
+              <Stack gap={1}>
+                <Heading level={1} size="h2" id="sign-in-title">{text.title}</Heading>
+                <p className="m-0 text-sm text-ink-muted">{text.description}</p>
+              </Stack>
+              <Field label={text.email}>
+                <Input type="email" autoComplete="email" />
+              </Field>
+              <Field label={text.password}>
+                <Input type="password" autoComplete="current-password" />
+              </Field>
+              <Button type="submit" block>{text.submit}</Button>
+              <p className="m-0 text-sm"><Link href="#">{text.forgot}</Link></p>
+            </Stack>
+          </form>
+        </Card>
+      </div>
+    </PageLayout>
+  )
+}
+```
+
 ## Tokens
 
 971 tokens in three tiers. CSS variable = `--pance-` + the token path in kebab-case (`color.intent.primary.solid` becomes `--pance-color-intent-primary-solid`). Product code reads semantic and component tokens; primitives are raw values. Every token with its value is in https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md.
@@ -4259,3 +5054,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-037 (Accepted, 2026-12-22): Slider, and RangeSlider deprecated
 - DDR-DS-038 (Accepted, 2026-12-22): Search field, close button, announcer, label and fieldset
 - DDR-DS-039 (Proposed, 2026-12-22): Funnel, radar, Sankey and stage bar charts
+- DDR-DS-040 (Proposed, 2026-12-24): Page templates, page layout and layout primitives
