@@ -4,6 +4,9 @@ import type { Key } from '../i18n'
 export type SectionEntry = { page: string } & ({ key: Key; text?: undefined } | { text: string; key?: undefined })
 
 export const SECTIONS: SectionEntry[] = [
+  { page: 'modes', key: 'modes.density.title' },
+  { page: 'modes', key: 'modes.brand.title' },
+  { page: 'modes', key: 'modes.add.title' },
   { page: 'colors', key: 'colors.ramps.title' },
   { page: 'colors', key: 'colors.semantic.title' },
   { page: 'colors', key: 'colors.surface.title' },

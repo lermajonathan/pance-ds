@@ -60,7 +60,8 @@ import { LangProvider, detectLang, isLang, useI18n, type Key } from '../i18n'
 import { LanguageSwitch } from './language-switch'
 import { HeaderSearch } from './header-search'
 import { NotificationsBell } from './notifications'
-import { CircleHalf, GithubLogo, Gradient } from '@phosphor-icons/react'
+import { CircleHalf, GithubLogo, Gradient, SlidersHorizontal } from '@phosphor-icons/react'
+import { ModesPage, ViewMenu } from './modes'
 import { GradientsPage } from './gradients'
 import { GalleryPage } from './gallery'
 import { RtlPage } from './rtl'
@@ -93,6 +94,7 @@ const NAV: Group[] = [
       { key: 'layout', labelKey: 'nav.layout', Icon: IconColumns, Page: LayoutPage },
       { key: 'rtl', labelKey: 'nav.rtl', Icon: IconGlobe, Page: RtlPage },
       { key: 'contrast', labelKey: 'nav.contrast', Icon: CircleHalf, Page: ContrastPage },
+      { key: 'modes', labelKey: 'nav.modes', Icon: SlidersHorizontal, Page: ModesPage },
     ],
   },
   {
@@ -300,10 +302,11 @@ function Shell() {
             )}
             <div className="flex shrink-0 items-center gap-3">
               <ThemeToggle showContrast className="hidden xl:inline-flex" />
+              <ViewMenu />
               <span className="hidden lg:inline-flex xl:hidden"><MobileThemeButton /></span>
               <LanguageSwitch variant="header" />
               <DirSwitch className="hidden md:block" />
-              <HeaderSearch pages={ALL} className="hidden w-64 md:flex" />
+              <HeaderSearch pages={ALL} className="hidden w-52 md:flex 2xl:w-64" />
               <NotificationsBell />
               <a
                 href={LINKS.github}

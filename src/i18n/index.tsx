@@ -27,6 +27,7 @@ import { release } from './release'
 import { dashboardPage } from './dashboardPage'
 import { gallery } from './gallery'
 import { rtl } from './rtl'
+import { modes } from './modes'
 import { contrast } from './contrast'
 import { templates } from './templates'
 
@@ -38,8 +39,8 @@ export const LANGS: { code: Lang; short: string; name: string }[] = [
 
 /* Register each domain dictionary here: add `...x.en` and `...x.es` (one line each). */
 const DICT = {
-  en: { ...shell.en, ...release.en, ...consoleDict.en, ...ui.en, ...home.en, ...colors.en, ...type.en, ...spacing.en, ...gradients.en, ...icons.en, ...layout.en, ...buttons.en, ...forms.en, ...selection.en, ...badges.en, ...feedback.en, ...navigation.en, ...overlays.en, ...table.en, ...cards.en, ...content.en, ...metrics.en, ...dataviz.en, ...afterquake.en, ...dashboardPage.en, ...gallery.en, ...rtl.en, ...contrast.en, ...templates.en },
-  es: { ...shell.es, ...release.es, ...consoleDict.es, ...ui.es, ...home.es, ...colors.es, ...type.es, ...spacing.es, ...gradients.es, ...icons.es, ...layout.es, ...buttons.es, ...forms.es, ...selection.es, ...badges.es, ...feedback.es, ...navigation.es, ...overlays.es, ...table.es, ...cards.es, ...content.es, ...metrics.es, ...dataviz.es, ...afterquake.es, ...dashboardPage.es, ...gallery.es, ...rtl.es, ...contrast.es, ...templates.es },
+  en: { ...shell.en, ...release.en, ...consoleDict.en, ...ui.en, ...home.en, ...colors.en, ...type.en, ...spacing.en, ...gradients.en, ...icons.en, ...layout.en, ...buttons.en, ...forms.en, ...selection.en, ...badges.en, ...feedback.en, ...navigation.en, ...overlays.en, ...table.en, ...cards.en, ...content.en, ...metrics.en, ...dataviz.en, ...afterquake.en, ...dashboardPage.en, ...gallery.en, ...rtl.en, ...modes.en, ...contrast.en, ...templates.en },
+  es: { ...shell.es, ...release.es, ...consoleDict.es, ...ui.es, ...home.es, ...colors.es, ...type.es, ...spacing.es, ...gradients.es, ...icons.es, ...layout.es, ...buttons.es, ...forms.es, ...selection.es, ...badges.es, ...feedback.es, ...navigation.es, ...overlays.es, ...table.es, ...cards.es, ...content.es, ...metrics.es, ...dataviz.es, ...afterquake.es, ...dashboardPage.es, ...gallery.es, ...rtl.es, ...modes.es, ...contrast.es, ...templates.es },
 }
 export type Key = keyof typeof DICT.en
 
