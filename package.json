@@ -43,7 +43,8 @@
     "test:forced": "node tests/forced-colors.mjs",
     "test:focus": "node tests/focus-appearance.mjs",
     "test:edges": "node tests/high-contrast-edges.mjs",
-    "test:structure": "node tests/page-structure.mjs"
+    "test:structure": "node tests/page-structure.mjs",
+    "test:modes": "node tests/token-modes.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
