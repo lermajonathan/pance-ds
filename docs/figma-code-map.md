@@ -105,3 +105,15 @@ Figma variables cannot hold gradients, so the four gradient tokens are paint sty
 | `gradient/hero-light`, `gradient/hero-dark` | `gradient.hero` (light, dark) | `--pance-gradient-hero` | `bg-gradient-hero` |
 | `gradient/surface-soft` | `gradient.surface-soft` | `--pance-gradient-surface-soft` | `bg-gradient-surface-soft` |
 | `gradient/fade-light`, `gradient/fade-dark` | `gradient.fade` (light, dark) | `--pance-gradient-fade` | `bg-gradient-fade` |
+
+## Variable collections and modes
+
+Each collection's modes match an attribute in code, so a frame set to a mode in Figma looks like the page with that attribute.
+
+| Figma collection | Modes | Code |
+|---|---|---|
+| `Semantic` | Light, Dark, High contrast, High contrast dark | `data-theme`, `data-contrast` (DDR-DS-032) |
+| `Brand` | Aqua, Indigo | `data-brand` on `<html>` (DDR-DS-041). `color/brand/*` is `--pance-color-brand-*`; the Semantic brand colours alias it |
+| `Density` | Default, Compact, Comfortable | `data-density` on `<html>` or a section (DDR-DS-041). The component size variables (`button/size/*/height`, `input/size/*/height`, `card/padding`, `data-table/cell-padding-y`…) alias `density/*` |
+
+The `gradient/brand` fill style holds resolved aqua colours, so it does not follow the Brand mode; in code `bg-gradient-brand` does. The `Density and brand` page shows the same components in each Brand and Density mode.

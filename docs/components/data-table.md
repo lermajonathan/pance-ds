@@ -31,7 +31,7 @@ Source: [`src/components/table.tsx`](../../src/components/table.tsx) · Figma: `
 | `selectable` | `boolean` |  |  |
 | `selected` | `Set<string>` |  |  |
 | `onSelectedChange` | `((selected: Set<string>) => void)` |  |  |
-| `density` | `Density` | `'default'` |  |
+| `density` | `Density` |  | Row padding. Omit to follow data-density on the page or a parent section. |
 | `pageSize` | `number` |  | Enables pagination. |
 | `loading` | `boolean` |  |  |
 | `search` | `string` |  | Controlled search text; the table does not filter, you pass the filtered `rows`. |
@@ -50,6 +50,7 @@ Source: [`src/components/table.tsx`](../../src/components/table.tsx) · Figma: `
 - Expand buttons have `aria-expanded` and `aria-controls` and are named by `rowLabel`.
 - On small screens it becomes labelled cards with the same data and actions.
 - It sorts and paginates the rows you pass; for server data control `sort` and pass the current page.
+- Without a `density` prop, rows follow `data-density` on the page or a parent section (DDR-DS-041); with it, the table keeps that density.
 
 ## Related
 
