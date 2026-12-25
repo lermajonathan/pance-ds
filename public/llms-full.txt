@@ -1,6 +1,6 @@
 # Pance Design System: full reference
 
-> Pance is an accessible React design system for social and data-heavy products: 94 components, 971 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
+> Pance is an accessible React design system for social and data-heavy products: 94 components, 995 design tokens, WCAG 2.2 AA, light and dark mode. Packages: @pance/react and @pance/tokens, version 1.6.0, MIT.
 
 This file is generated from the source (TypeScript props, token files and the decision register). Facts here match the published version above.
 
@@ -21,6 +21,7 @@ Requires React 19. Without Tailwind: `import '@pance/react/styles.css'`. With Ta
 - Status always carries an icon and a label, never colour alone. A chart series that means good or bad uses the status tokens; any other series uses the categorical palette, and a chart never mixes both.
 - Scatter charts take at most two series. Beyond two, group the rest as "Other" or use facets.
 - Built-in strings are props or `PanceProvider` labels. The library has no router or i18n dependency.
+- Density and brand are token modes, not props: `data-density="compact|default|comfortable"` on `<html>` or on one section, and `data-brand` on `<html>` (`aqua` by default, `indigo` built in). `ThemeProvider` sets and remembers both. A new brand is an 11-step ramp matched in luminance to aqua, and it must pass `pnpm test:contrast`.
 - For a whole page, start from a page template and keep its `PageLayout`: one `main`, one h1 from `PageHeader`, a named pane and no skipped heading levels. Templates are recipes to copy, not components.
 - Deprecated APIs stay for two minor releases and 90 days. Check the component page and the changelog before using something marked `@deprecated`.
 
@@ -972,7 +973,7 @@ Source: [`src/components/table.tsx`](https://github.com/lermajonathan/pance-ds/b
 | `selectable` | `boolean` |  |  |
 | `selected` | `Set<string>` |  |  |
 | `onSelectedChange` | `((selected: Set<string>) => void)` |  |  |
-| `density` | `Density` | `'default'` |  |
+| `density` | `Density` |  | Row padding. Omit to follow data-density on the page or a parent section. |
 | `pageSize` | `number` |  | Enables pagination. |
 | `loading` | `boolean` |  |  |
 | `search` | `string` |  | Controlled search text; the table does not filter, you pass the filtered `rows`. |
@@ -991,6 +992,7 @@ Source: [`src/components/table.tsx`](https://github.com/lermajonathan/pance-ds/b
 - Expand buttons have `aria-expanded` and `aria-controls` and are named by `rowLabel`.
 - On small screens it becomes labelled cards with the same data and actions.
 - It sorts and paginates the rows you pass; for server data control `sort` and pass the current page.
+- Without a `density` prop, rows follow `data-density` on the page or a parent section (DDR-DS-041); with it, the table keeps that density.
 
 #### Related
 
@@ -4031,7 +4033,7 @@ Also accepts native `<textarea>` attributes.
 
 ### ThemeProvider
 
-> Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`.
+> Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast, density and brand choices and sets `data-contrast`, `data-density` and `data-brand`.
 
 ```tsx
 import { ThemeProvider } from '@pance/react'
@@ -4042,6 +4044,8 @@ Source: [`src/components/theme.tsx`](https://github.com/lermajonathan/pance-ds/b
 #### When to use
 
 - Once at the app root.
+- `defaultDensity` (`compact`, `default`, `comfortable`) and `defaultBrand` (`aqua`, `indigo` or your own) set the starting point; `useTheme()` gives `density`, `setDensity`, `brand` and `setBrand` (DDR-DS-041).
+- For one dense section inside a normal page, put `data-density="compact"` on that section instead of changing the page.
 
 #### When not to use
 
@@ -4052,14 +4056,19 @@ Source: [`src/components/theme.tsx`](https://github.com/lermajonathan/pance-ds/b
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `defaultMode` | `ThemeMode` | `'system'` |  |
+| `defaultDensity` | `Density` | `'default'` | Density for the whole page until the person picks one. A section can still set its own `data-density`. |
+| `defaultBrand` | `BrandTheme` | `'aqua'` | Brand theme until the person picks one. |
 | `storageKey` | `string` | `DEFAULT_KEY` |  |
 | `contrastKey` | `string` | `CONTRAST_KEY` |  |
+| `densityKey` | `string` | `DENSITY_KEY` |  |
+| `brandKey` | `string` | `BRAND_KEY` |  |
 | `children` | `ReactNode` | **required** |  |
 
 #### Accessibility
 
 - The system choice follows `prefers-color-scheme`. The choice is stored in `localStorage` and the app still works if storage is blocked. Inline `themeInitScript()` in `<head>` to avoid a flash.
 - Contrast starts as `system`, which follows `prefers-contrast: more` with no attribute set. `setContrast('more')` or `'normal'` from `useTheme()` overrides it and is remembered under `pance-contrast` (DDR-DS-032).
+- Density and brand are remembered under `pance-density` and `pance-brand`. Compact never takes a control under 24px tall (WCAG 2.5.8), and every brand passes the same contrast pairs as aqua in all four colour modes.
 
 #### Related
 
@@ -4068,7 +4077,7 @@ Source: [`src/components/theme.tsx`](https://github.com/lermajonathan/pance-ds/b
 #### Example
 
 ```tsx
-<ThemeProvider defaultMode="system"><App /></ThemeProvider>
+<ThemeProvider defaultMode="system" defaultDensity="default" defaultBrand="aqua"><App /></ThemeProvider>
 ```
 
 ### ThemeToggle
@@ -4946,11 +4955,11 @@ export function SignInTemplate({ text = signInText }: { text?: typeof signInText
 
 ## Tokens
 
-971 tokens in three tiers. CSS variable = `--pance-` + the token path in kebab-case (`color.intent.primary.solid` becomes `--pance-color-intent-primary-solid`). Product code reads semantic and component tokens; primitives are raw values. Every token with its value is in https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md.
+995 tokens in three tiers. CSS variable = `--pance-` + the token path in kebab-case (`color.intent.primary.solid` becomes `--pance-color-intent-primary-solid`). Product code reads semantic and component tokens; primitives are raw values. Every token with its value is in https://github.com/lermajonathan/pance-ds/blob/main/docs/tokens.md.
 
 ## Tokens: primitives
 
-- `color.*` — 137 tokens
+- `color.*` — 148 tokens
 - `fontFamily.*` — 3 tokens
 - `fontWeight.*` — 6 tokens
 - `fontSize.*` — 15 tokens
@@ -4958,7 +4967,7 @@ export function SignInTemplate({ text = signInText }: { text?: typeof signInText
 - `letterSpacing.*` — 6 tokens
 - `space.*` — 16 tokens
 - `radius.*` — 6 tokens
-- `size.*` — 20 tokens
+- `size.*` — 21 tokens
 - `duration.*` — 5 tokens
 - `easing.*` — 3 tokens
 - `opacity.*` — 3 tokens
@@ -4970,7 +4979,7 @@ export function SignInTemplate({ text = signInText }: { text?: typeof signInText
 
 ## Tokens: semantic
 
-- `color.*` — 146 tokens
+- `color.*` — 157 tokens
 - `radius.*` — 6 tokens
 - `shadow.*` — 10 tokens
 - `focus.*` — 3 tokens
@@ -5010,7 +5019,7 @@ export function SignInTemplate({ text = signInText }: { text?: typeof signInText
 - `tag-input.*` — 5 tokens
 - `sparkline.*` — 7 tokens
 - `metric-card.*` — 9 tokens
-- `data-table.*` — 13 tokens
+- `data-table.*` — 14 tokens
 - `chart.*` — 6 tokens
 - `calendar.*` — 16 tokens
 - `date-picker.*` — 3 tokens
@@ -5055,3 +5064,4 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-038 (Accepted, 2026-12-22): Search field, close button, announcer, label and fieldset
 - DDR-DS-039 (Proposed, 2026-12-22): Funnel, radar, Sankey and stage bar charts
 - DDR-DS-040 (Proposed, 2026-12-24): Page templates, page layout and layout primitives
+- DDR-DS-041 (Proposed, 2026-12-25): Density and brand themes as token modes

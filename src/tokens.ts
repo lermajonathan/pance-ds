@@ -16,6 +16,19 @@ export const tokens = {
       "900": "#164e63",
       "950": "#083344"
     },
+    "indigo": {
+      "50": "#f9faff",
+      "100": "#eef2ff",
+      "200": "#dfe5ff",
+      "300": "#cbd5fe",
+      "400": "#b3bdfd",
+      "500": "#949ffe",
+      "600": "#6f76fd",
+      "700": "#5856e8",
+      "800": "#4847bb",
+      "900": "#3e3e92",
+      "950": "#2a295a"
+    },
     "slate": {
       "50": "#f8fafc",
       "75": "#eef2f6",
@@ -189,6 +202,19 @@ export const tokens = {
           "soft": "#fff1f2"
         }
       }
+    },
+    "brand": {
+      "50": "#ecfeff",
+      "100": "#cffafe",
+      "200": "#a5f3fc",
+      "300": "#67e8f9",
+      "400": "#22d3ee",
+      "500": "#06b6d4",
+      "600": "#0891b2",
+      "700": "#0e7490",
+      "800": "#155e75",
+      "900": "#164e63",
+      "950": "#083344"
     },
     "bg": {
       "page": "#f1f5f9",
@@ -460,7 +486,8 @@ export const tokens = {
     "40": "40px",
     "44": "44px",
     "48": "48px",
-    "52": "52px"
+    "52": "52px",
+    "56": "56px"
   },
   "duration": {
     "fast": "150ms",
@@ -1514,6 +1541,7 @@ export const tokens = {
   "data-table": {
     "radius": "16px",
     "cell-padding-x": "24px",
+    "cell-padding-y": "14px",
     "cell-padding-y-compact": "8px",
     "cell-padding-y-default": "14px",
     "cell-padding-y-comfortable": "20px",

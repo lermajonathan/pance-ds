@@ -160,5 +160,5 @@ Cross-cutting reference stays in [components.md](../components.md) (shared model
 
 | Component | Use it for |
 |---|---|
-| [`ThemeProvider`](theme-provider.md) | Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`. |
+| [`ThemeProvider`](theme-provider.md) | Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast, density and brand choices and sets `data-contrast`, `data-density` and `data-brand`. |
 | [`ThemeToggle`](theme-toggle.md) | A Light / Dark / System radio group wired to `ThemeProvider`, with an optional More contrast switch. |

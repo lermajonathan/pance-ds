@@ -1,15 +1,18 @@
-// WCAG 2.2 contrast check for every token pair Pance promises, in light and dark mode.
+// WCAG 2.2 contrast check for every token pair Pance promises, in every colour mode and for every brand theme (DDR-DS-041).
 // Pure Node (no browser): reads tokens/*.json, resolves aliases per mode and computes ratios.
 //   node tests/contrast.mjs            → light is blocking (exit 1 on failure), dark is reported
 //   node tests/contrast.mjs --strict   → dark is blocking too
 import fs from 'node:fs'
-import { CONTRAST_MODES, TEXT, UI, isHigh, minimumFor, createContrast } from '../src/site/contrast-pairs.ts'
+import { CONTRAST_MODES, TEXT, UI, isHigh, minimumFor, createContrast, brandsIn } from '../src/site/contrast-pairs.ts'
 
 const STRICT = process.argv.includes('--strict')
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../tokens/${f}.json`, import.meta.url), 'utf8'))
 
 /* ── Pairs and maths live in one module, shared with the docs page that lists them ── */
-const { tokens, modeValue, resolve, parse, over, lum, ratio, pairs } = createContrast({ primitives: read('primitives'), semantic: read('semantic'), components: read('components') })
+const FILES = { primitives: read('primitives'), semantic: read('semantic'), components: read('components') }
+const BRANDS = ['aqua', ...brandsIn(FILES)]
+// Re-bound for each brand in the run loop below; the checks read whichever brand is current.
+let { tokens, modeValue, resolve, parse, over, lum, ratio, pairs } = createContrast(FILES)
 const MODES = Object.fromEntries(CONTRAST_MODES.map((m) => [m, true]))
 
 /* ── Gradients that carry text: every stop, composited over the base layer, must keep 4.5:1 with the text colours ── */
@@ -133,9 +136,12 @@ const focusRingChecks = (mode) => {
   return out
 }
 
-/* ── Run ── */
+/* ── Run: every brand × every mode ── */
 let blocking = 0
 const report = {}
+if (!BRANDS.includes('indigo')) { console.log('✗ expected the indigo brand theme in tokens/semantic.json (color.brand.* → pance.brands)'); blocking++ }
+for (const brand of BRANDS) {
+;({ tokens, modeValue, resolve, parse, over, lum, ratio, pairs } = createContrast(FILES, brand === 'aqua' ? undefined : brand))
 for (const mode of Object.keys(MODES)) {
   const fails = []
   for (const { fg, bg, min: base, what } of pairs) {
@@ -154,13 +160,14 @@ for (const mode of Object.keys(MODES)) {
   const rings = focusRingChecks(mode)
   for (const c of rings) if (!c.ok) fails.push({ what: c.what, r: 0, min: 0, fg: '', bg: 'focus ring', band: true })
   const total = pairs.length + gc.length + bands.length + diverging.length + status.length + rings.length
-  report[mode] = fails
+  report[`${brand}/${mode}`] = fails
   const blocks = mode === 'light' || isHigh(mode) || STRICT
   if (blocks) blocking += fails.length
-  console.log(`\n${mode.toUpperCase()} · ${total - fails.length}/${total} pairs pass${fails.length && !blocks ? ' (draft mode, not blocking)' : ''}`)
+  console.log(`\n${brand.toUpperCase()} · ${mode.toUpperCase()} · ${total - fails.length}/${total} pairs pass${fails.length && !blocks ? ' (draft mode, not blocking)' : ''}`)
   for (const f of fails) {
     const mark = blocks ? '✗' : '•'
     console.log(f.band ? `  ${mark} ${f.bg}  ${f.what}  (${f.fg})` : `  ${mark} ${f.r.toFixed(2)}:1 < ${f.min}:1  ${f.what}  (${f.fg} on ${f.bg})`)
   }
+}
 }
 process.exit(blocking ? 1 : 0)

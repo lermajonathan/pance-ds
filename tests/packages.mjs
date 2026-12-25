@@ -102,6 +102,7 @@ check('external Link is safe and announced', html.includes('rel="noopener norefe
 check('ThemeToggle renders a radio group', html.includes('aria-label="Theme"') && html.includes('Dark') && html.includes('System'))
 check('ThemeToggle offers more contrast as a switch named by its visible text', /<span id="([^"]+)"[^>]*>More contrast<\/span>[\s\S]*?role="switch"[^>]*aria-labelledby="\1"/.test(html) || /role="switch"[^>]*aria-labelledby="([^"]+)"[\s\S]*?<span id="\1"[^>]*>More contrast<\/span>/.test(html))
 check('themeInitScript also restores the contrast choice before the first paint', /INIT:.*pance-contrast/.test(html) && /INIT:.*data-contrast/.test(html))
+check('themeInitScript also restores density and brand before the first paint', /INIT:.*pance-density/.test(html) && /INIT:.*data-density/.test(html) && /INIT:.*pance-brand/.test(html) && /INIT:.*data-brand/.test(html))
 check('themeInitScript is exported', /themeInitScript/.test(fs.readFileSync(path.join(tmp, 'node_modules/@pance/react/dist/index.js'), 'utf8')))
 check('ScatterChart is a focusable group with a table alternative', html.includes('Latency vs throughput') && html.includes('View as table'))
 check('Meter exposes role=meter with status text', html.includes('role="meter"') && html.includes('aria-valuetext="91% / 100%, Critical"'))
@@ -188,6 +189,8 @@ check('tailwind.css points Tailwind at the package', fs.readFileSync(path.join(t
 const tok = sh(`node -e "import('@pance/tokens').then(m => console.log(m.tokens.color.intent.primary.solid, m.default === m.tokens))"`)
 check('@pance/tokens exports resolved values', /^#[0-9a-f]{6} true$/i.test(tok), tok)
 for (const f of ['tokens.css', 'theme.css', 'tokens.json', 'json/semantic.json']) check(`@pance/tokens/${f} resolves`, fs.existsSync(path.join(tmp, 'node_modules/@pance/tokens/dist', f)))
+const shippedCss = fs.readFileSync(path.join(tmp, 'node_modules/@pance/tokens/dist/tokens.css'), 'utf8')
+check('@pance/tokens ships the brand and density modes (DDR-DS-041)', shippedCss.includes(":root[data-brand='indigo']") && shippedCss.includes("[data-density='compact']") && shippedCss.includes("[data-density='comfortable']"))
 
 // Types, as a TypeScript consumer sees them
 fs.writeFileSync(path.join(tmp, 'app.tsx'), `

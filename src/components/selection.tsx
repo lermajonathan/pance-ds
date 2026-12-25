@@ -349,7 +349,7 @@ export function SegmentedControl<T extends string>({
   /** Accessible name for the group, e.g. "View". */
   label?: string
 }) {
-  const pad = size === 'sm' ? 'h-8 px-3 text-13' : size === 'lg' ? 'h-11 px-5 text-base' : 'h-10 px-4 text-sm'
+  const pad = size === 'sm' ? 'h-(--pance-segmented-control-height-sm) px-3 text-13' : size === 'lg' ? 'h-(--pance-segmented-control-height-lg) px-5 text-base' : 'h-(--pance-segmented-control-height-md) px-4 text-sm'
   const iconSz = size === 'sm' ? 14 : size === 'lg' ? 20 : 16
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   return (

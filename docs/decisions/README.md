@@ -50,3 +50,4 @@ Owned by Design (Jonathan Lerma). The DDR-DS series records decisions about the 
 | [DDR-DS-038](DDR-DS-038.md) | Search field, close button, announcer, label and fieldset | 2026-12-22 | Accepted |
 | [DDR-DS-039](DDR-DS-039.md) | Funnel, radar, Sankey and stage bar charts | 2026-12-22 | Proposed |
 | [DDR-DS-040](DDR-DS-040.md) | Page templates, page layout and layout primitives | 2026-12-24 | Proposed |
+| [DDR-DS-041](DDR-DS-041.md) | Density and brand themes as token modes | 2026-12-25 | Proposed |

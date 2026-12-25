@@ -118,7 +118,7 @@ export function Modal({
         tabIndex={-1}
         className={`relative my-auto w-full ${MODAL_SIZE[size]} rounded-2xl border border-line bg-surface shadow-modal outline-none`}
       >
-        <div className="p-6">
+        <div className="p-(--pance-modal-padding)">
           <div className="flex items-start gap-4">
             {icon && (
               <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${t.bg} ${t.fg}`} aria-hidden="true">
@@ -133,7 +133,7 @@ export function Modal({
           </div>
           {children && <div className="mt-5">{children}</div>}
         </div>
-        {footer && <div className="flex justify-end gap-3 border-t border-line-soft px-6 py-4">{footer}</div>}
+        {footer && <div className="flex justify-end gap-3 border-t border-line-soft px-(--pance-modal-padding) py-4">{footer}</div>}
       </div>
     </div>
   )
@@ -204,7 +204,7 @@ export function Drawer({
           <CloseButton onClick={onClose} className="-m-1.5" />
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="flex justify-end gap-3 border-t border-line-soft px-6 py-4">{footer}</div>}
+        {footer && <div className="flex justify-end gap-3 border-t border-line-soft px-(--pance-modal-padding) py-4">{footer}</div>}
       </div>
     </div>
   )

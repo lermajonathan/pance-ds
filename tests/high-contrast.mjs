@@ -33,7 +33,8 @@ for (const [sel, media, mode] of [[LIGHT, null, 'light'], [DARK, null, 'dark'], 
   check(body !== null, `tokens.css has no rule for ${sel}${media ? ` inside @media ${media}` : ''}`)
   if (body === null) continue
   const fg = mode === 'light' ? 'var(--pance-color-slate-950)' : 'var(--pance-color-white)'
-  const solid = mode === 'light' ? 'var(--pance-color-aqua-800)' : 'var(--pance-color-aqua-300)'
+  // Through the brand ramp (DDR-DS-041), so the step holds for every brand theme
+  const solid = mode === 'light' ? 'var(--pance-color-brand-800)' : 'var(--pance-color-brand-300)'
   check(has(body, '--pance-color-fg-default', fg), `${sel}: fg.default should be ${fg}`)
   check(has(body, '--pance-color-intent-primary-solid', solid), `${sel}: intent.primary.solid should be ${solid}`)
 }

@@ -2,7 +2,7 @@
   "color": {
     "aqua": {
       "$type": "color",
-      "$description": "Primary brand · interactive. Exposed in Tailwind as `brand-*`.",
+      "$description": "Default brand ramp · interactive. Reached through color.brand.*, exposed in Tailwind as `brand-*`.",
       "50": {
         "$value": "#ecfeff"
       },
@@ -35,6 +35,43 @@
       },
       "950": {
         "$value": "#083344"
+      }
+    },
+    "indigo": {
+      "$type": "color",
+      "$description": "Second brand ramp, for data-brand=\"indigo\" (DDR-DS-041). Each step has the same luminance as the aqua step, so every contrast pair passes in every mode exactly as aqua does. Not used by any token on its own.",
+      "50": {
+        "$value": "#f9faff"
+      },
+      "100": {
+        "$value": "#eef2ff"
+      },
+      "200": {
+        "$value": "#dfe5ff"
+      },
+      "300": {
+        "$value": "#cbd5fe"
+      },
+      "400": {
+        "$value": "#b3bdfd"
+      },
+      "500": {
+        "$value": "#949ffe"
+      },
+      "600": {
+        "$value": "#6f76fd"
+      },
+      "700": {
+        "$value": "#5856e8"
+      },
+      "800": {
+        "$value": "#4847bb"
+      },
+      "900": {
+        "$value": "#3e3e92"
+      },
+      "950": {
+        "$value": "#2a295a"
       }
     },
     "slate": {
@@ -747,6 +784,9 @@
     },
     "52": {
       "$value": "52px"
+    },
+    "56": {
+      "$value": "56px"
     }
   },
   "duration": {

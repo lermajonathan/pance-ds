@@ -39,7 +39,7 @@ export const data = {
     summary: 'A sortable, searchable, selectable table with pagination and a mobile card view.',
     use: ['Records people scan, compare, sort or act on.', 'Expandable rows (`renderExpanded`), column visibility (`columnToggle`), loading and empty states.'],
     avoid: ['Layout. Few simple rows: a plain list is lighter.'],
-    a11y: ['A real `<table>` with a caption, column headers, `aria-sort`, a row header column and named selection checkboxes.', 'Expand buttons have `aria-expanded` and `aria-controls` and are named by `rowLabel`.', 'On small screens it becomes labelled cards with the same data and actions.', 'It sorts and paginates the rows you pass; for server data control `sort` and pass the current page.'],
+    a11y: ['A real `<table>` with a caption, column headers, `aria-sort`, a row header column and named selection checkboxes.', 'Expand buttons have `aria-expanded` and `aria-controls` and are named by `rowLabel`.', 'On small screens it becomes labelled cards with the same data and actions.', 'It sorts and paginates the rows you pass; for server data control `sort` and pass the current page.', 'Without a `density` prop, rows follow `data-density` on the page or a parent section (DDR-DS-041); with it, the table keeps that density.'],
     related: ['Pagination', 'EmptyState', 'Checkbox', 'Popover'],
     tokens: 'data-table',
     figma: '`Data table`, `Data table row`, `Columns popover`',

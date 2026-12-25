@@ -65,6 +65,7 @@ export function buildAgentDocs({ comps, content, pages }) {
     'Status always carries an icon and a label, never colour alone. A chart series that means good or bad uses the status tokens; any other series uses the categorical palette, and a chart never mixes both.',
     'Scatter charts take at most two series. Beyond two, group the rest as "Other" or use facets.',
     'Built-in strings are props or `PanceProvider` labels. The library has no router or i18n dependency.',
+    'Density and brand are token modes, not props: `data-density="compact|default|comfortable"` on `<html>` or on one section, and `data-brand` on `<html>` (`aqua` by default, `indigo` built in). `ThemeProvider` sets and remembers both. A new brand is an 11-step ramp matched in luminance to aqua, and it must pass `pnpm test:contrast`.',
     'For a whole page, start from a page template and keep its `PageLayout`: one `main`, one h1 from `PageHeader`, a named pane and no skipped heading levels. Templates are recipes to copy, not components.',
     'Deprecated APIs stay for two minor releases and 90 days. Check the component page and the changelog before using something marked `@deprecated`.',
   ]

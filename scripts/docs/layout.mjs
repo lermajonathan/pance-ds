@@ -139,14 +139,14 @@ export const layout = {
   },
   ThemeProvider: {
     cat: 'Theme',
-    summary: 'Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast choice and sets `data-contrast`.',
-    use: ['Once at the app root.'],
+    summary: 'Chooses light, dark or system and sets `data-theme` on the document; also holds the contrast, density and brand choices and sets `data-contrast`, `data-density` and `data-brand`.',
+    use: ['Once at the app root.', '`defaultDensity` (`compact`, `default`, `comfortable`) and `defaultBrand` (`aqua`, `indigo` or your own) set the starting point; `useTheme()` gives `density`, `setDensity`, `brand` and `setBrand` (DDR-DS-041).', 'For one dense section inside a normal page, put `data-density="compact"` on that section instead of changing the page.'],
     avoid: ['Nesting providers.'],
-    a11y: ['The system choice follows `prefers-color-scheme`. The choice is stored in `localStorage` and the app still works if storage is blocked. Inline `themeInitScript()` in `<head>` to avoid a flash.', 'Contrast starts as `system`, which follows `prefers-contrast: more` with no attribute set. `setContrast(\'more\')` or `\'normal\'` from `useTheme()` overrides it and is remembered under `pance-contrast` (DDR-DS-032).'],
+    a11y: ['The system choice follows `prefers-color-scheme`. The choice is stored in `localStorage` and the app still works if storage is blocked. Inline `themeInitScript()` in `<head>` to avoid a flash.', 'Contrast starts as `system`, which follows `prefers-contrast: more` with no attribute set. `setContrast(\'more\')` or `\'normal\'` from `useTheme()` overrides it and is remembered under `pance-contrast` (DDR-DS-032).', 'Density and brand are remembered under `pance-density` and `pance-brand`. Compact never takes a control under 24px tall (WCAG 2.5.8), and every brand passes the same contrast pairs as aqua in all four colour modes.'],
     related: ['ThemeToggle'],
     tokens: null,
     figma: null,
-    example: `<ThemeProvider defaultMode="system"><App /></ThemeProvider>`,
+    example: `<ThemeProvider defaultMode="system" defaultDensity="default" defaultBrand="aqua"><App /></ThemeProvider>`,
   },
   ThemeToggle: {
     cat: 'Theme',

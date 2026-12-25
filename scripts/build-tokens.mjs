@@ -35,7 +35,7 @@ function walk(node, path, inheritedType, tier) {
     const key = path.join('.')
     if (tokens.has(key)) throw new Error(`Duplicate token "${key}" (${tokens.get(key).tier} and ${tier})`)
     const modes = node.$extensions?.['pance.modes'] ?? {}
-    tokens.set(key, { path, value: node.$value, type, tier, description: node.$description, dark: modes.dark, highContrast: modes['high-contrast'], highContrastDark: modes['high-contrast-dark'] })
+    tokens.set(key, { path, value: node.$value, type, tier, description: node.$description, dark: modes.dark, highContrast: modes['high-contrast'], highContrastDark: modes['high-contrast-dark'], compact: modes.compact, comfortable: modes.comfortable, brands: node.$extensions?.['pance.brands'] })
     return
   }
   for (const [k, v] of Object.entries(node)) {
@@ -149,11 +149,39 @@ css += '@media (prefers-contrast: more) {\n'
 css += block(":root:not([data-contrast]):not([data-theme='dark'])", 'highContrast', '  ')
 css += block(":root:not([data-contrast])[data-theme='dark']", 'highContrastDark', '  ')
 css += '}\n'
+
+// Brand themes (DDR-DS-041): data-brand on <html> swaps the brand ramp. Every brand colour reaches it through
+// var(), and all of them are declared on :root, so the whole chain (and the dark and high-contrast values) follows.
+const brandNames = [...new Set([...tokens.values()].flatMap((t) => Object.keys(t.brands ?? {})))]
+for (const b of brandNames) {
+  css += `\n/* ── brand: ${b} (data-brand="${b}" on <html>) ${'─'.repeat(30)} */\n:root[data-brand='${b}'] {\n`
+  for (const tok of tokens.values()) if (tok.brands?.[b] !== undefined) css += `  ${cssName(tok.path)}: ${valueCss(tok.brands[b], finalType(tok))};\n`
+  css += '}\n'
+}
+
+// Density (DDR-DS-041): data-density works on <html> or on any element, so one section can be compact.
+// A custom property that uses var() is worked out on the element that declares it, so each block also
+// repeats every token that depends on a density token: those get worked out again inside the section.
+const densityToks = [...tokens.values()].filter((t) => t.compact !== undefined || t.comfortable !== undefined)
+const refsOf = (v) => [...JSON.stringify(v ?? '').matchAll(REF_G)].map((m) => m[1])
+const dependsOnDensity = new Set(densityToks.map((t) => t.path.join('.')))
+for (let grew = true; grew;) {
+  grew = false
+  for (const [key, tok] of tokens) if (!dependsOnDensity.has(key) && refsOf(tok.value).some((r) => dependsOnDensity.has(r))) { dependsOnDensity.add(key); grew = true }
+}
+for (const level of ['compact', 'default', 'comfortable']) {
+  css += `\n/* ── density: ${level} (data-density="${level}" on <html> or any element) ${'─'.repeat(8)} */\n[data-density='${level}'] {\n`
+  for (const key of dependsOnDensity) {
+    const tok = tokens.get(key)
+    css += `  ${cssName(tok.path)}: ${level !== 'default' && tok[level] !== undefined ? valueCss(tok[level], finalType(tok)) : toCss(tok)};\n`
+  }
+  css += '}\n'
+}
 write('src/styles/tokens.css', css)
 
 /* ── theme.css (Tailwind v4) ── */
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
-const PALETTES = { brand: 'aqua', slate: 'slate', emerald: 'emerald', sky: 'sky', amber: 'amber', violet: 'violet', rose: 'rose' }
+const PALETTES = { brand: 'brand', slate: 'slate', emerald: 'emerald', sky: 'sky', amber: 'amber', violet: 'violet', rose: 'rose' }
 let theme = header('Pance → Tailwind v4 theme. Maps tokens onto the utility names the components use')
 theme += '@theme {\n'
 theme += '  /* Type families */\n'

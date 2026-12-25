@@ -6,18 +6,18 @@
   --font-sans: var(--pance-font-family-inter);
   --font-mono: var(--pance-font-family-jetbrains);
 
-  /* brand-* → color.aqua */
-  --color-brand-50: var(--pance-color-aqua-50);
-  --color-brand-100: var(--pance-color-aqua-100);
-  --color-brand-200: var(--pance-color-aqua-200);
-  --color-brand-300: var(--pance-color-aqua-300);
-  --color-brand-400: var(--pance-color-aqua-400);
-  --color-brand-500: var(--pance-color-aqua-500);
-  --color-brand-600: var(--pance-color-aqua-600);
-  --color-brand-700: var(--pance-color-aqua-700);
-  --color-brand-800: var(--pance-color-aqua-800);
-  --color-brand-900: var(--pance-color-aqua-900);
-  --color-brand-950: var(--pance-color-aqua-950);
+  /* brand-* → color.brand */
+  --color-brand-50: var(--pance-color-brand-50);
+  --color-brand-100: var(--pance-color-brand-100);
+  --color-brand-200: var(--pance-color-brand-200);
+  --color-brand-300: var(--pance-color-brand-300);
+  --color-brand-400: var(--pance-color-brand-400);
+  --color-brand-500: var(--pance-color-brand-500);
+  --color-brand-600: var(--pance-color-brand-600);
+  --color-brand-700: var(--pance-color-brand-700);
+  --color-brand-800: var(--pance-color-brand-800);
+  --color-brand-900: var(--pance-color-brand-900);
+  --color-brand-950: var(--pance-color-brand-950);
 
   /* slate-* → color.slate */
   --color-slate-50: var(--pance-color-slate-50);
