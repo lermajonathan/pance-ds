@@ -21,7 +21,13 @@
       "$type": "dimension",
       "sm": {
         "height": {
-          "$value": "{size.32}"
+          "$value": "{size.32}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{size.28}",
+              "comfortable": "{size.36}"
+            }
+          }
         },
         "padding-x": {
           "$value": "{space.1-5}"
@@ -38,10 +44,22 @@
       },
       "md": {
         "height": {
-          "$value": "{size.40}"
+          "$value": "{size.40}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{size.32}",
+              "comfortable": "{size.48}"
+            }
+          }
         },
         "padding-x": {
-          "$value": "{space.2}"
+          "$value": "{space.2}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{space.1-5}",
+              "comfortable": "{space.2-5}"
+            }
+          }
         },
         "font-size": {
           "$value": "{fontSize.14}"
@@ -55,7 +73,13 @@
       },
       "lg": {
         "height": {
-          "$value": "{size.48}"
+          "$value": "{size.48}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{size.40}",
+              "comfortable": "{size.56}"
+            }
+          }
         },
         "padding-x": {
           "$value": "{space.3}"
@@ -986,7 +1010,13 @@
       "$type": "dimension",
       "sm": {
         "height": {
-          "$value": "{size.32}"
+          "$value": "{size.32}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{size.28}",
+              "comfortable": "{size.36}"
+            }
+          }
         },
         "padding-x": {
           "$value": "{space.1-5}"
@@ -1000,10 +1030,22 @@
       },
       "md": {
         "height": {
-          "$value": "{size.40}"
+          "$value": "{size.40}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{size.32}",
+              "comfortable": "{size.48}"
+            }
+          }
         },
         "padding-x": {
-          "$value": "{space.1-75}"
+          "$value": "{space.1-75}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{space.1-5}",
+              "comfortable": "{space.2}"
+            }
+          }
         },
         "font-size": {
           "$value": "{fontSize.14}"
@@ -1014,7 +1056,13 @@
       },
       "lg": {
         "height": {
-          "$value": "{size.48}"
+          "$value": "{size.48}",
+          "$extensions": {
+            "pance.modes": {
+              "compact": "{size.40}",
+              "comfortable": "{size.56}"
+            }
+          }
         },
         "padding-x": {
           "$value": "{space.2}"
@@ -1082,7 +1130,13 @@
   "field": {
     "$type": "dimension",
     "gap": {
-      "$value": "{space.0-75}"
+      "$value": "{space.0-75}",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{space.0-5}",
+          "comfortable": "{space.1}"
+        }
+      }
     },
     "label": {
       "$value": "{typography.label}",
@@ -1287,13 +1341,31 @@
     },
     "height": {
       "sm": {
-        "$value": "{size.32}"
+        "$value": "{size.32}",
+        "$extensions": {
+          "pance.modes": {
+            "compact": "{size.28}",
+            "comfortable": "{size.36}"
+          }
+        }
       },
       "md": {
-        "$value": "{size.40}"
+        "$value": "{size.40}",
+        "$extensions": {
+          "pance.modes": {
+            "compact": "{size.32}",
+            "comfortable": "{size.48}"
+          }
+        }
       },
       "lg": {
-        "$value": "{size.44}"
+        "$value": "{size.44}",
+        "$extensions": {
+          "pance.modes": {
+            "compact": "{size.40}",
+            "comfortable": "{size.52}"
+          }
+        }
       }
     },
     "color": {
@@ -1560,7 +1632,13 @@
     },
     "padding": {
       "$value": "{space.3}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{space.2}",
+          "comfortable": "{space.4}"
+        }
+      }
     },
     "border": {
       "$value": "{color.border.default}",
@@ -1578,11 +1656,23 @@
   "panel": {
     "header-padding-x": {
       "$value": "{space.2-5}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{space.2}",
+          "comfortable": "{space.3}"
+        }
+      }
     },
     "header-padding-y": {
       "$value": "{space.2}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{space.1-5}",
+          "comfortable": "{space.2-5}"
+        }
+      }
     },
     "icon-box": {
       "$value": "{size.32}",
@@ -1755,7 +1845,13 @@
     },
     "padding": {
       "$value": "{space.3}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{space.2}",
+          "comfortable": "{space.4}"
+        }
+      }
     },
     "radius": {
       "$value": "{radius.lg}",
@@ -1910,7 +2006,13 @@
     },
     "padding": {
       "$value": "{space.3}",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{space.2}",
+          "comfortable": "{space.4}"
+        }
+      }
     },
     "padding-compact": {
       "$value": "{space.2}",
@@ -1950,6 +2052,17 @@
     "cell-padding-x": {
       "$value": "{space.3}",
       "$type": "dimension"
+    },
+    "cell-padding-y": {
+      "$value": "{size.14}",
+      "$type": "dimension",
+      "$description": "Row padding that follows data-density (DDR-DS-041). The fixed -compact, -default and -comfortable tokens stay for the density prop.",
+      "$extensions": {
+        "pance.modes": {
+          "compact": "{size.8}",
+          "comfortable": "{size.20}"
+        }
+      }
     },
     "cell-padding-y-compact": {
       "$value": "{size.8}",

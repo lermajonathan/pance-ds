@@ -82,7 +82,9 @@ if (!process.argv.includes('--tokens-only')) {
   const { chromium } = await import('playwright')
   const BASE = process.argv.slice(2).find((a) => a.startsWith('http')) ?? 'http://localhost:4173/en'
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {})
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
+  // Buttons animate colour and size; give a change a moment to land before reading it.
+  const settle = () => page.waitForTimeout(350)
   await page.goto(`${BASE}/modes`, { waitUntil: 'networkidle' })
   const demo = page.locator('[data-pance-modes-demo]')
   check(await demo.count() === 1, 'page /modes has the live demo ([data-pance-modes-demo])')
@@ -103,6 +105,7 @@ if (!process.argv.includes('--tokens-only')) {
     const want = { compact: { button: 32, row: 8 }, default: { button: 40, row: 14 }, comfortable: { button: 48, row: 20 } }
     for (const [d, w] of Object.entries(want)) {
       await page.evaluate((v) => document.documentElement.setAttribute('data-density', v), d)
+      await settle()
       const m = await measure()
       check(m.button === w.button, `${d}: md button is ${m.button}px (want ${w.button})`)
       check(m.input === w.button, `${d}: md input is ${m.input}px (want ${w.button})`)
@@ -110,6 +113,7 @@ if (!process.argv.includes('--tokens-only')) {
       check(m.nestedButton === 32, `${d}: the button inside the nested compact section stays 32px (is ${m.nestedButton})`)
     }
     await page.evaluate(() => document.documentElement.setAttribute('data-density', 'compact'))
+    await settle()
     const small = await page.evaluate(() => [...document.querySelectorAll('main button, main input:not([type=hidden]), main select, main [role=switch], main [role=radio], main [role=tab]')]
       .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[aria-hidden="true"]') && el.type !== 'checkbox' && el.type !== 'radio' })
       .map((el) => ({ h: el.getBoundingClientRect().height, what: (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 30) }))
@@ -117,10 +121,13 @@ if (!process.argv.includes('--tokens-only')) {
     check(small.length === 0, `compact: everything you can press is ≥ 24px tall (too small: ${small.map((s) => `${s.what} ${s.h}px`).join(', ') || 'none'})`)
     await page.evaluate(() => document.documentElement.removeAttribute('data-density'))
   }
-  // Brand: indigo.700 is rgb(67, 56, 202)
+  // Brand: the primary button is filled with indigo.700 (the light-mode solid step)
+  const hex = get(primitives, 'color.indigo.700').$value
+  const want = `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`
   await page.evaluate(() => document.documentElement.setAttribute('data-brand', 'indigo'))
+  await settle()
   const bg = await page.evaluate(() => { const b = document.querySelector('[data-pance-modes-demo] [data-pance-modes-button]'); return b ? getComputedStyle(b).backgroundColor : '' })
-  check(bg === 'rgb(67, 56, 202)', `data-brand="indigo" turns the primary button indigo (is ${bg || 'missing'})`)
+  check(bg === want, `data-brand="indigo" turns the primary button indigo.700 ${want} (is ${bg || 'missing'})`)
   await page.evaluate(() => document.documentElement.removeAttribute('data-brand'))
   // The page's own controls set the attributes through ThemeProvider and remember them
   const densityRadio = page.locator('[data-pance-modes-controls] [role=radio]', { hasText: /compact|compacta/i })

@@ -96,7 +96,7 @@ function useScrollFocusable<E extends HTMLElement>() {
 export function DataTable<T>({
   columns, rows, rowKey, rowLabel, caption,
   sort: sortProp, onSortChange, selectable, selected: selectedProp, onSelectedChange,
-  density = 'default', pageSize, loading, search, onSearchChange, searchPlaceholder, actions, rowActions, empty, renderExpanded, columnToggle, headingLevel = 3,
+  density, pageSize, loading, search, onSearchChange, searchPlaceholder, actions, rowActions, empty, renderExpanded, columnToggle, headingLevel = 3,
 }: {
   columns: Column<T>[]
   rows: T[]
@@ -111,6 +111,7 @@ export function DataTable<T>({
   selectable?: boolean
   selected?: Set<string>
   onSelectedChange?: (selected: Set<string>) => void
+  /** Row padding. Omit to follow data-density on the page or a parent section. */
   density?: Density
   /** Enables pagination. */
   pageSize?: number
@@ -170,7 +171,8 @@ export function DataTable<T>({
   const toggleAll = () => { const n = new Set(selected); view.forEach((r) => (allOn ? n.delete(rowKey(r)) : n.add(rowKey(r)))); setSel(n) }
   const cycle = (key: string) => setSort(sort?.key !== key ? { key, dir: 'asc' } : sort.dir === 'asc' ? { key, dir: 'desc' } : null)
   const px = 'px-(--pance-data-table-cell-padding-x)'
-  const pad = PAD_Y[density]
+  // No prop: rows follow data-density on the page or a parent (DDR-DS-041). The prop fixes one density.
+  const pad = density ? PAD_Y[density] : 'py-(--pance-data-table-cell-padding-y)'
   const emptyState = empty ?? (
     <div className="mx-auto flex max-w-xs flex-col items-center gap-2 px-4 py-12 text-center">
       <span aria-hidden className="grid size-12 place-items-center rounded-xl bg-ground text-ink-muted"><IconSearch className="size-5" /></span>

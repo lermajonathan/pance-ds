@@ -100,7 +100,7 @@ export function Panel({
   const t = TONE[iconSeverity]
   return (
     <div data-pance-edge="" className={`rounded-2xl border border-line bg-surface shadow-card-rest ${className}`}>
-      <div className="flex items-center gap-3 rounded-t-2xl border-b border-line-soft px-5 py-4 bg-surface">
+      <div className="flex items-center gap-3 rounded-t-2xl border-b border-line-soft px-(--pance-panel-header-padding-x) py-(--pance-panel-header-padding-y) bg-surface">
         {icon && (
           <span aria-hidden className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${t.bg} ${t.fg}`}>
             {createElement(icon, { className: 'h-4 w-4' })}
@@ -127,7 +127,7 @@ export function Panel({
         </div>
       </div>
       <div id={bodyId} hidden={collapsed}>
-        {children && <div className="px-5 py-4">{children}</div>}
+        {children && <div className="px-(--pance-panel-header-padding-x) py-(--pance-panel-header-padding-y)">{children}</div>}
         {footer && <div className="flex items-center justify-end gap-3 rounded-b-2xl border-t border-line-soft px-5 py-3 bg-surface">{footer}</div>}
       </div>
     </div>

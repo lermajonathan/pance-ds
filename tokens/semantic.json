@@ -2,6 +2,97 @@
   "color": {
     "$type": "color",
     "$description": "Light is the default. Dark values live in $extensions.pance.modes.dark (draft — ships in v1.1).",
+    "brand": {
+      "$description": "Brand ramp (DDR-DS-041). Every brand colour in this tier goes through it, so data-brand on <html> swaps buttons, links, focus and soft fills at once. Each step names its value for each extra brand in $extensions.pance.brands.",
+      "50": {
+        "$value": "{color.aqua.50}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.50}"
+          }
+        }
+      },
+      "100": {
+        "$value": "{color.aqua.100}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.100}"
+          }
+        }
+      },
+      "200": {
+        "$value": "{color.aqua.200}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.200}"
+          }
+        }
+      },
+      "300": {
+        "$value": "{color.aqua.300}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.300}"
+          }
+        }
+      },
+      "400": {
+        "$value": "{color.aqua.400}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.400}"
+          }
+        }
+      },
+      "500": {
+        "$value": "{color.aqua.500}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.500}"
+          }
+        }
+      },
+      "600": {
+        "$value": "{color.aqua.600}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.600}"
+          }
+        }
+      },
+      "700": {
+        "$value": "{color.aqua.700}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.700}"
+          }
+        }
+      },
+      "800": {
+        "$value": "{color.aqua.800}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.800}"
+          }
+        }
+      },
+      "900": {
+        "$value": "{color.aqua.900}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.900}"
+          }
+        }
+      },
+      "950": {
+        "$value": "{color.aqua.950}",
+        "$extensions": {
+          "pance.brands": {
+            "indigo": "{color.indigo.950}"
+          }
+        }
+      }
+    },
     "bg": {
       "page": {
         "$value": "{color.slate.100}",
@@ -137,24 +228,24 @@
         }
       },
       "link": {
-        "$value": "{color.aqua.700}",
+        "$value": "{color.brand.700}",
         "$description": "Inline links. 5.36:1 on white.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}",
-            "high-contrast": "{color.aqua.800}",
-            "high-contrast-dark": "{color.aqua.300}"
+            "dark": "{color.brand.400}",
+            "high-contrast": "{color.brand.800}",
+            "high-contrast-dark": "{color.brand.300}"
           }
         }
       },
       "brand": {
-        "$value": "{color.aqua.700}",
+        "$value": "{color.brand.700}",
         "$description": "Eyebrows and brand-colored labels.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}",
-            "high-contrast": "{color.aqua.800}",
-            "high-contrast-dark": "{color.aqua.300}"
+            "dark": "{color.brand.400}",
+            "high-contrast": "{color.brand.800}",
+            "high-contrast-dark": "{color.brand.300}"
           }
         }
       }
@@ -205,13 +296,13 @@
         }
       },
       "focus": {
-        "$value": "{color.aqua.600}",
+        "$value": "{color.brand.600}",
         "$description": "Focus ring inner line. 3.68:1 on white (non-text ≥ 3:1).",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}",
-            "high-contrast": "{color.aqua.800}",
-            "high-contrast-dark": "{color.aqua.300}"
+            "dark": "{color.brand.400}",
+            "high-contrast": "{color.brand.800}",
+            "high-contrast-dark": "{color.brand.300}"
           }
         }
       },
@@ -229,30 +320,30 @@
       "primary": {
         "$description": "Interactive · brand",
         "solid": {
-          "$value": "{color.aqua.700}",
+          "$value": "{color.brand.700}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.700}",
-              "high-contrast": "{color.aqua.800}",
-              "high-contrast-dark": "{color.aqua.300}"
+              "dark": "{color.brand.700}",
+              "high-contrast": "{color.brand.800}",
+              "high-contrast-dark": "{color.brand.300}"
             }
           }
         },
         "solid-hover": {
-          "$value": "{color.aqua.800}",
+          "$value": "{color.brand.800}",
           "$extensions": {
             "pance.modes": {
-              "high-contrast": "{color.aqua.900}",
-              "high-contrast-dark": "{color.aqua.200}"
+              "high-contrast": "{color.brand.900}",
+              "high-contrast-dark": "{color.brand.200}"
             }
           }
         },
         "solid-active": {
-          "$value": "{color.aqua.900}",
+          "$value": "{color.brand.900}",
           "$extensions": {
             "pance.modes": {
-              "high-contrast": "{color.aqua.950}",
-              "high-contrast-dark": "{color.aqua.100}"
+              "high-contrast": "{color.brand.950}",
+              "high-contrast-dark": "{color.brand.100}"
             }
           }
         },
@@ -266,71 +357,71 @@
           }
         },
         "soft": {
-          "$value": "{color.aqua.50}",
+          "$value": "{color.brand.50}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.950}"
+              "dark": "{color.brand.950}"
             }
           }
         },
         "soft-hover": {
-          "$value": "{color.aqua.100}",
+          "$value": "{color.brand.100}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.900}",
-              "high-contrast-dark": "{color.aqua.950}"
+              "dark": "{color.brand.900}",
+              "high-contrast-dark": "{color.brand.950}"
             }
           }
         },
         "border": {
-          "$value": "{color.aqua.200}",
+          "$value": "{color.brand.200}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.800}",
-              "high-contrast": "{color.aqua.700}",
-              "high-contrast-dark": "{color.aqua.300}"
+              "dark": "{color.brand.800}",
+              "high-contrast": "{color.brand.700}",
+              "high-contrast-dark": "{color.brand.300}"
             }
           }
         },
         "outline": {
-          "$value": "{color.aqua.300}",
+          "$value": "{color.brand.300}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.700}",
-              "high-contrast": "{color.aqua.700}",
-              "high-contrast-dark": "{color.aqua.300}"
+              "dark": "{color.brand.700}",
+              "high-contrast": "{color.brand.700}",
+              "high-contrast-dark": "{color.brand.300}"
             }
           }
         },
         "border-strong": {
-          "$value": "{color.aqua.400}",
+          "$value": "{color.brand.400}",
           "$description": "Outlined surfaces: Badge outlined ring, Alert outlined border.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.600}",
-              "high-contrast": "{color.aqua.800}",
-              "high-contrast-dark": "{color.aqua.200}"
+              "dark": "{color.brand.600}",
+              "high-contrast": "{color.brand.800}",
+              "high-contrast-dark": "{color.brand.200}"
             }
           }
         },
         "fg": {
-          "$value": "{color.aqua.700}",
+          "$value": "{color.brand.700}",
           "$description": "Text and icons on light surfaces. ≥ 4.5:1 on white and on its soft background.",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.400}",
-              "high-contrast": "{color.aqua.900}",
-              "high-contrast-dark": "{color.aqua.300}"
+              "dark": "{color.brand.400}",
+              "high-contrast": "{color.brand.900}",
+              "high-contrast-dark": "{color.brand.300}"
             }
           }
         },
         "dot": {
-          "$value": "{color.aqua.500}",
+          "$value": "{color.brand.500}",
           "$extensions": {
             "pance.modes": {
-              "dark": "{color.aqua.400}",
-              "high-contrast": "{color.aqua.700}",
-              "high-contrast-dark": "{color.aqua.300}"
+              "dark": "{color.brand.400}",
+              "high-contrast": "{color.brand.700}",
+              "high-contrast-dark": "{color.brand.300}"
             }
           }
         }
@@ -1117,22 +1208,22 @@
     },
     "focus": {
       "ring": {
-        "$value": "{color.aqua.100}",
+        "$value": "{color.brand.100}",
         "$description": "Outer 4px halo.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.900}"
+            "dark": "{color.brand.900}"
           }
         }
       },
       "inner": {
-        "$value": "{color.aqua.600}",
+        "$value": "{color.brand.600}",
         "$description": "Focus ring line, drawn on top of the halo. 3.68:1 on white (non-text ≥ 3:1); 4.5:1 or more in high contrast.",
         "$extensions": {
           "pance.modes": {
-            "dark": "{color.aqua.400}",
-            "high-contrast": "{color.aqua.800}",
-            "high-contrast-dark": "{color.aqua.300}"
+            "dark": "{color.brand.400}",
+            "high-contrast": "{color.brand.800}",
+            "high-contrast-dark": "{color.brand.300}"
           }
         }
       }
@@ -1840,11 +1931,11 @@
           "angle": "135deg",
           "stops": [
             {
-              "color": "{color.aqua.500}",
+              "color": "{color.brand.500}",
               "position": "0%"
             },
             {
-              "color": "{color.aqua.700}",
+              "color": "{color.brand.700}",
               "position": "100%"
             }
           ]
@@ -1859,7 +1950,7 @@
           "at": "74% 28%",
           "stops": [
             {
-              "color": "{color.aqua.300}",
+              "color": "{color.brand.300}",
               "position": "0%",
               "opacity": 0.42
             },
@@ -1908,7 +1999,7 @@
               "at": "70% 40%",
               "stops": [
                 {
-                  "color": "{color.aqua.600}",
+                  "color": "{color.brand.600}",
                   "position": "0%",
                   "opacity": 0.18
                 },
@@ -1923,7 +2014,7 @@
               "at": "20% 80%",
               "stops": [
                 {
-                  "color": "{color.aqua.700}",
+                  "color": "{color.brand.700}",
                   "position": "0%",
                   "opacity": 0.12
                 },

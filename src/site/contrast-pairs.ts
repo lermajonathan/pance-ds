@@ -8,7 +8,7 @@ export type ContrastGroup = 'intents' | 'text' | 'controls' | 'dataviz' | 'compo
 export type ContrastPair = { fg: string; bg: string; min: number; what: string; group: ContrastGroup }
 export type ContrastRow = ContrastPair & { modes: Record<ContrastMode, { ratio: number; min: number; pass: boolean }> }
 export type TokenFiles = { primitives: unknown; semantic: unknown; components: unknown }
-type Token = { value: unknown; modes?: Record<string, unknown>; deprecated?: unknown }
+type Token = { value: unknown; modes?: Record<string, unknown>; brands?: Record<string, unknown>; deprecated?: unknown }
 type Rgba = number[]
 
 export const CONTRAST_MODES: ContrastMode[] = ['light', 'dark', 'high-contrast', 'high-contrast-dark']
@@ -22,14 +22,29 @@ export const isHigh = (mode: ContrastMode) => mode.startsWith('high-contrast')
 export const minimumFor = (base: number, mode: ContrastMode) => (isHigh(mode) ? HIGH[base] : base)
 export const INTENTS = ['primary', 'secondary', 'success', 'info', 'warning', 'help', 'danger', 'contrast']
 
-export function createContrast(files: TokenFiles) {
+/** Brand themes named in the tokens (pance.brands on color.brand.*), besides the default aqua (DDR-DS-041). */
+export function brandsIn(files: TokenFiles): string[] {
+  const out = new Set<string>()
+  const walk = (node: unknown) => {
+    if (!node || typeof node !== 'object') return
+    const n = node as Record<string, unknown>
+    const ext = n.$extensions as Record<string, Record<string, unknown>> | undefined
+    for (const b of Object.keys(ext?.['pance.brands'] ?? {})) out.add(b)
+    for (const [k, v] of Object.entries(n)) if (!k.startsWith('$')) walk(v)
+  }
+  walk(files.semantic)
+  return [...out]
+}
+
+/** `brand` resolves the brand ramp to that brand's values; leave it out for the default (aqua). */
+export function createContrast(files: TokenFiles, brand?: string) {
   const tokens = new Map<string, Token>()
   const walk = (node: unknown, path: string[]) => {
     if (!node || typeof node !== 'object') return
     const n = node as Record<string, unknown>
     if ('$value' in n) {
       const ext = n.$extensions as Record<string, Record<string, unknown>> | undefined
-      tokens.set(path.join('.'), { value: n.$value, modes: ext?.['pance.modes'], deprecated: n.$deprecated })
+      tokens.set(path.join('.'), { value: n.$value, modes: ext?.['pance.modes'], brands: ext?.['pance.brands'], deprecated: n.$deprecated })
       return
     }
     for (const [k, v] of Object.entries(n)) if (!k.startsWith('$') && v && typeof v === 'object') walk(v, [...path, k])
@@ -44,7 +59,7 @@ export function createContrast(files: TokenFiles) {
     const t = tokens.get(path)
     if (!t) throw new Error(`Unknown token ${path}`)
     if (depth > 20) throw new Error(`Alias loop at ${path}`)
-    const raw = modeValue(t, mode)
+    const raw = brand && t.brands?.[brand] !== undefined ? t.brands[brand] : modeValue(t, mode)
     const m = typeof raw === 'string' && raw.match(/^\{([^}]+)\}$/)
     return m ? resolve(m[1], mode, depth + 1) : raw
   }

@@ -411,7 +411,7 @@ export function Field({
     required,
   }
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-(--pance-field-gap)">
       <div className="flex items-baseline justify-between">
         {createElement(
           group ? 'span' : 'label',
