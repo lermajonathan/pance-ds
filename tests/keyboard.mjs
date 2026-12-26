@@ -139,7 +139,8 @@ await test('DropdownMenu: ArrowDown opens on first item, arrows move, Escape ret
 })
 
 await test('Tooltip: shows on keyboard focus and is referenced by aria-describedby', async () => {
-  const el = page.locator('.group\\/tt > [aria-describedby]').first()
+  // The page's own example: the header holds tooltips too, some of them in the bar for narrow screens, hidden here.
+  const el = page.locator('main .group\\/tt > [aria-describedby]').first()
   await el.focus()
   const id = await el.getAttribute('aria-describedby')
   const tip = page.locator(`[id="${id}"][role="tooltip"]`)
