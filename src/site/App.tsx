@@ -299,7 +299,7 @@ function Shell() {
                   <IconCheckCircle size={14} weight="bold" />
                   {t('shell.openSource')}
                 </span>
-                <p className="min-w-0 truncate text-sm text-ink-muted">{t('shell.openSourceNote')}</p>
+                <p className="hidden min-w-0 truncate text-sm text-ink-muted 2xl:block">{t('shell.openSourceNote')}</p>
               </div>
             ) : (
               <div className="min-w-0">
@@ -366,6 +366,9 @@ function SiteLabels({ children }: { children: ReactNode }) {
     previousPage: t('ui.data.previousPage'), nextPage: t('ui.data.nextPage'), page: (n: number) => t('ui.data.page', { n }),
     range: (from: number, to: number, total: number) => t('ui.data.range', { from, to, total }),
     viewAsTable: t('ui.data.viewAsTable'), viewAsChart: t('ui.data.viewAsChart'), chartKeyboardHint: t('ui.data.chartKeyboardHint'),
+    chartCategories: (count: number) => t('ui.data.chartCategories', { count }), chartHighest: (count: number, name: string) => t('ui.data.chartHighest', { count, name }),
+    chartPolarity: (positive: number, negative: number) => t('ui.data.chartPolarity', { positive, negative }), chartPoints: (count: number) => t('ui.data.chartPoints', { count }), chartAxes: (count: number) => t('ui.data.chartAxes', { count }),
+    chartFlows: (nodes: number, flows: number, columns: number) => t('ui.data.chartFlows', { nodes, flows, columns }), chartRows: (count: number) => t('ui.data.chartRows', { count }),
     ofFirst: (percent: string) => t('ui.data.ofFirst', { percent }), ofPrevious: (percent: string) => t('ui.data.ofPrevious', { percent }), flowIn: t('ui.data.flowIn'), flowOut: t('ui.data.flowOut'), flowFrom: t('ui.data.flowFrom'), flowTo: t('ui.data.flowTo'),
     locale: t('ui.date.locale'), firstDayOfWeek: Number(t('ui.date.firstDay')), previousMonth: t('ui.date.previousMonth'),
     nextMonth: t('ui.date.nextMonth'), chooseDate: t('ui.date.chooseDate'), chooseDateRange: t('ui.date.chooseRange'),

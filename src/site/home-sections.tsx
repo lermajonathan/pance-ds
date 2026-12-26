@@ -17,10 +17,12 @@ function Frame({ children, className = '' }: { children: ReactNode; className?: 
 }
 
 function HumanArt() {
+  const { t } = useI18n()
+  const ratio = new Intl.NumberFormat(t('ui.date.locale'), { minimumFractionDigits: 1 })
   const tiles = [
-    { cls: 'bg-brand-700 text-white', ratio: '5.4:1', grade: 'AA' },
-    { cls: 'bg-slate-900 text-white ring-1 ring-slate-700', ratio: '17.9:1', grade: 'AAA' },
-    { cls: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200', ratio: '5.1:1', grade: 'AA' },
+    { cls: 'bg-brand-700 text-white', ratio: 5.4, grade: 'AA' },
+    { cls: 'bg-slate-900 text-white ring-1 ring-slate-700', ratio: 17.9, grade: 'AAA' },
+    { cls: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200', ratio: 5.1, grade: 'AA' },
   ]
   return (
     <div className="grid grid-cols-3 gap-3">
@@ -28,7 +30,7 @@ function HumanArt() {
         <div key={i} className={`pance-rise flex aspect-[4/5] flex-col justify-between rounded-2xl p-3 shadow-sm sm:p-4 ${x.cls}`} style={{ animationDelay: `${i * 90}ms` }}>
           <span className="font-display text-3xl font-extrabold leading-none sm:text-5xl">Aa</span>
           <div>
-            <p className="font-mono text-11">{x.ratio}</p>
+            <p className="font-mono text-11">{ratio.format(x.ratio)}:1</p>
             <p className="mt-1 inline-block rounded-full ring-1 ring-current px-2 py-0.5 font-mono text-10 font-bold">{x.grade}</p>
           </div>
         </div>

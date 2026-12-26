@@ -58,7 +58,7 @@ const CLAIMS = [
   ['src/i18n/home.ts', /'home\.chip\.severity': '([\d,]+) design tokens'/, ['tokens']],
   ['src/i18n/home.ts', /'home\.chip\.severity': '([\d,]+) tokens de diseño'/, ['tokens']],
   ['src/i18n/home.ts', /'home\.res\.figma\.body': '([\d,]+) component sets, ([\d,]+) variables and ([\d,]+) variants/, ['figma.componentSets', 'figma.variables', 'figma.variants']],
-  ['src/i18n/home.ts', /'home\.res\.figma\.body': '([\d,]+) conjuntos de componentes, ([\d,]+) variables y ([\d,]+) variantes/, ['figma.componentSets', 'figma.variables', 'figma.variants']],
+  ['src/i18n/home.ts', /'home\.res\.figma\.body': '([\d.]+) conjuntos de componentes, ([\d.]+) variables y ([\d.]+) variantes/, ['figma.componentSets', 'figma.variables', 'figma.variants']],
   ['src/i18n/home.ts', /'home\.res\.decisions\.body': '([\d,]+) records/, ['decisions']],
   ['src/i18n/home.ts', /'home\.res\.decisions\.body': '([\d,]+) registros/, ['decisions']],
 ]

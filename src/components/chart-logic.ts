@@ -118,3 +118,14 @@ export function sankeyLayout({ nodes, links, width, height, nodeWidth = 12, gap 
   }
   return { cycle: false, columns, nodes: boxes, links: paths }
 }
+
+/** Which category labels to write under an axis: one every `minGap` pixels at least, always from the first.
+    The last one shows when it falls on the step or past half of it; then the label it would touch gives way. */
+export function axisLabels(count: number, spacing: number, minGap: number): number[] {
+  const step = spacing > 0 ? Math.max(1, Math.ceil(minGap / spacing)) : Math.max(1, count)
+  const at: number[] = []
+  for (let i = 0; i < count; i += step) at.push(i)
+  const last = count - 1, off = last % step
+  if (off > 0 && off >= Math.ceil(step / 2) && last * spacing >= minGap) { if (at.length > 1) at.pop(); at.push(last) }
+  return at
+}

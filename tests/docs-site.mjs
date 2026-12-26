@@ -78,6 +78,23 @@ twice(/'home\.start\.body': '[^']*(?:six templates|seis plantillas)/g, 'the clos
 const dict = fs.readdirSync(new URL('src/i18n/', root)).map((f) => read(`src/i18n/${f}`)).join('\n')
 for (const old of ['validate_palette', 'Pance 1.6', 'WCAG 2.1 contrast', 'Contraste WCAG 2.1', 'four semantic ramps', 'cuatro rampas semánticas', 'two npm packages', 'dos paquetes de npm']) check(!dict.includes(old), `a docs text still says "${old}"`)
 
+/* ── Chart summaries speak the page's language ── */
+const charts = read('src/components/charts.tsx')
+// What is left of each summary once the ${values} are out must hold no words.
+const fixedWords = [...charts.matchAll(/summary=\{(.*)$/gm)].map((m) => m[1].split(/\}\s+(?:table|legend)=|\}$/)[0]).flatMap((s) => [...s.matchAll(/`([^`]*)`/g)].map((m) => m[1].replace(/\$\{[^}]*\}/g, ''))).flatMap((s) => s.match(/[a-z]{3,}/gi) ?? [])
+check(fixedWords.length === 0, `a chart summary writes ${fixedWords.join(', ')} in English; take it from the labels so apps can translate it`)
+check(!/name: 'Total'/.test(charts), 'the stacked bars read "Total" in English; use the label')
+const siteLabels = app.slice(app.indexOf('function SiteLabels'), app.indexOf('function LangRoute'))
+const interfaceLabels = read('src/components/labels.tsx').match(/export (?:type|interface) PanceLabels[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? ''
+const names = [...interfaceLabels.matchAll(/^  (\w+)\??:/gm)].map((m) => m[1])
+check(names.length > 80, 'could not read the label names from src/components/labels.tsx')
+for (const n of names) check(new RegExp(`\\b${n}:`).test(siteLabels), `the docs site does not translate the label ${n}`)
+
+/* ── Small text reads on its background, and numbers follow the language ── */
+for (const c of showcase.match(/\btext-(?:brand|emerald|sky|amber|rose|violet)-[45]00\b/g) ?? []) check(false, `showcase.tsx uses ${c} for text or icons, under 4.5:1 on white; use the -fg colour of the intent`)
+check(!/'home\.res\.figma\.body': '[^']*\d,\d{3}[^']*variantes/.test(home), 'the Spanish home writes thousands with a comma; Spanish uses a point')
+check(!/ratio: '\d+\.\d:1'/.test(read('src/site/home-sections.tsx')), 'the contrast ratios on the home page do not follow the language')
+
 if (failures.length) {
   console.error(`✗ docs site: ${failures.length} of ${checked} checks failed`)
   for (const f of failures) console.error('  ✗ ' + f)

@@ -390,7 +390,7 @@ function Picker({ text, empty, panel, trigger, name }: {
   )
 }
 
-const linkBtn = `${focus} rounded-md px-2 py-1 font-medium text-sm text-link hover:underline disabled:cursor-not-allowed disabled:text-ink-disabled disabled:no-underline`
+const linkBtn = `${focus} rounded-md px-2 py-1 font-medium text-sm text-ink-link hover:underline disabled:cursor-not-allowed disabled:text-ink-disabled disabled:no-underline`
 
 /* ── DatePicker ────────────────────────────────────────────────────────── */
 export type DatePickerProps = TriggerProps & {

@@ -99,12 +99,12 @@ export function AccessibilityPage() {
       <Part id="focus" title={t('accessibility.focus.title')} desc={t('accessibility.focus.desc')}>
         <div className={WIDE}>
           <Card className="flex min-w-0 flex-col justify-between gap-5 p-6">
-            <div className="flex flex-wrap items-center gap-7">
+            <div className="flex flex-wrap items-center gap-5">
               <Ringed><Button>{t('accessibility.focus.save')}</Button></Ringed>
               <Ringed><Button variant="outlined">{t('accessibility.focus.cancel')}</Button></Ringed>
-              <Ringed className="w-52 rounded-(--pance-input-radius) [&>*]:w-full"><Input defaultValue={t('accessibility.focus.value')} aria-label={t('accessibility.focus.field')} /></Ringed>
+              <Ringed className="w-40 rounded-(--pance-input-radius) [&>*]:w-full"><Input defaultValue={t('accessibility.focus.value')} aria-label={t('accessibility.focus.field')} /></Ringed>
               <Ringed className="rounded-full"><Toggle on={alerts} onChange={setAlerts} label={t('accessibility.focus.toggle')} /></Ringed>
-              <Ringed className="rounded-sm"><Link href="#accessibility-focus">{t('accessibility.focus.link')}</Link></Ringed>
+              <Ringed className="rounded-sm text-sm"><Link href="#accessibility-focus">{t('accessibility.focus.link')}</Link></Ringed>
             </div>
             <p className="text-13 leading-relaxed text-ink-muted">{t('accessibility.focus.note')}</p>
           </Card>

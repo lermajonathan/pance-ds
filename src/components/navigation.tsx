@@ -403,7 +403,7 @@ export function Link({
   render?: (props: { className: string; children: ReactNode }) => ReactNode
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & { children: ReactNode }) {
   const tt = useLabels()
-  const cls = `${focus} rounded-sm underline decoration-1 underline-offset-4 ${variant === 'subtle' ? 'text-ink hover:text-link' : 'text-link hover:decoration-2'} ${className}`
+  const cls = `${focus} rounded-sm underline decoration-1 underline-offset-4 ${variant === 'subtle' ? 'text-ink hover:text-ink-link' : 'text-ink-link hover:decoration-2'} ${className}`
   const content = (
     <>
       {children}

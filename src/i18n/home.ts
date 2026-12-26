@@ -169,7 +169,7 @@ export const home = define(
     'home.res.npm.title': '@pance/react',
     'home.res.npm.body': 'Publicado desde CI con procedencia verificada, junto con @pance/tokens y @pance/mcp.',
     'home.res.figma.title': 'Librería de Figma',
-    'home.res.figma.body': '70 conjuntos de componentes, 936 variables y 1,087 variantes, reflejo del código.',
+    'home.res.figma.body': '70 conjuntos de componentes, 936 variables y 1.087 variantes, reflejo del código.',
     'home.res.changelog.title': 'Historial de cambios',
     'home.res.changelog.body': 'Cada versión: qué cambió y por qué. Versionado semántico.',
     'home.res.mcp.title': 'Para agentes de código',
