@@ -1,0 +1,10 @@
+{
+  "$description": "Counts read from the Figma file (Pance DS) when it last changed. Update them whenever the file changes; pnpm test:figures checks that every text that quotes them agrees.",
+  "readOn": "2026-12-26",
+  "componentPages": 84,
+  "componentSets": 70,
+  "variants": 1087,
+  "variables": 936,
+  "variablesByCollection": { "Primitives": 252, "Semantic": 147, "Components": 508, "Brand": 11, "Density": 18 },
+  "icons": 71
+}

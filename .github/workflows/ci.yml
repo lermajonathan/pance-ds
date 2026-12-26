@@ -35,6 +35,8 @@ jobs:
         run: pnpm docs:check && pnpm test:docs
       - name: llms.txt covers every component and token group
         run: pnpm test:llms
+      - name: Figures in sync (README, packages, Figma notes, docs site)
+        run: pnpm test:figures
       - run: pnpm build
       - name: Build and smoke-test the npm packages
         run: pnpm build:packages && pnpm test:packages
