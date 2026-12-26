@@ -1,6 +1,6 @@
 # DDR-DS-041: Density and brand themes as token modes
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-25
 - **Owner:** Design (Jonathan Lerma)
 

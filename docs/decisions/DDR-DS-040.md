@@ -1,6 +1,6 @@
 # DDR-DS-040: Page templates, page layout and layout primitives
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-24
 - **Owner:** Design (Jonathan Lerma)
 
