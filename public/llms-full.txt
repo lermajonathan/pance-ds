@@ -5062,6 +5062,6 @@ Every decision is a DDR-DS record in https://github.com/lermajonathan/pance-ds/b
 - DDR-DS-036 (Accepted, 2026-12-22): Context menu
 - DDR-DS-037 (Accepted, 2026-12-22): Slider, and RangeSlider deprecated
 - DDR-DS-038 (Accepted, 2026-12-22): Search field, close button, announcer, label and fieldset
-- DDR-DS-039 (Proposed, 2026-12-22): Funnel, radar, Sankey and stage bar charts
-- DDR-DS-040 (Proposed, 2026-12-24): Page templates, page layout and layout primitives
-- DDR-DS-041 (Proposed, 2026-12-25): Density and brand themes as token modes
+- DDR-DS-039 (Accepted, 2026-12-22): Funnel, radar, Sankey and stage bar charts
+- DDR-DS-040 (Accepted, 2026-12-24): Page templates, page layout and layout primitives
+- DDR-DS-041 (Accepted, 2026-12-25): Density and brand themes as token modes
