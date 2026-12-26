@@ -12,7 +12,7 @@ Pages are grouped by separator pages (`──  COMPONENTS  ──`) and sorted A
 | Getting started | A visual start page: hero, a three-step quick start with live components, key numbers, the three token tiers, a map of the file, Light and Dark side by side, pattern thumbnails, how a change reaches Figma, and links |
 | Foundations · Icons | Color ramps, intents, typography, spacing, radius and elevation specimens, bound to variables and styles; the 71 icon components (a selection from Phosphor Icons, which has 1,000+; any Phosphor icon works with Pance) |
 | Components | **One page per component** (84 pages, 70 component sets, 1,087 variants; the React library has 94 components) |
-| Patterns | Compositions built only from instances: "Create a stream" form, "Streams dashboard", "Filtered results", "Settings", "Destructive confirm", "Sign in", "Onboarding", "Notifications and toasts", "Team members", "Traffic report", "Loading, empty and error", "Checkout", "Profile" and "Search results" (14 patterns) |
+| Patterns | Compositions built only from instances. Six are the page templates, equal to the code (DDR-DS-040): "Template — Dashboard", "List", "Detail", "Settings", "Create" and "Sign in". The other eight are patterns: "Destructive confirm", "Onboarding", "Notifications and toasts", "Team members", "Traffic report", "Loading, empty and error", "Checkout" and "Search results" |
 | Decisions | **DDR-DS**: the register of design decisions, one card per record. The master text is [`docs/decisions/`](decisions/README.md) |
 | Internal | **Community previews** (eight 1920 × 1080 gallery frames and a 4-second Motion intro for the Community listing), **Doc templates** (status chip, header, section banner and token row used by every component page) and Archive (the previous file content, untouched) |
 
@@ -34,9 +34,11 @@ Component pages are generated from the repo data (guidance, props and snippets f
 
 | Collection | Modes | Count | Notes |
 |---|---|---|---|
-| Primitives | Value | 240 | Ramps, type, space, radius, size, opacity, breakpoints, and the high-contrast chart colours (`color/viz/categorical-hc/*`, `color/viz/categorical-hc-dark/*`). Colors are hidden from pickers (`scopes: []`) |
+| Primitives | Value | 252 | Ramps, type, space, radius, size, opacity, breakpoints, and the high-contrast chart colours (`color/viz/categorical-hc/*`, `color/viz/categorical-hc-dark/*`). Colors are hidden from pickers (`scopes: []`) |
 | Semantic | Light · Dark · High contrast · High contrast dark | 147 | `color/bg/*`, `color/fg/*`, `color/border/*`, `color/intent/{8}/*`, focus, status, dataviz (series 1–8, no-data), radius, icon. Every pair is checked in the repo: WCAG 2.2 AA in light and dark, 7:1 for text and 4.5:1 for everything else in both high-contrast modes (DDR-DS-032). A token with no high-contrast value keeps its Light or Dark value |
-| Components | Value | 507 | Button, Badge, Input, Toggle, Checkbox… alias Semantic, never hex |
+| Components | Value | 508 | Button, Badge, Input, Toggle, Checkbox… alias Semantic, never hex; sizes and padding that density changes alias the Density collection |
+| Brand | Aqua · Indigo | 11 | The brand ramp, 50 to 950 (DDR-DS-041). The Semantic brand colours alias it |
+| Density | Compact · Default · Comfortable | 18 | Heights, padding and gaps (DDR-DS-041) |
 
 Every variable has a scope and WEB code syntax matching `src/styles/tokens.css` (`var(--pance-color-intent-primary-solid)`).
 
@@ -187,6 +189,20 @@ Component dimensions in Figma are bound to the same variables as code where a to
 | Time field | 18 | size (sm · md · lg) × state (default · hover · focus · error · success · disabled); `value` text property; padding bound to the `input/size/*/padding-x` variables like `Input`; uses `input/*` tokens |
 
 New icon: `Icon/Minus` (maps to `IconMinus`).
+
+## Components (1.7, December)
+
+| Component | Properties |
+|---|---|
+| Command palette, Command item | item icon, description, shortcut; state (default · active · disabled) |
+| Tree view, Tree item | expanded; state (default · selected · focus · disabled) |
+| Context menu | the shared Menu, shown at the pointer |
+| Slider | value, limits, marks; severity and state |
+| Search field, Close button, Fieldset, Label | size and state; Label has the required and optional marks |
+| Chart / Funnel, Radar, Sankey, Stage bars | static references, like the other charts |
+| Heading, Icon, Page header, Page layout | the pieces of the page templates; Stack and List are auto layout and text with bullets |
+
+How each property maps to a prop is in [figma-code-map.md](figma-code-map.md).
 
 ## Interaction states (added Oct 15)
 

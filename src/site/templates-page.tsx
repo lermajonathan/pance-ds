@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import { Badge, SegmentedControl, Stack, useTheme } from '../components'
 import { useI18n, type Key } from '../i18n'
+import { useDirection } from './direction'
 import { Page, Section } from './showcase'
 import { Snippet } from './get-started'
 import { templateById, type TemplateEntry, type TemplateId } from './templates'
@@ -18,7 +19,8 @@ export function previewUrl(lang: string, id: string, state?: string) {
 
 export function TemplatePage({ id }: { id: TemplateId }) {
   const { t, lang } = useI18n()
-  const { resolved, moreContrast } = useTheme()
+  const { resolved, moreContrast, density, brand } = useTheme()
+  const dir = useDirection()
   const entry = templateById(id) as TemplateEntry
   const [state, setState] = useState<ListState>('ready')
   const name = t(`nav.template.${id}` as Key)
@@ -42,7 +44,7 @@ export function TemplatePage({ id }: { id: TemplateId }) {
             </a>
           </Stack>
           <iframe
-            key={`${resolved}-${moreContrast}-${state}`}
+            key={`${resolved}-${moreContrast}-${density}-${brand}-${dir}-${state}`}
             src={src}
             title={t('templates.preview.frame', { name })}
             className="h-[45rem] w-full rounded-2xl border border-line bg-ground"

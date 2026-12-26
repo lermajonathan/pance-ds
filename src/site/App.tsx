@@ -24,8 +24,6 @@ import {
   IconChart,
   IconGlobe,
   IconMapPin,
-  IconMoon,
-  IconSun,
   IconGrid,
   IconUser,
   IconGear,
@@ -33,7 +31,7 @@ import {
   IconLock,
   type IconType as IconComp,
 } from '../icons'
-import { Badge, Button, PanceProvider, SkipLink, ThemeToggle, useTheme, type PanceLabels } from '../components'
+import { Badge, Button, PanceProvider, SkipLink, ThemeToggle, type PanceLabels } from '../components'
 import {
   BadgesPage,
   ButtonsPage,
@@ -58,15 +56,16 @@ import {
 import { HomePage, NavContext } from './home'
 import { LangProvider, detectLang, isLang, useI18n, type Key } from '../i18n'
 import { LanguageSwitch } from './language-switch'
-import { HeaderSearch } from './header-search'
+import { SearchButton, SearchProvider } from './header-search'
 import { NotificationsBell } from './notifications'
-import { CircleHalf, GithubLogo, Gradient, SlidersHorizontal } from '@phosphor-icons/react'
-import { ModesPage, ViewMenu } from './modes'
+import { CircleHalf, ClockCounterClockwise, GithubLogo, Gradient, PersonArmsSpread, SlidersHorizontal } from '@phosphor-icons/react'
+import { ModesPage } from './modes'
+import { AccessibilityPage } from './accessibility'
+import { ViewMenu } from './view-menu'
 import { GradientsPage } from './gradients'
 import { GalleryPage } from './gallery'
 import { RtlPage } from './rtl'
 import { ContrastPage } from './contrast'
-import { DirSwitch } from './direction'
 import { LINKS, VERSION } from './version'
 import { TemplatePage, TemplatePreview } from './templates-page'
 
@@ -95,6 +94,7 @@ const NAV: Group[] = [
       { key: 'rtl', labelKey: 'nav.rtl', Icon: IconGlobe, Page: RtlPage },
       { key: 'contrast', labelKey: 'nav.contrast', Icon: CircleHalf, Page: ContrastPage },
       { key: 'modes', labelKey: 'nav.modes', Icon: SlidersHorizontal, Page: ModesPage },
+      { key: 'accessibility', labelKey: 'nav.accessibility', Icon: PersonArmsSpread, Page: AccessibilityPage },
     ],
   },
   {
@@ -199,9 +199,13 @@ function Sidebar({ collapsed, onToggle, active, mobileOpen, onCloseMobile }: { c
         ))}
       </nav>
 
-      <div className="border-t border-line-soft p-4 lg:hidden">
-        <LanguageSwitch variant="block" />
-        <DirSwitch className="mt-2 w-full" />
+      <div className="flex items-center gap-5 border-t border-line-soft px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-sm font-medium text-ink-soft lg:hidden">
+        <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub ${t('home.links.newTab')}`} className="pance-focus inline-flex h-10 items-center gap-2 rounded-lg hover:text-ink">
+          <GithubLogo size={18} aria-hidden="true" className="text-ink-muted" />GitHub
+        </a>
+        <a href={LINKS.changelog} target="_blank" rel="noopener noreferrer" className="pance-focus inline-flex h-10 items-center gap-2 rounded-lg hover:text-ink">
+          <ClockCounterClockwise size={18} aria-hidden="true" className="text-ink-muted" />{t('shell.version', { version: VERSION })}<span className="sr-only"> {t('home.links.newTab')}</span>
+        </a>
       </div>
 
       <div className="hidden border-t border-line-soft p-4 lg:block">
@@ -248,6 +252,7 @@ function Shell() {
 
   return (
     <NavContext.Provider value={navigate}>
+      <SearchProvider pages={ALL}>
       <SkipLink />
       <div className="flex min-h-[100dvh] bg-ground text-ink">
         {/* Mobile drawer backdrop */}
@@ -277,15 +282,17 @@ function Shell() {
             >
               <IconList size={20} />
             </button>
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-brand text-white">
-              <IconWave size={16} weight="bold" />
-            </div>
-            <span className="min-w-0 truncate font-display text-base font-extrabold tracking-tight text-ink">{isHome ? 'Pance' : label}</span>
-            <MobileThemeButton />
-            <LanguageSwitch variant="icon" />
+            {isHome && (
+              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-brand text-white">
+                <IconWave size={16} weight="bold" />
+              </div>
+            )}
+            <span className="min-w-0 flex-1 truncate font-display text-base font-extrabold tracking-tight text-ink">{isHome ? 'Pance' : label}</span>
+            <SearchButton variant="icon" />
+            <ViewMenu mobile />
           </header>
 
-          <header className="sticky top-0 z-20 hidden h-20 items-center justify-between gap-6 border-b border-line bg-ground/80 px-8 backdrop-blur-md lg:flex">
+          <header className="sticky top-0 z-20 hidden h-20 items-center justify-between gap-6 border-b border-line bg-ground/80 px-6 backdrop-blur-md lg:flex xl:px-8">
             {isHome ? (
               <div className="flex min-w-0 items-center gap-3">
                 <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1.5 font-mono text-11 font-semibold uppercase tracking-[0.12em] text-primary-fg ring-1 ring-inset ring-primary-border">
@@ -297,16 +304,17 @@ function Shell() {
             ) : (
               <div className="min-w-0">
                 <p className="truncate font-mono text-11 uppercase tracking-[0.16em] text-ink-muted">{t('shell.breadcrumb')}</p>
-                <h1 className="mt-0.5 truncate font-display text-2xl font-extrabold tracking-tight text-ink">{label}</h1>
+                {/* The page below has the h1; here the name only says where you are while you scroll. */}
+                <p className="mt-0.5 truncate font-display text-2xl font-extrabold tracking-tight text-ink">{label}</p>
               </div>
             )}
-            <div className="flex shrink-0 items-center gap-3">
-              <ThemeToggle showContrast className="hidden xl:inline-flex" />
+            <div className="flex shrink-0 items-center gap-2 xl:gap-3">
+              <ThemeToggle iconOnly className="shrink-0" />
               <ViewMenu />
-              <span className="hidden lg:inline-flex xl:hidden"><MobileThemeButton /></span>
-              <LanguageSwitch variant="header" />
-              <DirSwitch className="hidden md:block" />
-              <HeaderSearch pages={ALL} className="hidden w-52 md:flex 2xl:w-64" />
+              <span className="hidden xl:block"><LanguageSwitch variant="header" /></span>
+              <span className="xl:hidden"><LanguageSwitch variant="icon" /></span>
+              <SearchButton variant="field" className="hidden w-52 min-[1440px]:flex 2xl:w-64" />
+              <SearchButton variant="icon" className="min-[1440px]:hidden" />
               <NotificationsBell />
               <a
                 href={LINKS.github}
@@ -317,7 +325,7 @@ function Shell() {
               >
                 <GithubLogo size={20} />
               </a>
-              <a href={LINKS.changelog} target="_blank" rel="noopener noreferrer" className="hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:inline">
+              <a href={LINKS.changelog} target="_blank" rel="noopener noreferrer" className="hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 xl:inline">
                 <Badge severity="primary">v{VERSION}</Badge>
               </a>
             </div>
@@ -327,24 +335,8 @@ function Shell() {
           </main>
         </div>
       </div>
+      </SearchProvider>
     </NavContext.Provider>
-  )
-}
-
-/* Compact light/dark switch for the mobile header (the full Light / Dark / System toggle lives in the desktop header). */
-function MobileThemeButton() {
-  const { t } = useI18n()
-  const { resolved, setMode } = useTheme()
-  const next = resolved === 'dark' ? 'light' : 'dark'
-  return (
-    <button
-      type="button"
-      onClick={() => setMode(next)}
-      aria-label={`${t('ui.theme')}: ${t(next === 'dark' ? 'ui.theme.dark' : 'ui.theme.light')}`}
-      className="pance-focus grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-ink-soft"
-    >
-      {resolved === 'dark' ? <IconSun size={20} /> : <IconMoon size={20} />}
-    </button>
   )
 }
 

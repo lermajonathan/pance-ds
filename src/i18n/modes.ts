@@ -6,7 +6,7 @@ export const modes = define(
 
     'modes.view': 'View',
     'modes.try.title': 'Try them',
-    'modes.try.desc': 'These controls set data-density and data-brand on the whole page, and remember your choice. The header has the same controls under View.',
+    'modes.try.desc': 'These controls set data-density and data-brand on the whole page, and remember your choice. The View menu in the header has the same controls, next to contrast and text direction.',
     'modes.density': 'Density',
     'modes.brand': 'Brand',
     'modes.density.compact': 'Compact',
@@ -67,7 +67,7 @@ export const modes = define(
 
     'modes.view': 'Vista',
     'modes.try.title': 'Pruébalos',
-    'modes.try.desc': 'Estos controles ponen data-density y data-brand en toda la página y recuerdan tu elección. El encabezado tiene los mismos controles en Vista.',
+    'modes.try.desc': 'Estos controles ponen data-density y data-brand en toda la página y recuerdan tu elección. El menú Vista del encabezado tiene los mismos controles, junto con el contraste y la dirección del texto.',
     'modes.density': 'Densidad',
     'modes.brand': 'Marca',
     'modes.density.compact': 'Compacta',

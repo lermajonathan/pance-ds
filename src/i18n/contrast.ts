@@ -6,7 +6,7 @@ export const contrast = define(
 
     'contrast.read.title': 'How to read it',
     'contrast.read.desc': 'Light and dark meet WCAG 2.2 AA: 4.5:1 for text and 3:1 for controls, focus and data marks. High contrast raises both: 7:1 for text and 4.5:1 for everything else. Light and both high-contrast modes block a change that breaks a pair; dark is checked and reported.',
-    'contrast.read.sample': 'The sample uses the tokens of the mode you are viewing now. Switch the theme or turn on more contrast in your system to see the others.',
+    'contrast.read.sample': 'The ratios are for the brand you have chosen, and the sample uses the tokens of the mode you are viewing now. Change the theme in the header, and more contrast or the brand in View, to see the others.',
 
     'contrast.summary.title': 'Pairs that pass',
     'contrast.summary.value': '{pass} of {total}',
@@ -37,7 +37,7 @@ export const contrast = define(
 
     'contrast.read.title': 'Cómo leerla',
     'contrast.read.desc': 'Claro y oscuro cumplen WCAG 2.2 AA: 4,5:1 para texto y 3:1 para controles, foco y marcas de datos. El alto contraste sube los dos: 7:1 para texto y 4,5:1 para todo lo demás. Claro y los dos modos de alto contraste bloquean un cambio que rompa un par; oscuro se revisa y se reporta.',
-    'contrast.read.sample': 'La muestra usa los tokens del modo que estás viendo ahora. Cambia el tema o activa más contraste en tu sistema para ver los otros.',
+    'contrast.read.sample': 'Las relaciones son las de la marca que elegiste, y la muestra usa los tokens del modo que estás viendo ahora. Cambia el tema en el encabezado, y más contraste o la marca en Vista, para ver los otros.',
 
     'contrast.summary.title': 'Pares que cumplen',
     'contrast.summary.value': '{pass} de {total}',

@@ -12,6 +12,7 @@ Source: [`src/components/theme.tsx`](../../src/components/theme.tsx) · Figma: `
 
 - Settings or header.
 - Add `showContrast` where people choose how the app looks, so they can turn high contrast on or off whatever their system says.
+- Add `iconOnly` in a header with little room: sun, moon and screen, each with its name for screen readers and on hover.
 
 ## When not to use
 
@@ -23,6 +24,7 @@ Source: [`src/components/theme.tsx`](../../src/components/theme.tsx) · Figma: `
 |---|---|---|---|
 | `size` | `"sm" \| "md" \| "lg"` | `'sm'` |  |
 | `showContrast` | `boolean` | `false` |  |
+| `iconOnly` | `boolean` | `false` |  |
 | `className` | `string` | `''` |  |
 
 ## Accessibility

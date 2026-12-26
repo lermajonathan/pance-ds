@@ -52,6 +52,8 @@ export function Tooltip({
   // Extra props (e.g. ARIA added by a Popover or DropdownMenu using this Tooltip as its trigger)
   // are forwarded to the child, so the real control receives them.
   const child = mergeTriggerProps(children, { ...forward, 'aria-describedby': id })
+  // While the menu or popover it opens is showing, the tip would sit on top of it.
+  const hidden = dismissed || forward['aria-expanded'] === true
   return (
     <span
       className="group/tt relative inline-flex"
@@ -63,7 +65,7 @@ export function Tooltip({
       <span
         id={id}
         role="tooltip"
-        className={`pointer-events-none absolute z-40 whitespace-nowrap rounded-lg bg-(--pance-tooltip-bg) px-2.5 py-1.5 text-xs font-medium text-(--pance-tooltip-text) opacity-0 shadow-lg transition-all duration-200 ${dismissed ? '' : 'group-hover/tt:opacity-100 group-focus-within/tt:opacity-100'} ${p.tip}`}
+        className={`pointer-events-none absolute z-40 whitespace-nowrap rounded-lg bg-(--pance-tooltip-bg) px-2.5 py-1.5 text-xs font-medium text-(--pance-tooltip-text) opacity-0 shadow-lg transition-all duration-200 ${hidden ? '' : 'group-hover/tt:opacity-100 group-focus-within/tt:opacity-100'} ${p.tip}`}
       >
         {label}
         {description && <span className="mt-0.5 block font-normal text-ink-inverse opacity-70">{description}</span>}

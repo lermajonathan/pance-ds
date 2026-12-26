@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
    PANCE — iconography
    A semantic alias layer over Phosphor Icons. Components reference intent
-   (IconDanger, IconStream) rather than a vendor name, so the underlying
+   (IconAlert, IconStream) rather than a vendor name, so the underlying
    library can be swapped or a glyph re-mapped in one place.
    Default weight is `regular` at 20–24px.
    ═══════════════════════════════════════════════════════════════════════ */

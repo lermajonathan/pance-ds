@@ -29,6 +29,7 @@ Source: [`src/components/overlays.tsx`](../../src/components/overlays.tsx) · Fi
 ## Accessibility
 
 - `role="tooltip"` and `aria-describedby` on the child. Appears on focus, stays while hovered, Escape dismisses (WCAG 1.4.13).
+- Around the button of a `Popover` or `DropdownMenu`, it stays hidden while that is open.
 
 ## Related
 

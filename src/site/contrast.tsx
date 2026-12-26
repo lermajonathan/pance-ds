@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Card, VisuallyHidden } from '../components'
+import { Card, VisuallyHidden, useTheme } from '../components'
 import { IconAlert, IconCheck } from '../icons'
 import { useI18n, type Key } from '../i18n'
 import { Page } from './showcase'
@@ -28,7 +28,8 @@ function Sample({ row }: { row: ContrastRow }) {
 
 export function ContrastPage() {
   const { t, lang } = useI18n()
-  const rows = useMemo(() => contrastRows({ primitives, semantic, components }), [])
+  const { brand } = useTheme()
+  const rows = useMemo(() => contrastRows({ primitives, semantic, components }, brand), [brand])
   const fmt = useMemo(() => new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), [lang])
   const ratio = (n: number) => `${fmt.format(n)}:1`
   const minimum = (n: number) => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n)

@@ -4,7 +4,7 @@ export const overlays = {
     summary: 'A short label that appears on hover and keyboard focus.',
     use: ['Name icon-only buttons; add a short hint to a control.'],
     avoid: ['Essential information or interactive content: use `Popover`.', 'Touch-only contexts: tooltips need hover or focus.'],
-    a11y: ['`role="tooltip"` and `aria-describedby` on the child. Appears on focus, stays while hovered, Escape dismisses (WCAG 1.4.13).'],
+    a11y: ['`role="tooltip"` and `aria-describedby` on the child. Appears on focus, stays while hovered, Escape dismisses (WCAG 1.4.13).', 'Around the button of a `Popover` or `DropdownMenu`, it stays hidden while that is open.'],
     related: ['Popover', 'IconButton'],
     tokens: 'tooltip',
     figma: '`Tooltip`',

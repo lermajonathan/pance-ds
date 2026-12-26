@@ -18,7 +18,7 @@ export const templates = define(
     'templates.lead.sign-in': 'A centred sign-in card under a brand header, with the one h1 inside the card.',
 
     'templates.preview.title': 'Preview',
-    'templates.preview.hint': 'The template running on its own page, as an app would show it. It follows the theme you have chosen here.',
+    'templates.preview.hint': 'The template running on its own page, as an app would show it. It follows what you pick in View and in the header: theme, contrast, density, brand and text direction.',
     'templates.preview.frame': '{name} template preview',
     'templates.preview.open': 'Open full size',
     'templates.state.label': 'State to preview',
@@ -48,7 +48,7 @@ export const templates = define(
     'templates.lead.sign-in': 'Una tarjeta de inicio de sesión centrada bajo un encabezado con la marca, con el único h1 dentro de la tarjeta.',
 
     'templates.preview.title': 'Vista previa',
-    'templates.preview.hint': 'La plantilla en una página propia, como la mostraría una app. Sigue el tema que elegiste aquí.',
+    'templates.preview.hint': 'La plantilla en una página propia, como la mostraría una app. Sigue lo que elijas en Vista y en el encabezado: tema, contraste, densidad, marca y dirección del texto.',
     'templates.preview.frame': 'Vista previa de la plantilla {name}',
     'templates.preview.open': 'Abrir a tamaño completo',
     'templates.state.label': 'Estado que se muestra',

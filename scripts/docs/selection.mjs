@@ -79,9 +79,9 @@ export const selection = {
   SegmentedControl: {
     cat: 'Selection',
     summary: 'A compact single-choice control for switching a view or a mode.',
-    use: ['2 to 4 short options that change how content is shown: Day / Week / Month.'],
+    use: ['2 to 4 short options that change how content is shown: Day / Week / Month.', '`iconOnly` in a tight toolbar, when every option has an `Icon` people already know.'],
     avoid: ['Navigating between sections: use `Tabs`.', 'Many options: use `Select`.'],
-    a11y: ['`role="radiogroup"`, one Tab stop, arrows select. Give it a `label`.'],
+    a11y: ['`role="radiogroup"`, one Tab stop, arrows select. Give it a `label`.', 'With `iconOnly`, each option keeps its `label` as its accessible name and as the browser tooltip.'],
     related: ['Tabs', 'RadioGroup', 'ButtonGroup'],
     tokens: 'segmented-control',
     figma: '`Segmented control`',

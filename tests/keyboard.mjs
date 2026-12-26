@@ -44,8 +44,41 @@ await test('SkipLink: the first Tab shows it, Enter moves focus to the main cont
 })
 
 
-await test('ThemeToggle: the More contrast switch sets data-contrast and remembers it', async () => {
-  const sw = page.getByRole('switch', { name: /more contrast|más contraste/i }).first()
+const viewButton = () => page.locator('header').getByRole('button', { name: /^(view|vista)$/i })
+const viewMenu = () => page.locator('[data-pance-view-menu]')
+
+await test('View menu: density, brand, contrast and direction are laid out at once, the arrows change them and Escape gives focus back', async () => {
+  const opener = viewButton()
+  assert((await opener.count()) === 1, `the header shows ${await opener.count()} View buttons, not one`)
+  await opener.focus()
+  await page.keyboard.press('Enter')
+  await viewMenu().waitFor({ timeout: 3000 })
+  assert((await opener.getAttribute('aria-expanded')) === 'true', 'the button does not say that the menu is open')
+  assert((await viewMenu().getByRole('radiogroup').count()) === 3 && (await viewMenu().getByRole('switch').count()) === 1, 'expected density, brand and direction groups and the contrast switch')
+  const tip = () => opener.evaluate((el) => getComputedStyle(document.getElementById(el.getAttribute('aria-describedby'))).opacity)
+  assert((await settle(tip, '0')) === '0', 'the tooltip shows on top of the open menu')
+  const attr = (name) => () => page.evaluate((n) => document.documentElement.getAttribute(n), name)
+  await viewMenu().getByRole('radio', { name: /^(default|normal)$/i }).focus()
+  await page.keyboard.press('ArrowLeft')
+  assert((await settle(attr('data-density'), 'compact')) === 'compact', 'ArrowLeft did not choose Compact')
+  await viewMenu().getByRole('radio', { name: 'Aqua' }).focus()
+  await page.keyboard.press('ArrowRight')
+  assert((await settle(attr('data-brand'), 'indigo')) === 'indigo', 'ArrowRight did not choose Indigo')
+  await viewMenu().getByRole('radio', { name: 'LTR' }).focus()
+  await page.keyboard.press('ArrowRight')
+  assert((await settle(attr('dir'), 'rtl')) === 'rtl', 'ArrowRight did not choose RTL')
+  await page.keyboard.press('ArrowLeft')
+  assert((await settle(attr('dir'), 'ltr')) === 'ltr', 'ArrowLeft did not go back to LTR')
+  await page.keyboard.press('Escape')
+  assert((await settle(() => viewMenu().count(), 0)) === 0, 'Escape did not close the menu')
+  assert((await opener.evaluate((el) => el === document.activeElement)), 'focus did not go back to the View button')
+  await page.evaluate(() => { for (const k of ['pance-density', 'pance-brand', 'pance-dir']) localStorage.removeItem(k) })
+  await page.reload({ waitUntil: 'networkidle' })
+})
+
+await test('View menu: the More contrast switch sets data-contrast and remembers it', async () => {
+  await viewButton().click()
+  const sw = viewMenu().getByRole('switch', { name: /more contrast|más contraste/i })
   await sw.focus()
   const before = await page.evaluate(() => document.documentElement.getAttribute('data-contrast'))
   assert(before === null, `data-contrast is "${before}" before any choice; it should follow the system`)
@@ -106,7 +139,8 @@ await test('DropdownMenu: ArrowDown opens on first item, arrows move, Escape ret
 })
 
 await test('Tooltip: shows on keyboard focus and is referenced by aria-describedby', async () => {
-  const el = page.locator('.group\\/tt > [aria-describedby]').first()
+  // The page's own example: the header holds tooltips too, some of them in the bar for narrow screens, hidden here.
+  const el = page.locator('main .group\\/tt > [aria-describedby]').first()
   await el.focus()
   const id = await el.getAttribute('aria-describedby')
   const tip = page.locator(`[id="${id}"][role="tooltip"]`)

@@ -48,7 +48,7 @@ export const release = define(
     'release.1.body': 'Paleta de comandos, árbol, menú contextual, slider, campo de búsqueda, botón de cerrar, etiqueta, fieldset y un anunciador para lectores de pantalla. Gráficas de embudo, radar, Sankey y barras por etapa. Seis plantillas de página en código, con PageLayout, PageHeader y Stack.',
     'release.2.version': 'v1.7.0',
     'release.2.title': 'Alto contraste, densidad y una segunda marca',
-    'release.2.body': 'Un modo de alto contraste en claro y oscuro, un enlace para saltar al contenido en cada página, densidad compacta y amplia, y un tema de marca índigo. Todo desde los mismos tokens, con el contraste verificado para cada marca.',
+    'release.2.body': 'Un modo de alto contraste en claro y oscuro, un enlace para saltar al contenido en cada página, densidad compacta y cómoda, y un tema de marca índigo. Todo desde los mismos tokens, con el contraste verificado para cada marca.',
     'release.3.version': 'v1.6.0',
     'release.3.title': 'Derecha a izquierda, movimiento y agentes',
     'release.3.body': 'Los componentes se espejan en páginas de derecha a izquierda sin ninguna prop. Las gráficas y las tarjetas de métricas se animan y se detienen con movimiento reducido. Nuevos llms.txt, un servidor MCP (@pance/mcp) y una skill para agentes. Las gráficas estrenan una rampa divergente aqua y naranja y un solo sistema de colores de estado.',

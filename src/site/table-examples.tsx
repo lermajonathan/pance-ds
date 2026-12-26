@@ -120,7 +120,7 @@ const INV_TONE: Record<InvoiceStatus, Severity> = { paid: 'success', open: 'info
 
 export function InvoicesTable() {
   const { t, lang } = useI18n()
-  const locale = lang === 'es' ? 'es-419' : 'en-US'
+  const locale = lang === 'es' ? 'es-CO' : 'en-US'
   const money = useMemo(() => new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }), [locale])
   const date = useMemo(() => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), [locale])
   const fmtDate = (iso: string) => date.format(new Date(`${iso}T00:00:00Z`))
