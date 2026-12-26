@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { GithubLogo, Package, FigmaLogo, ClockCounterClockwise, Copy, Check, ArrowUpRight } from '@phosphor-icons/react'
+import { GithubLogo, Package, FigmaLogo, ClockCounterClockwise, Copy, Check, ArrowUpRight, Robot, Scroll } from '@phosphor-icons/react'
+import { Link } from '../components'
 import { useI18n, type Key } from '../i18n'
 import { LINKS, VERSION } from './version'
 
@@ -67,6 +68,8 @@ const RESOURCES: { key: string; href: string; Icon: typeof GithubLogo; meta?: st
   { key: 'npm', href: LINKS.npmReact, Icon: Package, meta: `v${VERSION}` },
   { key: 'figma', href: LINKS.figma, Icon: FigmaLogo },
   { key: 'changelog', href: LINKS.changelog, Icon: ClockCounterClockwise },
+  { key: 'mcp', href: LINKS.agents, Icon: Robot },
+  { key: 'decisions', href: LINKS.decisions, Icon: Scroll },
 ]
 
 export function GetStartedSection() {
@@ -89,13 +92,16 @@ export function GetStartedSection() {
                 <span className="font-display text-3xl font-extrabold text-ink-brand">{n}</span>
                 <h3 className="text-base font-semibold text-ink">{t(title as Key)}</h3>
               </div>
-              <p className="text-sm leading-relaxed text-ink-muted">{t(body as Key)}</p>
+              <p className="text-sm leading-relaxed text-ink-muted">
+                {t(body as Key)}
+                {n === '3' && <>{' '}<Link href={LINKS.components} external>{t('home.install.guides')}</Link></>}
+              </p>
               <Snippet label={label} code={code} className="flex-1" />
             </div>
           ))}
         </div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {RESOURCES.map(({ key, href, Icon, meta }) => (
             <a
               key={key}

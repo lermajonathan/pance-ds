@@ -23,8 +23,9 @@ const icons = (read('src/icons.tsx').match(/^export const Icon/gm) ?? []).length
 const pairs = createContrast({ primitives: tok('primitives'), semantic: tok('semantic'), components: tok('components') }).pairs.length
 const axePages = (read('tests/axe.mjs').match(/const pages = \[([^\]]*)\]/)?.[1].match(/'[^']*'/g) ?? []).length
 const keyboard = (read('tests/keyboard.mjs').match(/await test\(/g) ?? []).length
+const decisions = fs.readdirSync(new URL('docs/decisions/', root)).filter((f) => /^DDR-DS-\d+\.md$/.test(f)).length
 const figma = json('docs/figma-stats.json')
-const real = { components, tokens, ramps, icons, pairs, axePages, keyboard, ...Object.fromEntries(Object.entries(figma).filter(([, v]) => typeof v === 'number').map(([k, v]) => [`figma.${k}`, v])) }
+const real = { components, tokens, ramps, icons, pairs, axePages, keyboard, decisions, ...Object.fromEntries(Object.entries(figma).filter(([, v]) => typeof v === 'number').map(([k, v]) => [`figma.${k}`, v])), ...Object.fromEntries(Object.entries(figma.variablesByCollection ?? {}).map(([k, v]) => [`collection.${k}`, v])) }
 
 /* ── Where each number is quoted: file, pattern (one capture per number), and which count each capture is ── */
 const CLAIMS = [
@@ -42,6 +43,15 @@ const CLAIMS = [
   ['packages/tokens/package.json', /([\d,]+) W3C DTCG tokens/, ['tokens']],
   ['docs/figma.md', /\(([\d,]+) pages, ([\d,]+) component sets, ([\d,]+) variants; the React library has ([\d,]+) components\)/, ['figma.componentPages', 'figma.componentSets', 'figma.variants', 'components']],
   ['docs/figma.md', /the ([\d,]+) icon components/, ['figma.icons']],
+  ['docs/figma.md', /\| Primitives \| Value \| ([\d,]+) \|/, ['collection.Primitives']],
+  ['docs/figma.md', /\| Semantic \| [^|]+ \| ([\d,]+) \|/, ['collection.Semantic']],
+  ['docs/figma.md', /\| Components \| Value \| ([\d,]+) \|/, ['collection.Components']],
+  ['docs/figma.md', /\| Brand \| [^|]+ \| ([\d,]+) \|/, ['collection.Brand']],
+  ['docs/figma.md', /\| Density \| [^|]+ \| ([\d,]+) \|/, ['collection.Density']],
+  ['docs/figma-community.md', /products: ([\d,]+) React components, ([\d,]+) variables/, ['components', 'figma.variables']],
+  ['docs/figma-community.md', /\*\*([\d,]+) variables\*\* in three tiers/, ['figma.variables']],
+  ['docs/figma-community.md', /\*\*([\d,]+) component sets, ([\d,]+) variants\*\*, one page per component, for the ([\d,]+) components/, ['figma.componentSets', 'figma.variants', 'components']],
+  ['docs/figma-community.md', /\*\*([\d,]+) icons\*\* with semantic names/, ['figma.icons']],
   ['docs/components.md', /^([\d,]+) components in/m, ['components']],
   ['src/i18n/home.ts', /'home\.chip\.components': '([\d,]+) components'/, ['components']],
   ['src/i18n/home.ts', /'home\.chip\.components': '([\d,]+) componentes'/, ['components']],
@@ -49,6 +59,8 @@ const CLAIMS = [
   ['src/i18n/home.ts', /'home\.chip\.severity': '([\d,]+) tokens de diseño'/, ['tokens']],
   ['src/i18n/home.ts', /'home\.res\.figma\.body': '([\d,]+) component sets, ([\d,]+) variables and ([\d,]+) variants/, ['figma.componentSets', 'figma.variables', 'figma.variants']],
   ['src/i18n/home.ts', /'home\.res\.figma\.body': '([\d,]+) conjuntos de componentes, ([\d,]+) variables y ([\d,]+) variantes/, ['figma.componentSets', 'figma.variables', 'figma.variants']],
+  ['src/i18n/home.ts', /'home\.res\.decisions\.body': '([\d,]+) records/, ['decisions']],
+  ['src/i18n/home.ts', /'home\.res\.decisions\.body': '([\d,]+) registros/, ['decisions']],
 ]
 
 const failures = []

@@ -209,7 +209,7 @@ export function HomePage() {
               <IconArrowRight size={14} className="ms-1" />
             </Button>
             <button
-              onClick={() => navigate('afterquake')}
+              onClick={() => navigate('template-dashboard')}
               className="inline-flex items-center gap-2 rounded-xl border border-(--band-border) px-4 py-2 text-sm font-semibold text-(--band-soft) transition-colors hover:border-(--band-border-hover) hover:text-(--band-fg)"
             >
               {t('home.start.demo')}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, type ReactNode } from 'react'
+import React, { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Delta, Sparkline as LibSparkline, MetricCard as LibMetricCard, DataTable as LibDataTable, Pagination as LibPagination, type Column, LineChart as LibLineChart, BarChart as LibBarChart, RankedBarChart, DivergingBarChart, Heatmap, DonutChart, ScatterChart, Meter, FunnelChart, RadarChart, SankeyChart, StageBarChart, NotificationCenter, ConfirmDialog, type NotificationItem, DatePicker, DateRangePicker, Calendar, toISODate, type DateRange, Spinner, EmptyState, Link as LibLink, Stack, Heading, List, ListItem, Icon } from '../components'
 import { hitArea } from '../components/a11y'
 import {
@@ -85,6 +85,7 @@ import {
   type ToastItem,
   type AccordionItem,
 } from '../components'
+import { Link as RouterLink } from 'react-router'
 import {
   IconAlert,
   IconArrowDown,
@@ -140,7 +141,10 @@ import {
   IconAmbulance,
   type IconType,
 } from '../icons'
+import { WarningOctagon } from '@phosphor-icons/react'
+import { tokens } from '../tokens'
 import { CO_DEPT_GEO } from './colombia-geo'
+import { contrastRatio, useTokenValues } from './token-values'
 import { photo, scene } from './media'
 import { TeamTable, InvoicesTable, LogTable } from './table-examples'
 import ConsoleExample from './console-example'
@@ -189,80 +193,24 @@ function Meta({ children }: { children: ReactNode }) {
 /* ═══════════════════════════════════════════════════════════════════════
    FOUNDATIONS
    ═══════════════════════════════════════════════════════════════════════ */
-/* Ramps are driven by explicit hex so swatches render reliably (Tailwind can't
-   see dynamically-composed class names) — this is also the token source of truth. */
-type Step = { step: string; hex: string; base?: boolean }
-const ramp = (hexes: [string, string][], base: string): Step[] =>
-  hexes.map(([step, hex]) => ({ step, hex, base: step === base }))
-
-const RAMPS: { name: string; role: Key; scale: string; steps: Step[] }[] = [
-  {
-    name: 'Aqua',
-    role: 'colors.role.aqua',
-    scale: 'brand',
-    steps: ramp(
-      [['50', '#ecfeff'], ['100', '#cffafe'], ['200', '#a5f3fc'], ['300', '#67e8f9'], ['400', '#22d3ee'], ['500', '#06b6d4'], ['600', '#0891b2'], ['700', '#0e7490'], ['800', '#155e75'], ['900', '#164e63'], ['950', '#083344']],
-      '600',
-    ),
-  },
-  {
-    name: 'Slate',
-    role: 'colors.role.slate',
-    scale: 'slate',
-    steps: ramp(
-      [['50', '#f8fafc'], ['100', '#f1f5f9'], ['200', '#e2e8f0'], ['300', '#cbd5e1'], ['400', '#94a3b8'], ['500', '#64748b'], ['600', '#475569'], ['700', '#334155'], ['800', '#1e293b'], ['900', '#0f172a'], ['950', '#020617']],
-      '500',
-    ),
-  },
-  {
-    name: 'Emerald',
-    role: 'colors.role.emerald',
-    scale: 'success',
-    steps: ramp(
-      [['50', '#ecfdf5'], ['100', '#d1fae5'], ['200', '#a7f3d0'], ['300', '#6ee7b7'], ['400', '#34d399'], ['500', '#10b981'], ['600', '#059669'], ['700', '#047857'], ['800', '#065f46'], ['900', '#064e3b'], ['950', '#022c22']],
-      '600',
-    ),
-  },
-  {
-    name: 'Sky',
-    role: 'colors.role.sky',
-    scale: 'info',
-    steps: ramp(
-      [['50', '#f0f9ff'], ['100', '#e0f2fe'], ['200', '#bae6fd'], ['300', '#7dd3fc'], ['400', '#38bdf8'], ['500', '#0ea5e9'], ['600', '#0284c7'], ['700', '#0369a1'], ['800', '#075985'], ['900', '#0c4a6e'], ['950', '#082f49']],
-      '600',
-    ),
-  },
-  {
-    name: 'Amber',
-    role: 'colors.role.amber',
-    scale: 'warning',
-    steps: ramp(
-      [['50', '#fffbeb'], ['100', '#fef3c7'], ['200', '#fde68a'], ['300', '#fcd34d'], ['400', '#fbbf24'], ['500', '#f59e0b'], ['600', '#d97706'], ['700', '#b45309'], ['800', '#92400e'], ['900', '#78350f'], ['950', '#451a03']],
-      '600',
-    ),
-  },
-  {
-    name: 'Violet',
-    role: 'colors.role.violet',
-    scale: 'help',
-    steps: ramp(
-      [['50', '#f5f3ff'], ['100', '#ede9fe'], ['200', '#ddd6fe'], ['300', '#c4b5fd'], ['400', '#a78bfa'], ['500', '#8b5cf6'], ['600', '#7c3aed'], ['700', '#6d28d9'], ['800', '#5b21b6'], ['900', '#4c1d95'], ['950', '#2e1065']],
-      '600',
-    ),
-  },
-  {
-    name: 'Rose',
-    role: 'colors.role.rose',
-    scale: 'danger',
-    steps: ramp(
-      [['50', '#fff1f2'], ['100', '#ffe4e6'], ['200', '#fecdd3'], ['300', '#fda4af'], ['400', '#fb7185'], ['500', '#f43f5e'], ['600', '#e11d48'], ['700', '#be123c'], ['800', '#9f1231'], ['900', '#881337'], ['950', '#4c0519']],
-      '600',
-    ),
-  },
+/* Every value on this page is read from the tokens: the ramps from the generated `tokens` object, because
+   they are the same in every mode, and the rest from the page itself, so it follows theme, contrast and brand. */
+const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'] as const
+type Scale = 'aqua' | 'indigo' | 'slate' | 'emerald' | 'sky' | 'amber' | 'violet' | 'rose'
+const RAMPS: { name: Key; role: Key; scale: Scale; base: (typeof STEPS)[number] }[] = [
+  { name: 'colors.name.aqua', role: 'colors.role.aqua', scale: 'aqua', base: '600' },
+  { name: 'colors.name.indigo', role: 'colors.role.indigo', scale: 'indigo', base: '600' },
+  { name: 'colors.name.slate', role: 'colors.role.slate', scale: 'slate', base: '500' },
+  { name: 'colors.name.emerald', role: 'colors.role.emerald', scale: 'emerald', base: '600' },
+  { name: 'colors.name.sky', role: 'colors.role.sky', scale: 'sky', base: '600' },
+  { name: 'colors.name.amber', role: 'colors.role.amber', scale: 'amber', base: '600' },
+  { name: 'colors.name.violet', role: 'colors.role.violet', scale: 'violet', base: '600' },
+  { name: 'colors.name.rose', role: 'colors.role.rose', scale: 'rose', base: '600' },
 ]
 
-function Ramp({ name, role, scale, steps }: { name: string; role: Key; scale: string; steps: Step[] }) {
+function Ramp({ name, role, scale, base }: (typeof RAMPS)[number]) {
   const { t } = useI18n()
+  const steps = STEPS.map((step) => ({ step, hex: tokens.color[scale][step] as string, base: step === base }))
   const [copied, setCopied] = useState('')
   const copy = (hex: string) => {
     try {
@@ -288,12 +236,13 @@ function Ramp({ name, role, scale, steps }: { name: string; role: Key; scale: st
   return (
     <div>
       <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <p className="text-sm font-semibold text-ink">{name}</p>
+        <p className="text-sm font-semibold text-ink">{t(name)}</p>
         <Meta>{t(role)}</Meta>
       </div>
       <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-11">
         {steps.map((s) => {
-          const light = Number(s.step) >= 400
+          // The label takes white or the darkest slate, whichever reads better on the step.
+          const white = (contrastRatio(tokens.color.white, s.hex) ?? 0) >= 4.5
           return (
             <button
               key={s.step}
@@ -303,7 +252,7 @@ function Ramp({ name, role, scale, steps }: { name: string; role: Key; scale: st
             >
               <div
                 className="flex h-16 flex-col justify-between rounded-xl p-2 ring-1 ring-inset ring-black/5 transition-transform duration-200 group-hover:-translate-y-1"
-                style={{ backgroundColor: s.hex, color: light ? '#fff' : '#0f172a' }}
+                style={{ backgroundColor: s.hex, color: white ? tokens.color.white : tokens.color.slate[950] }}
               >
                 {s.base && <span className="font-mono text-9 font-semibold uppercase tracking-wider">base</span>}
                 <span className="mt-auto font-mono text-10 font-semibold opacity-0 transition-opacity group-hover:opacity-90">
@@ -319,15 +268,7 @@ function Ramp({ name, role, scale, steps }: { name: string; role: Key; scale: st
   )
 }
 
-/* Relative-luminance contrast ratio (WCAG) for the accessibility matrix. */
-function contrast(a: string, b: string) {
-  const lum = (hex: string) => {
-    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-  }
-  const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x)
-  return (l1 + 0.05) / (l2 + 0.05)
-}
+/* WCAG grade of a contrast ratio, for the accessibility matrix. */
 function rating(r: number) {
   if (r >= 7) return { grade: 'AAA' as const, tone: 'success' as const }
   if (r >= 4.5) return { grade: 'AA' as const, tone: 'success' as const }
@@ -335,33 +276,36 @@ function rating(r: number) {
   return { grade: 'colors.grade.fail' as const, tone: 'danger' as const }
 }
 
+const INTENTS = ['primary', 'secondary', 'success', 'info', 'warning', 'help', 'danger', 'contrast'] as const
+const intent = (name: (typeof INTENTS)[number], part: 'solid' | 'on-solid' | 'soft' | 'fg') => `--pance-color-intent-${name}-${part}`
+const SURFACES: { name: string; token: string; css: string; use: Key }[] = [
+  { name: 'Background', token: '--color-ground', css: '--pance-color-bg-page', use: 'colors.use.ground' },
+  { name: 'Canvas', token: '--color-canvas', css: '--pance-color-bg-sunken', use: 'colors.use.canvas' },
+  { name: 'Surface', token: '--color-surface', css: '--pance-color-bg-surface', use: 'colors.use.surface' },
+  { name: 'Border', token: '--color-line', css: '--pance-color-border-default', use: 'colors.use.line' },
+  { name: 'Ink', token: '--color-ink', css: '--pance-color-fg-default', use: 'colors.use.ink' },
+  { name: 'Ink muted', token: '--color-ink-muted', css: '--pance-color-fg-muted', use: 'colors.use.inkMuted' },
+]
+/* `exempt`: WCAG 1.4.3 asks no contrast of disabled text. */
+const PAIRS: { label: Key; fg: string; bg: string; exempt?: boolean }[] = [
+  { label: 'colors.pair.inkOnBg', fg: '--pance-color-fg-default', bg: '--pance-color-bg-page' },
+  { label: 'colors.pair.mutedOnBg', fg: '--pance-color-fg-muted', bg: '--pance-color-bg-page' },
+  { label: 'colors.pair.onPrimary', fg: intent('primary', 'on-solid'), bg: intent('primary', 'solid') },
+  { label: 'colors.pair.primaryOnSoft', fg: intent('primary', 'fg'), bg: intent('primary', 'soft') },
+  { label: 'colors.pair.onDanger', fg: intent('danger', 'on-solid'), bg: intent('danger', 'solid') },
+  { label: 'colors.pair.disabled', fg: '--pance-color-fg-disabled', bg: '--pance-color-bg-surface', exempt: true },
+]
+const COLOR_TOKENS = [...new Set([
+  ...INTENTS.flatMap((n) => (['solid', 'on-solid', 'soft', 'fg'] as const).map((p) => intent(n, p))),
+  ...SURFACES.map((s) => s.css),
+  ...PAIRS.flatMap((p) => [p.fg, p.bg]),
+])]
+const cssVar = (name: string) => `var(${name})`
+
 export function ColorsPage() {
-  const { t } = useI18n()
-  const surfaces = [
-    { name: 'Background', hex: '#f1f5f9', token: '--color-ground', use: t('colors.use.ground') },
-    { name: 'Canvas', hex: '#f8fafc', token: '--color-canvas', use: t('colors.use.canvas') },
-    { name: 'Surface', hex: '#ffffff', token: '--color-surface', use: t('colors.use.surface') },
-    { name: 'Border', hex: '#e2e8f0', token: '--color-line', use: t('colors.use.line') },
-    { name: 'Ink', hex: '#0f172a', token: '--color-ink', use: t('colors.use.ink') },
-    { name: 'Ink muted', hex: '#475569', token: '--color-ink-muted', use: t('colors.use.inkMuted') },
-  ]
-  const semantics = [
-    { name: 'Primary', role: t('colors.sem.primary'), solid: '#0e7490', soft: '#ecfeff', text: '#0e7490', token: '--pance-color-intent-primary-solid' },
-    { name: 'Success', role: t('colors.sem.success'), solid: '#047857', soft: '#ecfdf5', text: '#047857', token: '--pance-color-intent-success-solid' },
-    { name: 'Info', role: t('colors.sem.info'), solid: '#0369a1', soft: '#f0f9ff', text: '#0369a1', token: '--pance-color-intent-info-solid' },
-    { name: 'Warning', role: t('colors.sem.warning'), solid: '#b45309', soft: '#fffbeb', text: '#b45309', token: '--pance-color-intent-warning-solid' },
-    { name: 'Help', role: t('colors.sem.help'), solid: '#7c3aed', soft: '#f5f3ff', text: '#6d28d9', token: '--pance-color-intent-help-solid' },
-    { name: 'Danger', role: t('colors.sem.danger'), solid: '#e11d48', soft: '#fff1f2', text: '#be123c', token: '--pance-color-intent-danger-solid' },
-    { name: 'Contrast', role: t('colors.sem.contrast'), solid: '#0f172a', soft: '#f1f5f9', text: '#0f172a', token: '--pance-color-intent-contrast-solid' },
-  ]
-  const pairs = [
-    { label: t('colors.pair.inkOnBg'), fg: '#0f172a', bg: '#f1f5f9' },
-    { label: t('colors.pair.mutedOnSurface'), fg: '#475569', bg: '#f1f5f9' },
-    { label: t('colors.pair.whiteOnAqua'), fg: '#ffffff', bg: '#0e7490' },
-    { label: t('colors.pair.aqua700OnAqua50'), fg: '#0e7490', bg: '#ecfeff' },
-    { label: t('colors.pair.whiteOnRose'), fg: '#ffffff', bg: '#e11d48' },
-    { label: t('colors.pair.aqua300OnAqua50'), fg: '#67e8f9', bg: '#ecfeff' },
-  ]
+  const { t, lang } = useI18n()
+  const value = useTokenValues(COLOR_TOKENS)
+  const ratioText = useMemo(() => new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), [lang])
   return (
     <Page
       eyebrow={t('nav.group.foundations')}
@@ -371,48 +315,52 @@ export function ColorsPage() {
       <Section title={t('colors.ramps.title')} hint={t('colors.ramps.hint')}>
         <Card className="space-y-8 p-6">
           {RAMPS.map((r) => (
-            <Ramp key={r.name} {...r} />
+            <Ramp key={r.scale} {...r} />
           ))}
         </Card>
       </Section>
 
       <Section title={t('colors.semantic.title')} hint={t('colors.semantic.hint')}>
         <Card className="divide-y divide-line-soft">
-          {semantics.map((s) => (
-            <div key={s.name} className="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-4">
-              <div className="flex w-44 max-w-full shrink-0 items-center gap-3">
-                <span className="h-9 w-9 shrink-0 rounded-lg ring-1 ring-inset ring-black/5" style={{ backgroundColor: s.solid }} />
-                <div>
-                  <p className="text-sm font-semibold text-ink">{s.name}</p>
-                  <p className="text-11 text-ink-muted">{s.role}</p>
+          {INTENTS.map((n) => {
+            const [solid, soft, text] = [intent(n, 'solid'), intent(n, 'soft'), intent(n, 'fg')]
+            return (
+              <div key={n} className="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-4">
+                <div className="flex w-44 max-w-full shrink-0 items-center gap-3">
+                  <span className="h-9 w-9 shrink-0 rounded-lg ring-1 ring-inset ring-line" style={{ backgroundColor: cssVar(solid) }} />
+                  <div>
+                    <p className="text-sm font-semibold text-ink">{n[0].toUpperCase() + n.slice(1)}</p>
+                    <p className="text-11 text-ink-muted">{t(`colors.sem.${n}`)}</p>
+                  </div>
                 </div>
+                <div className="flex flex-1 flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold" style={{ backgroundColor: cssVar(solid), color: cssVar(intent(n, 'on-solid')) }}>
+                    Solid <span className="font-mono font-normal">{value[solid]}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold" style={{ backgroundColor: cssVar(soft), color: cssVar(text) }}>
+                    Soft <span className="font-mono font-normal">{value[soft]}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold" style={{ color: cssVar(text) }}>
+                    Text <span className="font-mono font-normal">{value[text]}</span>
+                  </span>
+                </div>
+                <p className="font-mono text-10 text-ink-muted">{solid}</p>
               </div>
-              <div className="flex flex-1 flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white" style={{ backgroundColor: s.solid }}>
-                  Solid <span className="font-mono font-normal">{s.solid}</span>
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold" style={{ backgroundColor: s.soft, color: s.text }}>
-                  Soft <span className="font-mono font-normal">{s.soft}</span>
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold" style={{ color: s.text }}>
-                  Text <span className="font-mono font-normal">{s.text}</span>
-                </span>
-              </div>
-              <p className="font-mono text-10 text-ink-muted">{s.token}</p>
-            </div>
-          ))}
+            )
+          })}
         </Card>
       </Section>
 
       <Section title={t('colors.surface.title')} hint={t('colors.surface.hint')}>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {surfaces.map((s) => (
+          {SURFACES.map((s) => (
             <Card key={s.name} className="overflow-hidden">
-              <div className="h-16 border-b border-line" style={{ backgroundColor: s.hex }} />
+              <div className="h-16 border-b border-line" style={{ backgroundColor: cssVar(s.css) }} />
               <div className="p-3">
                 <p className="text-sm font-semibold text-ink">{s.name}</p>
-                <p className="text-11 text-ink-muted">{s.use}</p>
+                <p className="text-11 text-ink-muted">{t(s.use)}</p>
                 <p className="mt-1 font-mono text-10 text-ink-muted">{s.token}</p>
+                <p className="font-mono text-10 text-ink-muted">{value[s.css]}</p>
               </div>
             </Card>
           ))}
@@ -421,19 +369,19 @@ export function ColorsPage() {
 
       <Section title={t('colors.a11y.title')} hint={t('colors.a11y.hint')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {pairs.map((p) => {
-            const ratio = contrast(p.fg, p.bg)
-            const r = rating(ratio)
+          {PAIRS.map((p) => {
+            const ratio = contrastRatio(value[p.fg], value[p.bg])
+            const r = rating(ratio ?? 0)
             return (
               <div key={p.label} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-black/5" style={{ backgroundColor: p.bg, color: p.fg }}>
+                <div aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-line" style={{ backgroundColor: cssVar(p.bg), color: cssVar(p.fg) }}>
                   <span className="font-display text-lg font-extrabold">Aa</span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-13 font-medium text-ink">{p.label}</p>
-                  <p className="font-mono text-11 text-ink-muted">{ratio.toFixed(2)} : 1</p>
+                  <p className="text-13 font-medium text-ink">{t(p.label)}</p>
+                  <p className="font-mono text-11 text-ink-muted">{ratio === null ? '' : `${ratioText.format(ratio)}:1`}</p>
                 </div>
-                <Badge severity={r.tone}>{r.grade === 'AAA' || r.grade === 'AA' ? r.grade : t(r.grade)}</Badge>
+                {p.exempt ? <Badge severity="secondary">{t('colors.grade.exempt')}</Badge> : ratio !== null && <Badge severity={r.tone}>{r.grade === 'AAA' || r.grade === 'AA' ? r.grade : t(r.grade)}</Badge>}
               </div>
             )
           })}
@@ -1235,6 +1183,7 @@ export function FormsPage() {
             <Slider value={94} severity="danger" format={(v) => `${v}%`} showValue disabled />
           </Field>
         </Card>
+        <p className="text-sm leading-relaxed text-ink-muted">{t('forms.slider.deprecated')}</p>
       </Section>
 
       {/* ── Search field (DDR-DS-038) ── */}
@@ -3049,8 +2998,8 @@ export function OverlaysPage() {
         <Demo>
           <Tooltip label={t('overlays.tooltip.top')} placement="top"><Button variant="outlined" severity="secondary" size="sm">Top</Button></Tooltip>
           <Tooltip label={t('overlays.tooltip.bottom')} placement="bottom"><Button variant="outlined" severity="secondary" size="sm">Bottom</Button></Tooltip>
-          <Tooltip label={t('overlays.tooltip.left')} placement="left"><Button variant="outlined" severity="secondary" size="sm">Left</Button></Tooltip>
-          <Tooltip label={t('overlays.tooltip.right')} placement="right"><Button variant="outlined" severity="secondary" size="sm">Right</Button></Tooltip>
+          <Tooltip label={t('overlays.tooltip.start')} placement="start"><Button variant="outlined" severity="secondary" size="sm">Start</Button></Tooltip>
+          <Tooltip label={t('overlays.tooltip.end')} placement="end"><Button variant="outlined" severity="secondary" size="sm">End</Button></Tooltip>
         </Demo>
         <Demo className="mt-3">
           <Tooltip label={t('overlays.tooltip.shortcut')} description={t('overlays.tooltip.shortcutDesc')} placement="top">
@@ -3825,7 +3774,7 @@ const EVENTS: EventRow[] = [
 
 function ExpandableTable() {
   const { t, lang } = useI18n()
-  const num = (n: number) => n.toLocaleString(lang === 'es' ? 'es-419' : 'en-US')
+  const num = (n: number) => n.toLocaleString(lang === 'es' ? 'es-CO' : 'en-US')
   const columns: Column<EventRow>[] = [
     { key: 'event', header: t('table.ev.event'), render: (ev) => <span className="font-mono text-13 font-medium text-ink">{ev.event}</span> },
     { key: 'source', header: t('table.ev.source') },
@@ -4084,7 +4033,7 @@ export function DashboardPage() {
    LAYOUT PAGE
    ═══════════════════════════════════════════════════════════════════════ */
 export function LayoutPage() {
-  const { t, tr } = useI18n()
+  const { t, tr, path } = useI18n()
   return (
     <Page eyebrow={t('nav.group.foundations')} title={t('nav.layout')} lead={t('layout.lead')}>
 
@@ -4353,6 +4302,10 @@ export function LayoutPage() {
             </Stack>
           </Card>
         </div>
+        <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
+          {t('layout.pieces.page')}{' '}
+          <LibLink render={(p) => <RouterLink to={path('template-dashboard')} {...p} />}>{t('nav.template.dashboard')}</LibLink>.
+        </p>
       </Section>
 
     </Page>
@@ -4877,67 +4830,20 @@ export function ContentPage() {
 
 /* ═══════════════════════════════════════════════════════════════════════
    DATA VISUALIZATION — tokens · charts · page
-   Palette validated: node validate_palette.js "#0891b2,#eb6834,#1baf7a,
-   #eda100,#e87ba4,#008300,#4a3aa7,#e34948" --mode light
-   All PASS. WARN on slots 3/4/5 contrast (<3:1) → direct labels required.
-   Sequential hue: brand teal (#0891b2 ramp). Diverging: aqua ↔ orange (DDR-DS-027).
+   Series, scales and status colours are tokens (DDR-DS-027, DDR-DS-028). `pnpm test:contrast` checks each
+   series at 3:1 on the chart surface, and at 4.5:1 in high contrast.
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* — Categorical palette (8 slots, fixed order) — */
-const VC = ['#0891b2','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#4a3aa7','#e34948'] as const
-
-/* — Chart chrome (Pance surface tokens as literals) — */
-const VS  = '#ffffff'   /* chart surface    */
-const VG  = '#e2e8f0'   /* hairline grid    */
-const VA  = '#64748b'   /* axis labels — dataviz.axis-label, 4.76:1 */
-const VI  = '#0f172a'   /* primary ink      */
-const VI2 = '#64748b'   /* secondary ink    */
-const VB  = '#cbd5e1'   /* baseline / axis  */
-
-/* — Fixed margins (t/r/b/l) for all cartesian charts — */
-const VM = { t: 18, r: 20, b: 44, l: 56 }
-
-/* Axis font-size hook — 12px rendered at ~900px container, floored at 10px.
-   Ref goes on the existing outer card div; no new wrapper elements needed. */
-function useAxisFontSize(W: number) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [cw, setCw] = React.useState<number | null>(null)
-  React.useLayoutEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-    setCw(el.offsetWidth)
-    const obs = new ResizeObserver(([e]) => setCw(e.contentRect.width))
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  const w = cw ?? W
-  // max(minPx*W/w, targetPx*W/targetW) → max(6000/w, 8) for W=600, target=12px@900px
-  const afs = Math.max(10 * W / w, 12 * W / 900)
-  return { containerRef, afs }
-}
-
-/* ─── Helpers ──────────────────────────────────────────────────────────── */
-function niceTicks(dMin: number, dMax: number, n = 4): number[] {
-  if (dMax <= dMin) return [dMin]
-  const rawStep = (dMax - dMin) / n
-  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)))
-  const norm = rawStep / mag
-  const step = norm <= 1.5 ? mag : norm <= 3 ? 2 * mag : norm <= 7 ? 5 * mag : 10 * mag
-  const start = Math.floor(dMin / step) * step
-  const end   = Math.ceil(dMax / step) * step
-  const out: number[] = []
-  for (let v = start; v <= end + step * 0.01; v += step)
-    out.push(parseFloat(v.toPrecision(10)))
-  return out
-}
-
-function fv(n: number): string {
-  const a = Math.abs(n)
-  if (a >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B'
-  if (a >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M'
-  if (a >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K'
-  return n.toLocaleString()
-}
+const SERIES = Array.from({ length: 8 }, (_, i) => `--pance-color-dataviz-series-${i + 1}`)
+const CHART_SURFACE = '--pance-color-dataviz-surface'
+const VC = SERIES.map(cssVar)
+const STATUS: { role: Key; token: string; soft: string; Icon: IconType }[] = [
+  { role: 'dataviz.palette.good', token: '--pance-color-dataviz-status-good', soft: '--pance-color-intent-success-soft', Icon: IconCheckCircle },
+  { role: 'dataviz.palette.warning', token: '--pance-color-dataviz-status-warning', soft: '--pance-color-intent-warning-soft', Icon: IconAlert },
+  { role: 'dataviz.palette.critical', token: '--pance-color-dataviz-status-critical', soft: '--pance-color-intent-danger-soft', Icon: WarningOctagon },
+]
+const CHART_TOKENS = [CHART_SURFACE, ...SERIES, ...STATUS.map((x) => x.token)]
 
 /* ─── Charts: the docs site renders the library's accessible charts ───────────
    Series colours now come from `color.dataviz.series.*` tokens, so the per-series `color` that older
@@ -4975,7 +4881,7 @@ function VizDonut({ slices, title, sub, size }: { slices: DonutSlice[]; title: s
 }
 
 /* ─── VizSparkline (inline trend) ─────────────────────────────────────── */
-function VizSparkline({ data, color = VC[0] as string, width = 80, height = 28 }: {
+function VizSparkline({ data, color = VC[0], width = 80, height = 28 }: {
   data: number[]; color?: string; width?: number; height?: number
 }) {
   const uid = React.useId().replace(/:/g, 'x')
@@ -5003,7 +4909,7 @@ function VizSparkline({ data, color = VC[0] as string, width = 80, height = 28 }
 }
 
 /* ─── KPI stat tile ────────────────────────────────────────────────────── */
-function VizStatTile({ label, value, delta, deltaLabel, trend, trendColor = VC[0] as string, up = true }: {
+function VizStatTile({ label, value, delta, deltaLabel, trend, trendColor = VC[0], up = true }: {
   label: string; value: string; delta?: string; deltaLabel?: string;
   trend?: number[]; trendColor?: string; up?: boolean
 }) {
@@ -5033,7 +4939,9 @@ function VizStatTile({ label, value, delta, deltaLabel, trend, trendColor = VC[0
    ═══════════════════════════════════════════════════════════════════════ */
 export function DataVizPage() {
   const { t, lang } = useI18n()
-  const locale = lang === 'es' ? 'es-419' : 'en-US'
+  const chart = useTokenValues(CHART_TOKENS)
+  const ratioText = useMemo(() => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), [lang])
+  const locale = lang === 'es' ? 'es-CO' : 'en-US'
   /* ── Filter state ────────────────────────────────────────────────── */
   const [range, setRange] = useState<'7d' | '30d' | '90d' | '12m'>('12m')
 
@@ -5354,19 +5262,23 @@ export function DataVizPage() {
       <Section title={t('dataviz.palette.title')} hint={t('dataviz.palette.hint')}>
         <div className="space-y-4">
           <div className="grid gap-2 sm:grid-cols-4 lg:grid-cols-8">
-            {VC.map((c, i) => (
-              <div key={c} className="rounded-xl border border-line bg-surface p-3 text-center">
-                <div className="mx-auto mb-2 h-8 w-full rounded-lg" style={{ backgroundColor: c }} />
-                <p className="text-10 font-medium text-ink">{t('dataviz.palette.slot', { n: i + 1 })}</p>
-                <p className="font-mono text-9 text-ink-muted">{c}</p>
-              </div>
-            ))}
+            {SERIES.map((token, i) => {
+              const ratio = contrastRatio(chart[token], chart[CHART_SURFACE])
+              return (
+                <div key={token} className="rounded-xl border border-line bg-(--pance-color-dataviz-surface) p-3 text-center">
+                  <div className="mx-auto mb-2 h-8 w-full rounded-lg" style={{ backgroundColor: cssVar(token) }} />
+                  <p className="text-10 font-medium text-ink">{t('dataviz.palette.slot', { n: i + 1 })}</p>
+                  <p className="font-mono text-10 text-ink-muted">{chart[token]}</p>
+                  <p className="font-mono text-10 text-ink-muted">{ratio === null ? '' : `${ratioText.format(ratio)}:1`}</p>
+                </div>
+              )
+            })}
           </div>
           {/* Sequential ramp */}
           <div className="rounded-2xl border border-line bg-surface p-4">
             <p className="mb-3 text-sm font-semibold text-ink">{t('dataviz.palette.seqTitle')}</p>
             <div className="flex h-8 gap-0.5 overflow-hidden rounded-lg">
-              {['#cde2fb','#b7d3f6','#9ec5f4','#86b6ef','#6da7ec','#5598e7','#3987e5','#2a78d6','#256abf','#1c5cab','#184f95','#104281','#0d366b'].map((c, i) => (
+              {Object.values(tokens.color.viz.sequential).map((c, i) => (
                 <div key={i} className="flex-1 h-full" style={{ backgroundColor: c }} title={c} />
               ))}
             </div>
@@ -5376,29 +5288,22 @@ export function DataVizPage() {
           <div className="rounded-2xl border border-line bg-surface p-4">
             <p className="mb-3 text-sm font-semibold text-ink">{t('dataviz.palette.divTitle')}</p>
             <div className="flex h-8 gap-0.5 overflow-hidden rounded-lg">
-              {['#0891b2','#0e9aba','#14a4c3','#1aaecb','#7dc8d3','#e2e8f0','#e8a995','#dc8063','#da7251','#d7633c','#c2410c'].map((c, i) => (
+              {Object.values(tokens.color.viz.diverging).map((c, i) => (
                 <div key={i} className="flex-1 h-full" style={{ backgroundColor: c }} title={c} />
               ))}
             </div>
             <p className="mt-2 text-xs text-ink-muted">{t('dataviz.palette.divNote')}</p>
           </div>
           {/* Status palette */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              { role: t('dataviz.palette.good'),     c: '#0ca30c', bg: '#f0fdf0', text: 'text-success-fg' },
-              { role: t('dataviz.palette.warning'),  c: '#fab219', bg: '#fefce8', text: 'text-warning-fg'   },
-              { role: t('dataviz.palette.serious'),  c: '#ec835a', bg: '#fff7ed', text: 'text-orange-700'  },
-              { role: t('dataviz.palette.critical'), c: '#d03b3b', bg: '#fef2f2', text: 'text-danger-fg'    },
-            ].map(({ role, c, bg, text }) => (
+          <div className="grid gap-3 sm:grid-cols-3">
+            {STATUS.map(({ role, token, soft, Icon }) => (
               <div key={role} className="rounded-xl border border-line bg-surface p-3">
-                <div className="mb-2 h-6 w-full rounded-lg" style={{ backgroundColor: bg }}>
-                  <div className="flex h-full items-center gap-2 px-2">
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: c }} />
-                    <span className={`text-xs font-medium ${text}`}>{role}</span>
-                  </div>
+                <div className="mb-2 flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold" style={{ backgroundColor: cssVar(soft), color: cssVar(token) }}>
+                  <Icon size={16} weight="fill" aria-hidden />
+                  {t(role)}
                 </div>
-                <p className="font-mono text-9 text-ink-muted">{c}</p>
-                <p className="mt-0.5 text-9 text-ink-muted">{t('dataviz.palette.statusNote')}</p>
+                <p className="font-mono text-10 text-ink-muted">{chart[token]}</p>
+                <p className="mt-0.5 text-10 text-ink-muted">{t('dataviz.palette.statusNote')}</p>
               </div>
             ))}
           </div>
@@ -5418,7 +5323,7 @@ export function DataVizPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {Array.from({ length: 10 }, (_, i) => i).map(i => (
+              {Array.from({ length: 14 }, (_, i) => i).map(i => (
                 <tr key={i} className="hover:bg-ground">
                   <td className="px-4 py-3 text-ink-soft">{t(`dataviz.form.${i}.job` as Key)}</td>
                   <td className="px-4 py-3 font-medium text-ink">{t(`dataviz.form.${i}.form` as Key)}</td>
@@ -5517,7 +5422,7 @@ const AQ_SEV: Record<AQSev, { key: Key; color: string; bg: string; text: string 
   unaffected: { key: 'aq.sev.unaffected', color: '#94a3b8', bg: '#f1f5f9', text: '#475569' },
 }
 
-const aqLocale = (lang: string) => (lang === 'es' ? 'es-419' : 'en-US')
+const aqLocale = (lang: string) => (lang === 'es' ? 'es-CO' : 'en-US')
 
 /* ── Department data (positions: x = (77.5-lon)/10.5*300, y = (12.5-lat)/16.7*420) ─ */
 const AQ_DEPTS: AQDept[] = [

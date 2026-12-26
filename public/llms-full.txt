@@ -3311,6 +3311,7 @@ Source: [`src/components/selection.tsx`](https://github.com/lermajonathan/pance-
 #### When to use
 
 - 2 to 4 short options that change how content is shown: Day / Week / Month.
+- `iconOnly` in a tight toolbar, when every option has an `Icon` people already know.
 
 #### When not to use
 
@@ -3325,11 +3326,13 @@ Source: [`src/components/selection.tsx`](https://github.com/lermajonathan/pance-
 | `value` | `T` | **required** |  |
 | `onChange` | `(v: T) => void` | **required** |  |
 | `size` | `"sm" \| "md" \| "lg"` | `'md'` |  |
+| `iconOnly` | `boolean` | `false` | Shows only the icons, for tight toolbars. Every option needs an `Icon`; its `label` stays as the accessible name and the browser tooltip. |
 | `label` | `string` |  | Accessible name for the group, e.g. "View". |
 
 #### Accessibility
 
 - `role="radiogroup"`, one Tab stop, arrows select. Give it a `label`.
+- With `iconOnly`, each option keeps its `label` as its accessible name and as the browser tooltip.
 
 #### Related
 
@@ -4094,6 +4097,7 @@ Source: [`src/components/theme.tsx`](https://github.com/lermajonathan/pance-ds/b
 
 - Settings or header.
 - Add `showContrast` where people choose how the app looks, so they can turn high contrast on or off whatever their system says.
+- Add `iconOnly` in a header with little room: sun, moon and screen, each with its name for screen readers and on hover.
 
 #### When not to use
 
@@ -4105,6 +4109,7 @@ Source: [`src/components/theme.tsx`](https://github.com/lermajonathan/pance-ds/b
 |---|---|---|---|
 | `size` | `"sm" \| "md" \| "lg"` | `'sm'` |  |
 | `showContrast` | `boolean` | `false` |  |
+| `iconOnly` | `boolean` | `false` |  |
 | `className` | `string` | `''` |  |
 
 #### Accessibility
@@ -4390,6 +4395,7 @@ Source: [`src/components/overlays.tsx`](https://github.com/lermajonathan/pance-d
 #### Accessibility
 
 - `role="tooltip"` and `aria-describedby` on the child. Appears on focus, stays while hovered, Escape dismisses (WCAG 1.4.13).
+- Around the button of a `Popover` or `DropdownMenu`, it stays hidden while that is open.
 
 #### Related
 

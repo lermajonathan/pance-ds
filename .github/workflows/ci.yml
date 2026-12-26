@@ -37,6 +37,8 @@ jobs:
         run: pnpm test:llms
       - name: Figures in sync (README, packages, Figma notes, docs site)
         run: pnpm test:figures
+      - name: Docs site in step with the library (search, live colours, View menu, texts)
+        run: pnpm test:docssite
       - run: pnpm build
       - name: Build and smoke-test the npm packages
         run: pnpm build:packages && pnpm test:packages

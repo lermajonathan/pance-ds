@@ -45,6 +45,7 @@
     "test:edges": "node tests/high-contrast-edges.mjs",
     "test:structure": "node tests/page-structure.mjs",
     "test:modes": "node tests/token-modes.mjs",
+    "test:docssite": "node tests/docs-site.mjs",
     "test:figures": "node tests/figures.mjs"
   },
   "dependencies": {

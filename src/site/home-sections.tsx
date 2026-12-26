@@ -189,9 +189,9 @@ const TONES: Record<string, Tone> = {
 type Kind = 'line' | 'bars' | 'donut' | 'graph'
 const COVERAGE: { group: Key; tone: keyof typeof TONES; kind: Kind; items: Key[] }[] = [
   { group: 'home.viz.trends', tone: 'brand', kind: 'line', items: ['home.viz.trends.1', 'home.viz.trends.2', 'home.viz.trends.3', 'home.viz.trends.4'] },
-  { group: 'home.viz.compare', tone: 'violet', kind: 'bars', items: ['home.viz.compare.1', 'home.viz.compare.2', 'home.viz.compare.3', 'home.viz.compare.4'] },
-  { group: 'home.viz.parts', tone: 'emerald', kind: 'donut', items: ['home.viz.parts.1', 'home.viz.parts.2', 'home.viz.parts.3', 'home.viz.parts.4'] },
-  { group: 'home.viz.links', tone: 'amber', kind: 'graph', items: ['home.viz.links.1', 'home.viz.links.2', 'home.viz.links.3', 'home.viz.links.4'] },
+  { group: 'home.viz.compare', tone: 'violet', kind: 'bars', items: ['home.viz.compare.1', 'home.viz.compare.2', 'home.viz.compare.3', 'home.viz.compare.4', 'home.viz.compare.5'] },
+  { group: 'home.viz.parts', tone: 'emerald', kind: 'donut', items: ['home.viz.parts.1', 'home.viz.parts.2', 'home.viz.parts.3', 'home.viz.parts.4', 'home.viz.parts.5', 'home.viz.parts.6'] },
+  { group: 'home.viz.links', tone: 'amber', kind: 'graph', items: ['home.viz.links.1', 'home.viz.links.2', 'home.viz.links.3', 'home.viz.links.4', 'home.viz.links.5'] },
 ]
 
 /* Small live chart previews — the content replaces the icon. */

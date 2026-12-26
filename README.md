@@ -36,8 +36,8 @@ pnpm build        # builds tokens, then the site into dist/
 pnpm typecheck
 pnpm preview --port 4173 &   # then, in another shell:
 pnpm test:keyboard           # WAI-ARIA keyboard behaviour
-pnpm test:axe                # axe-core, 37 pages × 2 viewports
-pnpm build:packages          # build @pance/tokens and @pance/react
+pnpm test:axe                # axe-core, 38 pages × 2 viewports
+pnpm build:packages          # build @pance/tokens, @pance/react and @pance/mcp
 pnpm test:packages           # install both in a fresh project and smoke-test them
 ```
 
@@ -85,16 +85,17 @@ tokens/components.json   Decisions per component: button size × severity × var
 | **Spacing** | 8pt base unit: 4 · 8 · 16 · 24 · 32 · 48 · 64 · 80 |
 | **Radius** | 6 (sm) · 12 (md / controls) · 16 (lg / containers) · full |
 | **Elevation** | 6 levels: flat · raised · card · popover · modal · brand glow |
-| **Icons** | Phosphor, `regular` weight at 16–24px, referenced by intent (`IconDanger`, not `Warning`) |
+| **Icons** | Phosphor, `regular` weight at 16–24px, referenced by intent (`IconAlert`, not `Warning`) |
 
 ## Install
 
-Pance ships as two npm packages, built from this repo:
+Pance ships as three npm packages, built from this repo:
 
 | Package | What it is |
 |---|---|
 | [`@pance/react`](packages/react) | The components and icons, with a precompiled stylesheet (or a Tailwind v4 entry). React 19 |
 | [`@pance/tokens`](packages/tokens) | The tokens alone: CSS variables, Tailwind theme, typed JS object, JSON |
+| [`@pance/mcp`](packages/mcp) | A read-only MCP server, so coding agents look up the real components, props, tokens and decisions. See [docs/agents.md](docs/agents.md) |
 
 ```bash
 npm install @pance/react
@@ -127,7 +128,8 @@ Every component shares one model: **severity** (what it means) is independent fr
 │   └── build-packages.mjs   ← builds packages/*/dist for npm
 ├── packages/
 │   ├── tokens/              ← @pance/tokens (package.json + README; dist is built)
-│   └── react/               ← @pance/react
+│   ├── react/               ← @pance/react
+│   └── mcp/                 ← @pance/mcp
 ├── src/
 │   ├── components/          ← the library (button, badge, avatar, forms, selection,
 │   │                          feedback, navigation, overlays, layout, shared)
@@ -143,6 +145,8 @@ Every component shares one model: **severity** (what it means) is independent fr
     ├── components.md        ← shared model, keyboard contract, strings
     ├── components/          ← one generated page per component (pnpm docs)
     ├── decisions/           ← design decision records (DDR-DS), append-only
+    ├── agents.md            ← llms.txt, the MCP server and the agent skill
+    ├── figma.md             ← what the Figma library holds and how it stays in sync
     ├── deprecation.md       ← what is public API and how it is removed
     └── audit.md             ← inconsistencies found during extraction + roadmap
 ```
@@ -162,7 +166,7 @@ Target: **WCAG 2.2 AA**.
 - **Contrast:** semantic text tokens reach 4.5:1 on the backgrounds they're meant for (each ratio is in the token description); solid fills with white text use step 700; control fills and the focus ring reach 3:1.
 - **Keyboard and ARIA:** interactive components follow the WAI-ARIA Authoring Practices (dialog, menu button, combobox, tabs, radio group, tooltip, disclosure). See the [keyboard contract](docs/components.md#keyboard-and-screen-reader-contract).
 - **Forms:** `Field` connects its label, hint, error and required state to the control automatically.
-- **Evidence:** `pnpm test:keyboard` (69 behaviour checks) and `pnpm test:axe` (axe-core on 37 pages at desktop and mobile) run in CI. axe went from 975 violations to 36; the remaining 36 are disabled-state text, which WCAG exempts, and colour swatch labels. Details in [docs/audit.md](docs/audit.md).
+- **Evidence:** `pnpm test:keyboard` (70 behaviour checks) and `pnpm test:axe` (axe-core on 38 pages at desktop and mobile) run in CI. axe went from 975 violations to 36; the remaining 36 are disabled-state text, which WCAG exempts, and colour swatch labels. Details in [docs/audit.md](docs/audit.md).
 
 Automated checks don't replace testing with a screen reader; NVDA and VoiceOver passes are on the roadmap.
 

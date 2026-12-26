@@ -2,7 +2,7 @@ import { define } from './define'
 
 export const layout = define(
   {
-    'layout.lead': 'A 12-column grid, a named set of breakpoints, and a handful of container widths give every screen a shared spatial grammar.',
+    'layout.lead': 'A 12-column grid, a named set of breakpoints and a handful of container widths give every screen a shared spatial grammar. PageLayout and PageHeader put a whole page together, and Stack spaces what goes inside.',
     'layout.bp.title': 'Breakpoints',
     'layout.bp.cols': '{n} cols',
     'layout.bp.xs': 'Single-column, stacked layout. Mobile first.',
@@ -83,11 +83,12 @@ export const layout = define(
     'layout.pieces.item3': 'No skipped heading levels',
     'layout.pieces.info': 'Note',
     'layout.pieces.infoText': 'This icon has a label, so screen readers read it as an image named Note.',
+    'layout.pieces.page': 'PageLayout sets the regions of a page (header, main, side pane and footer) and PageHeader its breadcrumbs, title and actions. See both at work in the page templates:',
     'layout.gap.hint': 'gap · padding · margin',
     'layout.gap.label': 'Gap scale (grid + flex)',
   },
   {
-    'layout.lead': 'Una cuadrícula de 12 columnas, un conjunto de breakpoints con nombre y unos pocos anchos de contenedor dan a cada pantalla una gramática espacial compartida.',
+    'layout.lead': 'Una cuadrícula de 12 columnas, un conjunto de breakpoints con nombre y unos pocos anchos de contenedor dan a cada pantalla una gramática espacial compartida. PageLayout y PageHeader arman la página completa, y Stack separa lo que va adentro.',
     'layout.bp.title': 'Breakpoints',
     'layout.bp.cols': '{n} cols',
     'layout.bp.xs': 'Layout de una columna, apilado. Mobile first.',
@@ -168,6 +169,7 @@ export const layout = define(
     'layout.pieces.item3': 'Ningún nivel de título saltado',
     'layout.pieces.info': 'Nota',
     'layout.pieces.infoText': 'Este ícono tiene nombre, así que los lectores de pantalla lo leen como una imagen llamada Nota.',
+    'layout.pieces.page': 'PageLayout pone las regiones de una página (encabezado, contenido, panel lateral y pie) y PageHeader sus migas, su título y sus acciones. Los dos se ven trabajando en las plantillas:',
     'layout.gap.hint': 'gap · padding · margin',
     'layout.gap.label': 'Escala de gap (grid + flex)',
   },

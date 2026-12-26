@@ -2,7 +2,7 @@ import { define } from './define'
 
 export const forms = define(
   {
-    'forms.lead': 'Every control shares a 40px touch target, aquatic focus ring, and the full severity model — default, focus, error, success, disabled, and read-only states all documented with real-world specimens.',
+    'forms.lead': 'Every control shares the same heights (32, 40 and 48px, which density makes tighter or roomier), the same focus ring and the full severity model: default, focus, error, success, disabled and read-only states, all documented with real-world specimens.',
     'forms.sizes.title': 'Input sizes',
     'forms.sizes.sm': 'Small (32px)',
     'forms.sizes.md': 'Medium (40px) — default',
@@ -127,6 +127,7 @@ export const forms = define(
     'forms.slider.replicasValue': '{n} replicas',
     'forms.slider.danger': 'Retention overrun — danger zone',
     'forms.slider.static': 'Disabled, at 94%.',
+    'forms.slider.deprecated': 'Slider replaces RangeSlider, which is deprecated and keeps working. Each component page in the repository says how to move.',
     'forms.upload.title': 'File upload',
     'forms.upload.hint': 'drag-and-drop · click-to-browse · file list',
     'forms.upload.schema': 'Schema definition',
@@ -230,7 +231,7 @@ export const forms = define(
     'forms.invite.send': 'Send invite',
   },
   {
-    'forms.lead': 'Todos los controles comparten un área táctil de 40px, el anillo de foco aquatic y el modelo completo de severidad — los estados predeterminado, foco, error, éxito, deshabilitado y solo lectura están documentados con ejemplos reales.',
+    'forms.lead': 'Todos los controles comparten las mismas alturas (32, 40 y 48 px, que la densidad hace más compactas o más cómodas), el mismo anillo de foco y el modelo completo de severidad: los estados predeterminado, foco, error, éxito, deshabilitado y solo lectura están documentados con ejemplos reales.',
     'forms.sizes.title': 'Tamaños de campo',
     'forms.sizes.sm': 'Pequeño (32px)',
     'forms.sizes.md': 'Mediano (40px) — predeterminado',
@@ -355,6 +356,7 @@ export const forms = define(
     'forms.slider.replicasValue': '{n} réplicas',
     'forms.slider.danger': 'Retención excedida — zona de peligro',
     'forms.slider.static': 'Desactivado, al 94%.',
+    'forms.slider.deprecated': 'Slider reemplaza a RangeSlider, que está obsoleto y sigue funcionando. La guía del componente explica cómo hacer el cambio.',
     'forms.upload.title': 'Carga de archivos',
     'forms.upload.hint': 'arrastrar y soltar · clic para explorar · lista de archivos',
     'forms.upload.schema': 'Definición de esquema',

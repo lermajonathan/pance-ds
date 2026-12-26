@@ -4,6 +4,24 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- **`iconOnly` on `SegmentedControl` and `ThemeToggle`**: shows only the icons, for a header or a tight toolbar. Each option keeps its label as its accessible name and as the browser tooltip.
+- **Docs: Accessibility page**: a new page under Foundations (EN/ES) with the visible focus ring and its contrast in the four modes, `SkipLink`, `VisuallyHidden`, `useAnnounce`, `CloseButton` and forced colours, each with a live sample.
+- **Docs: one View menu**: density, brand, more contrast and text direction are laid out in one menu in the header, at every width. On narrow screens the menu also holds theme and language, and the bar gains search.
+- **`pnpm test:docssite`**: fails when a page section is missing from the search, when the Color page or the chart palette repeat a colour by hand, or when the template preview ignores a choice of the View menu.
+
+### Changed
+- **Docs: Color and Data visualization read the tokens**: roles, surfaces, contrast ratios, chart series and status colours show the values of the current theme, contrast and brand. The Color page gains the indigo ramp and the Secondary role, and the chart form guide the funnel, radar, Sankey and stage bars.
+- **Docs: Contrast page** shows the ratios of the brand you have chosen.
+- **Docs: home** names the three npm packages, high contrast, the newest charts and the templates, and links the MCP server and the decision records.
+- **Docs: search** finds every section of every page.
+- `docs/figma.md` and `docs/figma-community.md` describe the 1.7.0 library, and `pnpm test:figures` checks their counts.
+
+### Fixed
+- **`Tooltip`** stays hidden while the menu or popover opened by its button is showing, instead of sitting on top of it.
+- **Docs: header** no longer runs off the screen at 1280 and 1024 px, and each page has one `h1`.
+- **Docs: template preview** follows density, brand and text direction without a reload.
+
 ## [1.7.0] - 2026-12-26
 
 The mature release that follows the State of Design Systems 2026 audit: visible accessibility, base components, charts, page templates and token modes for density and brand, all from one source in code, docs and Figma. Nothing is removed and no API changes in a way that breaks; `RangeSlider` is deprecated and keeps working.

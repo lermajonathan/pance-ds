@@ -173,9 +173,9 @@ export function createContrast(files: TokenFiles, brand?: string) {
   return { tokens, modeValue, resolve, parse, over, lum, ratioOf, ratio, pairs }
 }
 
-/** Every pair with its ratio and minimum in each mode, for the docs page. */
-export function contrastRows(files: TokenFiles): ContrastRow[] {
-  const c = createContrast(files)
+/** Every pair with its ratio and minimum in each mode, for the docs page, in the brand it is showing. */
+export function contrastRows(files: TokenFiles, brand?: string): ContrastRow[] {
+  const c = createContrast(files, brand)
   return c.pairs.map((p) => {
     const modes = {} as ContrastRow['modes']
     for (const mode of CONTRAST_MODES) {

@@ -21,7 +21,7 @@ sh(`npm install --silent --no-audit --no-fund ${tarballs.join(' ')} react@19 rea
 fs.writeFileSync(path.join(tmp, 'render.mjs'), `
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce, FunnelChart, RadarChart, SankeyChart, StageBarChart, Stack, Heading, List, ListItem, Icon, IconInfo, PageHeader, PageLayout } from '@pance/react'
+import { Button, Badge, Field, Input, Modal, Tabs, PanceProvider, IconPlus, MetricCard, Delta, Sparkline, DataTable, Pagination, LineChart, BarChart, DonutChart, DatePicker, Calendar, RangeCalendar, ScatterChart, Meter, NotificationCenter, ConfirmDialog, Spinner, EmptyState, Link, ThemeToggle, ThemeProvider, themeInitScript, SkipLink, VisuallyHidden, CommandPalette, TreeView, ContextMenu, Slider, RangeSlider, SearchField, CloseButton, Fieldset, Label, useAnnounce, announce, FunnelChart, RadarChart, SankeyChart, StageBarChart, Stack, Heading, List, ListItem, Icon, IconInfo, PageHeader, PageLayout, Tooltip } from '@pance/react'
 const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
   h(Field, { label: 'Name', hint: 'Help', required: true }, h(Input, { placeholder: 'x' })),
   h(Button, { severity: 'primary', Icon: IconPlus }, 'Create'),
@@ -84,6 +84,8 @@ const html = renderToString(h(PanceProvider, { labels: { close: 'Cerrar' } },
 ))
 console.log(html)
 console.log('INIT:' + themeInitScript())
+console.log('ICONS:' + renderToString(h(ThemeProvider, null, h(ThemeToggle, { iconOnly: true }))))
+console.log('TIPS:' + renderToString(h(Tooltip, { label: 'View', 'aria-expanded': true }, h(Button, null, 'View'))) + '|' + renderToString(h(Tooltip, { label: 'View', 'aria-expanded': false }, h(Button, null, 'View'))))
 console.log('EXPORTS:' + typeof useAnnounce + ',' + typeof announce)
 `)
 const html = sh('node render.mjs')
@@ -101,6 +103,10 @@ check('EmptyState renders a heading', html.includes('<h3') && html.includes('Not
 check('external Link is safe and announced', html.includes('rel="noopener noreferrer"') && html.includes('opens in a new tab'))
 check('ThemeToggle renders a radio group', html.includes('aria-label="Theme"') && html.includes('Dark') && html.includes('System'))
 check('ThemeToggle offers more contrast as a switch named by its visible text', /<span id="([^"]+)"[^>]*>More contrast<\/span>[\s\S]*?role="switch"[^>]*aria-labelledby="\1"/.test(html) || /role="switch"[^>]*aria-labelledby="([^"]+)"[\s\S]*?<span id="\1"[^>]*>More contrast<\/span>/.test(html))
+const icons = html.match(/^ICONS:(.*)$/m)?.[1] ?? ''
+check('ThemeToggle iconOnly shows no text and names every option', ['Light', 'Dark', 'System'].every((n) => new RegExp(`role="radio"[^>]*aria-label="${n}"[^>]*title="${n}"`).test(icons)) && icons.replace(/<[^>]+>/g, '').trim() === '')
+const [tipOpen, tipClosed] = (html.match(/^TIPS:(.*)$/m)?.[1] ?? '|').split('|')
+check('Tooltip stays hidden while the menu or popover it opens is showing', !tipOpen.includes('group-hover/tt:opacity-100') && tipClosed.includes('group-hover/tt:opacity-100'))
 check('themeInitScript also restores the contrast choice before the first paint', /INIT:.*pance-contrast/.test(html) && /INIT:.*data-contrast/.test(html))
 check('themeInitScript also restores density and brand before the first paint', /INIT:.*pance-density/.test(html) && /INIT:.*data-density/.test(html) && /INIT:.*pance-brand/.test(html) && /INIT:.*data-brand/.test(html))
 check('themeInitScript is exported', /themeInitScript/.test(fs.readFileSync(path.join(tmp, 'node_modules/@pance/react/dist/index.js'), 'utf8')))

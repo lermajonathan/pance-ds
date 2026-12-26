@@ -139,8 +139,9 @@ export function ThemeProvider({
 export const useTheme = () => useContext(ThemeContext)
 
 /** Light / Dark / System as a radio group (arrows move and select). Needs a ThemeProvider above it.
- *  `showContrast` adds a More contrast switch: until it is used, contrast follows the system. */
-export function ThemeToggle({ size = 'sm', showContrast = false, className = '' }: { size?: 'sm' | 'md' | 'lg'; showContrast?: boolean; className?: string }) {
+ *  `showContrast` adds a More contrast switch: until it is used, contrast follows the system.
+ *  `iconOnly` leaves only the icons, for a header with little room; each keeps its name. */
+export function ThemeToggle({ size = 'sm', showContrast = false, iconOnly = false, className = '' }: { size?: 'sm' | 'md' | 'lg'; showContrast?: boolean; iconOnly?: boolean; className?: string }) {
   const tt = useLabels()
   const { mode, setMode, moreContrast, setContrast } = useTheme()
   const contrastId = useId()
@@ -150,6 +151,7 @@ export function ThemeToggle({ size = 'sm', showContrast = false, className = '' 
         <SegmentedControl<ThemeMode>
           label={tt.theme}
           size={size}
+          iconOnly={iconOnly}
           value={mode}
           onChange={setMode}
           options={[

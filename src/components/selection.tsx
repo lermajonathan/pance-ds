@@ -341,11 +341,14 @@ export function SegmentedControl<T extends string>({
   onChange,
   size = 'md',
   label,
+  iconOnly = false,
 }: {
   options: { value: T; label: string; Icon?: IconType }[]
   value: T
   onChange: (v: T) => void
   size?: 'sm' | 'md' | 'lg'
+  /** Shows only the icons, for tight toolbars. Every option needs an `Icon`; its `label` stays as the accessible name and the browser tooltip. */
+  iconOnly?: boolean
   /** Accessible name for the group, e.g. "View". */
   label?: string
 }) {
@@ -356,6 +359,7 @@ export function SegmentedControl<T extends string>({
     <div role="radiogroup" aria-label={label} className="inline-flex rounded-xl border border-line bg-canvas p-1">
       {options.map((opt, i) => {
         const active = opt.value === value
+        const bare = iconOnly && !!opt.Icon
         return (
           <button
             key={opt.value}
@@ -363,6 +367,8 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
+            aria-label={bare ? opt.label : undefined}
+            title={bare ? opt.label : undefined}
             data-pance-segment=""
             tabIndex={active ? 0 : -1}
             onKeyDown={(e) => {
@@ -379,8 +385,8 @@ export function SegmentedControl<T extends string>({
                 : 'text-ink-muted hover:text-ink-soft'
             }`}
           >
-            {opt.Icon && <opt.Icon size={iconSz} weight={active ? 'fill' : 'regular'} aria-hidden="true" />}
-            {opt.label}
+            {opt.Icon && <opt.Icon size={bare ? iconSz + 2 : iconSz} weight={active ? 'fill' : 'regular'} aria-hidden="true" />}
+            {!bare && opt.label}
           </button>
         )
       })}

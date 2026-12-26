@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
-import { SlidersHorizontal } from '@phosphor-icons/react'
-import { Badge, Button, Card, DataTable, Field, IconButton, Input, Popover, SegmentedControl, Tooltip, useTheme, type BrandTheme, type Column, type Density, type Severity } from '../components'
+import { Badge, Button, Card, DataTable, Field, Input, SegmentedControl, useTheme, type BrandTheme, type Column, type Density, type Severity } from '../components'
 import { IconPlus, IconSearch } from '../icons'
 import { useI18n, type Key } from '../i18n'
 import { Page } from './showcase'
@@ -77,24 +76,6 @@ function Controls() {
         />
       </div>
     </div>
-  )
-}
-
-/** Header control: density and brand for the whole docs site, under a View button next to the theme switch. */
-export function ViewMenu() {
-  const { t } = useI18n()
-  return (
-    <Popover
-      align="end"
-      title={t('modes.view')}
-      trigger={
-        <Tooltip label={t('modes.view')} placement="bottom">
-          <IconButton Icon={SlidersHorizontal} label={t('modes.view')} />
-        </Tooltip>
-      }
-    >
-      <Controls />
-    </Popover>
   )
 }
 
