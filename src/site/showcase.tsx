@@ -5923,7 +5923,7 @@ export function AfterQuakePage() {
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`shrink-0 whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${
                 activeTab === tab.id
-                  ? 'border-brand-500 text-primary-fg'
+                  ? 'border-primary-fg text-primary-fg'
                   : 'border-transparent text-ink-soft hover:text-ink'
               }`}>
               {tab.label}
@@ -6047,7 +6047,7 @@ export function AfterQuakePage() {
               <div className="flex max-w-full overflow-x-auto rounded-lg border border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {(['all','critical','severe','moderate','minor','unaffected'] as const).map(s => (
                   <button key={s} onClick={() => setSevFilter(s)}
-                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${sevFilter === s ? 'bg-brand-500 text-white' : 'text-ink-soft hover:bg-ground'}`}>
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${sevFilter === s ? 'bg-primary-solid text-primary-on-solid' : 'text-ink-soft hover:bg-ground'}`}>
                     {s === 'all' ? t('aq.all') : t(AQ_SEV[s].key)}
                   </button>
                 ))}

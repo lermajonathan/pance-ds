@@ -138,6 +138,27 @@ await test('DropdownMenu: ArrowDown opens on first item, arrows move, Escape ret
   assert(await trigger.evaluate((el) => el === document.activeElement || el.contains(document.activeElement)), 'focus not back on trigger')
 })
 
+await test('DropdownMenu: a pointer resting where the menu opens does not take focus from the keyboard; moving it does', async () => {
+  const trigger = page.locator('main [aria-haspopup="menu"]').first()
+  await trigger.focus()
+  await page.keyboard.press('ArrowDown')
+  const menu = page.locator('[role="menu"]').first()
+  await menu.waitFor()
+  const first = (await active()).text
+  const box = await menu.getByRole('menuitem').last().boundingBox()
+  const at = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.keyboard.press('Escape')
+  await page.mouse.move(...at)
+  await page.keyboard.press('ArrowDown')
+  await menu.waitFor()
+  await page.waitForTimeout(400)
+  assert((await active()).text === first, `the pointer moved focus to "${(await active()).text}"`)
+  await page.mouse.move(at[0] + 4, at[1])
+  assert((await settled((x) => x.text !== first)).text !== first, 'moving the pointer over an action did not make it active')
+  await page.keyboard.press('Escape')
+  await page.mouse.move(0, 0)
+})
+
 await test('Tooltip: shows on keyboard focus and is referenced by aria-describedby', async () => {
   // The page's own example: the header holds tooltips too, some of them in the bar for narrow screens, hidden here.
   const el = page.locator('main .group\\/tt > [aria-describedby]').first()

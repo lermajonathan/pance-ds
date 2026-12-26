@@ -2,8 +2,9 @@
    - useDialogFocus: WAI-ARIA dialog behaviour (initial focus, Tab trap, Escape, focus return, scroll lock)
    - listKeyNav: arrow / Home / End navigation for listbox, menu, tablist and radiogroup patterns
    - mergeTriggerProps: adds ARIA + handlers to a caller-supplied trigger element
+   - pointerMoved: tells a real pointer move from a list that opened under a resting pointer
    - useKeepInView: keeps a floating panel inside the viewport and any clipping ancestor */
-import { cloneElement, isValidElement, useEffect, useLayoutEffect, useState, type ReactNode, type RefObject } from 'react'
+import { cloneElement, isValidElement, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode, type RefObject } from 'react'
 
 /** Grows a small control's pointer target to at least 24 × 24 px (WCAG 2.5.8)
  *  with an invisible centred ::before, so the visual size stays the same. */
@@ -14,6 +15,10 @@ const FOCUSABLE =
 
 export const focusableIn = (root: HTMLElement | null) =>
   root ? Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => !el.hasAttribute('inert') && el.offsetParent !== null) : []
+
+/** True when the person moved the pointer. A list that opens or scrolls under a resting pointer also fires
+ *  mouse events; acting on those would take the active option away from the keyboard. */
+export const pointerMoved = (e: MouseEvent) => e.movementX !== 0 || e.movementY !== 0
 
 /** Modal dialog focus management. Call with the dialog panel ref while `open` is true. */
 export function useDialogFocus(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void) {

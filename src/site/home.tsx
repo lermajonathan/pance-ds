@@ -181,7 +181,7 @@ export function HomePage() {
             </div>
             <button
               onClick={() => navigate('dashboard')}
-              className="flex items-center gap-1.5 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-soft shadow-sm transition-colors hover:border-brand-300 hover:text-brand-700"
+              className="flex items-center gap-1.5 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-soft shadow-sm transition-colors hover:border-primary-border-strong hover:text-primary-fg"
             >
               {t('home.context.full')} <IconArrowRight size={14} />
             </button>

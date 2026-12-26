@@ -5,7 +5,7 @@ import { IconAlert, IconCheck, IconCheckCircle, IconChevronDown, IconEdit, IconE
 import { focus, warnDeprecated } from './shared'
 import { CloseButton } from './close-button'
 import { useAnnounce } from './announce'
-import { flipArrow, hitArea, isRtl, listKeyNav } from './a11y'
+import { flipArrow, hitArea, isRtl, listKeyNav, pointerMoved } from './a11y'
 import { clampNumber, formatNumber, isPartialNumber, parseNumber, stepNumber, type NumberFormatOptions } from './number-field-logic'
 import { normalizeMarks, percentOf, snapValue, type SliderMark } from './slider-logic'
 import { clampTime, formatTime, isPartialTime, parseTime, segmentAt, stepTime, toMinutes, type TimeSegment } from './time-field-logic'
@@ -1118,7 +1118,7 @@ export function Combobox({
                 role="option"
                 aria-selected={o.value === value}
                 onMouseDown={(e) => { e.preventDefault(); choose(o.value) }}
-                onMouseEnter={() => setActive(i)}
+                onMouseMove={(e) => pointerMoved(e) && i !== active && setActive(i)}
                 className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${o.value === value ? 'bg-primary-soft text-primary-fg' : 'text-ink-soft'} ${i === active ? 'ring-2 ring-inset ring-line-focus' : ''} ${o.value !== value ? 'hover:bg-ground' : ''}`}
               >
                 <span>{o.label}</span>
@@ -1230,7 +1230,7 @@ export function Select({
               role="option"
               aria-selected={o === value}
               onMouseDown={(e) => { e.preventDefault(); choose(i) }}
-              onMouseEnter={() => setActive(i)}
+              onMouseMove={(e) => pointerMoved(e) && i !== active && setActive(i)}
               className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${o === value ? 'bg-primary-soft text-primary-fg' : 'text-ink-soft'} ${i === active ? 'ring-2 ring-inset ring-line-focus' : ''} ${o !== value ? 'hover:bg-ground' : ''}`}
             >
               {o}
@@ -1339,7 +1339,7 @@ export function TagInput({
               role="option"
               aria-selected={i === active}
               onMouseDown={(e) => { e.preventDefault(); add(s) }}
-              onMouseEnter={() => setActive(i)}
+              onMouseMove={(e) => pointerMoved(e) && i !== active && setActive(i)}
               className={`flex w-full cursor-pointer items-center rounded-lg px-3 py-2 text-sm ${i === active ? 'bg-ground text-ink ring-1 ring-line-focus' : 'text-ink-soft'}`}
             >
               {s}

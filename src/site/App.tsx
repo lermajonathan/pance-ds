@@ -321,11 +321,11 @@ function Shell() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`GitHub ${t('home.links.newTab')}`}
-                className="grid h-10 w-10 place-items-center rounded-xl text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                className="grid h-10 w-10 place-items-center rounded-xl text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
               >
                 <GithubLogo size={20} />
               </a>
-              <a href={LINKS.changelog} target="_blank" rel="noopener noreferrer" className="hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 xl:inline">
+              <a href={LINKS.changelog} target="_blank" rel="noopener noreferrer" className="hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus xl:inline">
                 <Badge severity="primary">v{VERSION}</Badge>
               </a>
             </div>
