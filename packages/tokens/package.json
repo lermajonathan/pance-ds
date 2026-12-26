@@ -1,6 +1,6 @@
 {
   "name": "@pance/tokens",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "license": "MIT",
   "author": "Jonathan Lerma",
   "homepage": "https://pance-ds.jonathanlerma.com",
@@ -10,7 +10,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "Pance design tokens: 855 W3C DTCG tokens (primitives → semantic → components) as CSS variables, a Tailwind v4 theme, a typed JS object and JSON. Light and dark.",
+  "description": "Pance design tokens: 995 W3C DTCG tokens (primitives → semantic → components) as CSS variables, a Tailwind v4 theme, a typed JS object and JSON. Light, dark and high contrast, with density and brand modes.",
   "keywords": [
     "design-tokens",
     "design-system",
