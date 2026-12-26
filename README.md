@@ -12,15 +12,15 @@ A production-ready design system for products where complex data and human impac
 **Why Pance:** one source of truth (W3C design tokens) drives the React library, the documentation site and the Figma file, so design and code cannot drift apart. Every component is keyboard-operable, checked against WCAG 2.2 AA, and ships with an English and Spanish documentation site.
 
 **Live documentation:** [pance-ds.jonathanlerma.com](https://pance-ds.jonathanlerma.com/en) · English / Español  
-**Figma library:** [Pance DS on Figma Community](https://www.figma.com/community/file/1694091498392766646) (free: duplicate it into your drafts): 878 variables, 88 component sets (1,027 variants) and 70 icons (a selection from Phosphor's 1,000+), mirrored from this repo ([details](docs/figma.md))
+**Figma library:** [Pance DS on Figma Community](https://www.figma.com/community/file/1694091498392766646) (free: duplicate it into your drafts): 936 variables, 70 component sets (1,087 variants) and 71 icons (a selection from Phosphor's 1,000+), mirrored from this repo ([details](docs/figma.md))
 
 This repository contains:
 
 | | What | Where |
 |---|---|---|
-| 🎨 | **Design tokens**: 955 tokens in three tiers (primitives → semantic → components), W3C DTCG format | [`tokens/`](tokens) |
-| 🧩 | **React components**: 71 components, built with Tailwind CSS v4 | [`src/components/`](src/components) |
-| 🔣 | **Iconography**: 70 semantic aliases over [Phosphor Icons](https://phosphoricons.com) (1,000+ icons; any of them works with Pance) | [`src/icons.tsx`](src/icons.tsx) |
+| 🎨 | **Design tokens**: 995 tokens in three tiers (primitives → semantic → components), W3C DTCG format, with light, dark, high-contrast, density and brand modes | [`tokens/`](tokens) |
+| 🧩 | **React components**: 94 components, built with Tailwind CSS v4 | [`src/components/`](src/components) |
+| 🔣 | **Iconography**: 71 semantic aliases over [Phosphor Icons](https://phosphoricons.com) (1,000+ icons; any of them works with Pance) | [`src/icons.tsx`](src/icons.tsx) |
 | 📖 | **Documentation site**: the bilingual explorer published at the URL above | [`src/site/`](src/site) |
 | 📚 | **Reference docs**: token reference, one page per component, decision records, audit notes | [`docs/`](docs) · [components](docs/components/README.md) |
 
@@ -36,27 +36,28 @@ pnpm build        # builds tokens, then the site into dist/
 pnpm typecheck
 pnpm preview --port 4173 &   # then, in another shell:
 pnpm test:keyboard           # WAI-ARIA keyboard behaviour
-pnpm test:axe                # axe-core, 20 pages × 2 viewports
+pnpm test:axe                # axe-core, 37 pages × 2 viewports
 pnpm build:packages          # build @pance/tokens and @pance/react
 pnpm test:packages           # install both in a fresh project and smoke-test them
 ```
 
 ### Releasing
 
-1. Bump `version` in `packages/tokens/package.json` and `packages/react/package.json` (same number) and move the CHANGELOG entries under it.
-2. Create a GitHub release tagged `v<version>`. The [release workflow](.github/workflows/release.yml) runs every check and publishes both packages to npm with provenance.
+1. Bump `version` in `packages/tokens/package.json`, `packages/react/package.json` and `packages/mcp/package.json` (same number) and move the CHANGELOG entries under it.
+2. Run the [release workflow](.github/workflows/release.yml) by hand (Actions → Release → Run workflow) with **dry-run** ticked: it runs every check and packs the three packages without publishing.
+3. Create a GitHub release tagged `v<version>`. The same workflow runs every check again and publishes the three packages to npm with provenance.
 
 ## Token architecture
 
 ```
-tokens/primitives.json   Raw values: 7 color ramps (50→950), type families, sizes, 8pt spacing,
+tokens/primitives.json   Raw values: 8 color ramps (50→950), type families, sizes, 8pt spacing,
         │                radius, durations, easings, breakpoints, data-viz palettes
         ▼
 tokens/semantic.json     Purpose: bg / fg / border, 8 intents (primary · secondary · success ·
         │                info · warning · help · danger · contrast), elevation 0–5, focus ring,
-        ▼                typography roles, motion. Light + dark ($extensions)
+        ▼                typography roles, motion, a brand ramp. Light, dark and high contrast ($extensions)
 tokens/components.json   Decisions per component: button size × severity × variant, input sizes,
-                         toggle tracks, modal widths, tooltip, toast…
+                         toggle tracks, modal widths, tooltip, toast… Compact and comfortable density
 ```
 
 `pnpm tokens` (run automatically by `pnpm build`) compiles them with a zero-dependency script, [`scripts/build-tokens.mjs`](scripts/build-tokens.mjs):
@@ -71,13 +72,13 @@ tokens/components.json   Decisions per component: button size × severity × var
 
 > **How a change flows:** components read tokens, never palette steps. Shared styles use semantic utilities (`bg-primary-solid`, `text-danger-fg`, `border-line`, `text-ink-muted`…) and component-specific values use component tokens directly (`bg-(--pance-button-color-primary-filled-bg)`, `bg-(--pance-toggle-color-track-off)`). Editing a primitive, a semantic token or a component token in `tokens/*.json` restyles every component that uses it, and `data-theme="dark"` swaps the semantic layer. Dimensions work the same way: Tailwind's spacing, radius, type, weight and container scales are mapped onto Pance tokens (`p-4` = `space.2`, `rounded-xl` = `radius.12`, `text-sm` = `fontSize.14`), and component sizes read component tokens (`h-(--pance-button-size-md-height)`).
 >
-> Two checks keep it that way in CI: `pnpm lint:tokens` fails if a component hard-codes a colour or a pixel size, and `pnpm test:contrast` checks 147 token pairs against WCAG 2.2 in light and dark mode.
+> Two checks keep it that way in CI: `pnpm lint:tokens` fails if a component hard-codes a colour or a pixel size, and `pnpm test:contrast` checks 182 token pairs against WCAG 2.2 in light, dark and both high-contrast modes, for every brand theme.
 
 ### Foundations at a glance
 
 | | |
 |---|---|
-| **Brand** | Aqua `#0891b2` (aqua-600) · solid fills aqua-700 `#0e7490` for AA contrast · river dark `#08202e` |
+| **Brand** | Aqua `#0891b2` (aqua-600) · solid fills aqua-700 `#0e7490` for AA contrast · river dark `#08202e` · indigo as a second brand theme (`data-brand="indigo"`) |
 | **Neutrals** | Slate 50→950 · ground `#f1f5f9` · canvas `#f8fafc` · surface `#ffffff` · ink `#0f172a` |
 | **Intents** | success emerald · info sky · warning amber · help violet · danger rose · contrast slate-900 |
 | **Type** | Plus Jakarta Sans (display) · Inter (body/UI) · JetBrains Mono (data/labels) |
@@ -161,7 +162,7 @@ Target: **WCAG 2.2 AA**.
 - **Contrast:** semantic text tokens reach 4.5:1 on the backgrounds they're meant for (each ratio is in the token description); solid fills with white text use step 700; control fills and the focus ring reach 3:1.
 - **Keyboard and ARIA:** interactive components follow the WAI-ARIA Authoring Practices (dialog, menu button, combobox, tabs, radio group, tooltip, disclosure). See the [keyboard contract](docs/components.md#keyboard-and-screen-reader-contract).
 - **Forms:** `Field` connects its label, hint, error and required state to the control automatically.
-- **Evidence:** `pnpm test:keyboard` (32 behaviour checks) and `pnpm test:axe` (axe-core on 20 pages at desktop and mobile) run in CI. axe went from 975 violations to 36; the remaining 36 are disabled-state text, which WCAG exempts, and colour swatch labels. Details in [docs/audit.md](docs/audit.md).
+- **Evidence:** `pnpm test:keyboard` (69 behaviour checks) and `pnpm test:axe` (axe-core on 37 pages at desktop and mobile) run in CI. axe went from 975 violations to 36; the remaining 36 are disabled-state text, which WCAG exempts, and colour swatch labels. Details in [docs/audit.md](docs/audit.md).
 
 Automated checks don't replace testing with a screen reader; NVDA and VoiceOver passes are on the roadmap.
 
