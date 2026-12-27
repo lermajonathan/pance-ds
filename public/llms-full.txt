@@ -151,7 +151,7 @@ Source: [`src/components/avatar.tsx`](https://github.com/lermajonathan/pance-ds/
 | `status` | `AvatarStatus` |  |  |
 | `square` | `boolean` |  |  |
 | `decorative` | `boolean` |  | Set when the name is already shown as text next to the avatar, so screen readers don't hear it twice. |
-| `statusLabel` | `string` |  | Spoken status, e.g. a translated "Online". Defaults to the status key. |
+| `statusLabel` | `string` |  | Spoken status, for a wording of your own. Defaults to `statusOnline`, `statusAway`, `statusBusy` and `statusOffline` of the `PanceProvider` labels. |
 
 #### Accessibility
 
@@ -2710,8 +2710,8 @@ Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/b
 | `length` | `number` | `6` |  |
 | `onComplete` | `((pin: string) => void)` |  |  |
 | `error` | `boolean` |  |  |
-| `label` | `string` | `'Verification code'` | Name of the group (translate it). |
-| `digitLabel` | `((n: number, total: number) => string)` | `(n, total) => `Digit ${n} of ${total}`` | Name of each box (translate it). |
+| `label` | `string` |  | Name of the group. Defaults to `pinCode` of the `PanceProvider` labels. |
+| `digitLabel` | `((n: number, total: number) => string)` |  | Name of each box. Defaults to `pinDigit` of the `PanceProvider` labels. |
 
 #### Accessibility
 
@@ -3797,7 +3797,7 @@ Source: [`src/components/navigation.tsx`](https://github.com/lermajonathan/pance
 | `current` | `number` | **required** |  |
 | `orientation` | `"horizontal" \| "vertical"` | `'horizontal'` |  |
 | `label` | `string` |  | Accessible name of the list, e.g. "Onboarding progress". |
-| `statusText` | `{ complete: string; error: string; }` | `{ complete: 'completed', error: 'has an error' }` | Screen-reader suffix for complete and error steps (translate it). |
+| `statusText` | `{ complete: string; error: string; }` |  | Screen-reader suffix for complete and error steps. Defaults to `stepCompleted` and `stepError` of the `PanceProvider` labels. |
 
 #### Accessibility
 
@@ -4255,7 +4255,7 @@ Source: [`src/components/feedback.tsx`](https://github.com/lermajonathan/pance-d
 |---|---|---|---|
 | `toasts` | `ToastItem[]` | **required** |  |
 | `onDismiss` | `(id: string) => void` | **required** |  |
-| `label` | `string` | `'Notifications'` | Name of the notifications landmark. |
+| `label` | `string` |  | Name of the notifications landmark. Defaults to `notifications` of the `PanceProvider` labels. |
 
 #### Accessibility
 

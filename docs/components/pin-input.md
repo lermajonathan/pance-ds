@@ -23,8 +23,8 @@ Source: [`src/components/forms.tsx`](../../src/components/forms.tsx) · Figma: `
 | `length` | `number` | `6` |  |
 | `onComplete` | `((pin: string) => void)` |  |  |
 | `error` | `boolean` |  |  |
-| `label` | `string` | `'Verification code'` | Name of the group (translate it). |
-| `digitLabel` | `((n: number, total: number) => string)` | `(n, total) => `Digit ${n} of ${total}`` | Name of each box (translate it). |
+| `label` | `string` |  | Name of the group. Defaults to `pinCode` of the `PanceProvider` labels. |
+| `digitLabel` | `((n: number, total: number) => string)` |  | Name of each box. Defaults to `pinDigit` of the `PanceProvider` labels. |
 
 ## Accessibility
 

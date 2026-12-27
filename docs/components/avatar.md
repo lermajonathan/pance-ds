@@ -27,7 +27,7 @@ Source: [`src/components/avatar.tsx`](../../src/components/avatar.tsx) · Figma:
 | `status` | `AvatarStatus` |  |  |
 | `square` | `boolean` |  |  |
 | `decorative` | `boolean` |  | Set when the name is already shown as text next to the avatar, so screen readers don't hear it twice. |
-| `statusLabel` | `string` |  | Spoken status, e.g. a translated "Online". Defaults to the status key. |
+| `statusLabel` | `string` |  | Spoken status, for a wording of your own. Defaults to `statusOnline`, `statusAway`, `statusBusy` and `statusOffline` of the `PanceProvider` labels. |
 
 ## Accessibility
 

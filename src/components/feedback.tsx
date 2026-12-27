@@ -200,16 +200,17 @@ export function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: (id: st
 export function ToastStack({
   toasts,
   onDismiss,
-  label = 'Notifications',
+  label,
 }: {
   toasts: ToastItem[]
   onDismiss: (id: string) => void
-  /** Name of the notifications landmark. */
+  /** Name of the notifications landmark. Defaults to `notifications` of the `PanceProvider` labels. */
   label?: string
 }) {
+  const tt = useLabels()
   // Each Toast is its own status/alert live region, so the stack is a plain labelled landmark.
   return (
-    <section aria-label={label} className="fixed bottom-6 end-6 z-50 flex flex-col gap-2">
+    <section aria-label={label ?? tt.notifications} className="fixed bottom-6 end-6 z-50 flex flex-col gap-2">
       {toasts.map((t) => <Toast key={t.id} item={t} onDismiss={onDismiss} />)}
     </section>
   )

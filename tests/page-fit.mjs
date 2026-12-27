@@ -3,11 +3,12 @@
 //    page scroll sideways. What scrolls inside its own box (tables, code) and what floats (tooltips, menus) does not count
 //  - at those widths, a calendar stays inside the box that holds it
 //  - no Spanish page writes a number the English way ("1.5", "18,204"), except code, versions and names
+//  - no Spanish page keeps a built-in text of the library in English ("Digit 1 of 6"), and no name reads "[object Object]"
 // and on the home page, from 1280 to 1920 px: the line next to "Open source" shows whole or not at all, never cut.
 // Usage: pnpm build && pnpm preview --port 4173 &  node tests/page-fit.mjs [baseUrl]
 import { chromium } from 'playwright'
 import fs from 'node:fs'
-import { englishFigures } from './english-figures.mjs'
+import { englishFigures, isBroken, isEnglishLabel } from './english-leftovers.mjs'
 
 const ORIGIN = (process.argv.slice(2).find((a) => a.startsWith('http')) ?? 'http://localhost:4173/en').replace(/\/(en|es)\/?$/, '')
 // The same pages axe looks at, so a new page is added in one place.
@@ -72,7 +73,11 @@ for (const lang of ['en', 'es']) {
     }
     if (lang === 'es') {
       checked++
-      for (const text of await page.evaluate(texts)) for (const n of englishFigures(text)) failures.push(`/es/${id}: "${text.slice(0, 70)}" writes ${n} the English way`)
+      for (const text of await page.evaluate(texts)) {
+        for (const n of englishFigures(text)) failures.push(`/es/${id}: "${text.slice(0, 70)}" writes ${n} the English way`)
+        if (isEnglishLabel(text)) failures.push(`/es/${id}: "${text}" is still in English; take it from the PanceProvider labels`)
+        if (isBroken(text)) failures.push(`/es/${id}: "${text.slice(0, 70)}" is not a text`)
+      }
     }
   }
   await page.close()
@@ -105,4 +110,4 @@ if (failures.length) {
   console.log(`\n${failures.length} problem(s) in ${checked} checks`)
   process.exit(1)
 }
-console.log(`✓ Pages fit: ${checked} checks (${pages.length} pages in English and Spanish at 360 and 390 px, Spanish figures, home header from 1280 to 1920 px)`)
+console.log(`✓ Pages fit: ${checked} checks (${pages.length} pages in English and Spanish at 360 and 390 px, Spanish figures and names, home header from 1280 to 1920 px)`)

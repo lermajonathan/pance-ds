@@ -9,7 +9,8 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - **Docs: Accessibility page**: a new page under Foundations (EN/ES) with the visible focus ring and its contrast in the four modes, `SkipLink`, `VisuallyHidden`, `useAnnounce`, `CloseButton` and forced colours, each with a live sample.
 - **Docs: one View menu**: density, brand, more contrast and text direction are laid out in one menu in the header, at every width. On narrow screens the menu also holds theme and language, and the bar gains search.
 - **`pnpm test:docssite`**: fails when a page section is missing from the search, when the Color page or the chart palette repeat a colour by hand, or when the template preview ignores a choice of the View menu.
-- **`pnpm test:fit`**: opens every page of the docs in English and Spanish at 360 and 390 px and fails when something runs off the screen, when a Spanish page writes a number the English way, or when the line next to "Open source" is cut at any width from 1280 to 1920 px.
+- **`pnpm test:fit`**: opens every page of the docs in English and Spanish at 360 and 390 px and fails when something runs off the screen, when a Spanish page writes a number the English way, keeps a built-in text of the library in English, when a name reads "[object Object]", or when the line next to "Open source" is cut at any width from 1280 to 1920 px.
+- **More names for screen readers can be translated** in the `PanceProvider` labels: `stepCompleted` and `stepError` (`Steps`), `pinCode` and `pinDigit` (`PinInput`), and `statusOnline`, `statusAway`, `statusBusy` and `statusOffline` (`Avatar`). They were fixed in English unless each use passed its own, which still wins. `ToastStack` now takes its name from `notifications`.
 - **Chart summaries can be translated**: seven new strings in `PanceProvider` labels (`chartCategories`, `chartHighest`, `chartPolarity`, `chartPoints`, `chartAxes`, `chartFlows`, `chartRows`) hold what a chart tells screen readers before its values. They were fixed in English.
 - **`pnpm lint:tokens`** fails when a colour class does not exist in the theme, which Tailwind skips without a warning.
 
@@ -26,6 +27,7 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - **`StageBarChart`**: a long stage no longer widens its row past the card.
 - **`Calendar` and the date pickers**: when there is less room than seven full days, the days share it instead of running out of their box. With room, nothing changes.
 - **`Pagination`** wraps onto a second line when its buttons do not fit.
+- **Docs: names for screen readers** on Spanish pages are in Spanish (steps, PIN boxes, avatar status, notifications), and the collapsing breadcrumb no longer reads "[object Object]".
 - **Docs: phones**: the live cards, and the examples of selection, tables, layout, spacing, content, forms and charts that did not fit at 360 px, now do.
 - **`Link` and the Today and Clear buttons of the date pickers** use the link colour. They named a class that does not exist, so they kept the colour of the text around them.
 - **`MetricCard`**: on a narrow card the trend line shrinks instead of running past the padding.

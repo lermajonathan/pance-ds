@@ -205,18 +205,20 @@ export function Steps({
   current,
   orientation = 'horizontal',
   label,
-  statusText = { complete: 'completed', error: 'has an error' },
+  statusText,
 }: {
   steps: StepItem[]
   current: number
   orientation?: 'horizontal' | 'vertical'
   /** Accessible name of the list, e.g. "Onboarding progress". */
   label?: string
-  /** Screen-reader suffix for complete and error steps (translate it). */
+  /** Screen-reader suffix for complete and error steps. Defaults to `stepCompleted` and `stepError` of the `PanceProvider` labels. */
   statusText?: { complete: string; error: string }
 }) {
+  const l = useLabels()
+  const suffix = statusText ?? { complete: l.stepCompleted, error: l.stepError }
   const sr = (st: StepStatus) =>
-    st === 'complete' || st === 'error' ? <span className="sr-only">, {statusText[st]}</span> : null
+    st === 'complete' || st === 'error' ? <span className="sr-only">, {suffix[st]}</span> : null
   const resolved: (StepItem & { status: StepStatus })[] = steps.map((s, i) =>
     s.status
       ? { ...s, status: s.status }

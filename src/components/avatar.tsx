@@ -1,5 +1,6 @@
 /* Pance · Avatars — Avatar, AvatarGroup */
 import { useState } from 'react'
+import { useLabels } from './labels'
 
 /* ── Avatar ────────────────────────────────────────────────────────────── */
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline'
@@ -21,9 +22,11 @@ export function Avatar({
   square?: boolean
   /** Set when the name is already shown as text next to the avatar, so screen readers don't hear it twice. */
   decorative?: boolean
-  /** Spoken status, e.g. a translated "Online". Defaults to the status key. */
+  /** Spoken status, for a wording of your own. Defaults to `statusOnline`, `statusAway`, `statusBusy` and `statusOffline` of the `PanceProvider` labels. */
   statusLabel?: string
 }) {
+  const l = useLabels()
+  const spoken: Record<AvatarStatus, string> = { online: l.statusOnline, away: l.statusAway, busy: l.statusBusy, offline: l.statusOffline }
   const initials = name.split(' ').map((w) => w[0]).slice(0, 2).join('')
   // Remember which src failed, so a broken photo shows the initials and a new src gets a fresh try.
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
@@ -49,7 +52,7 @@ export function Avatar({
       <span
         style={{ width: statusSize, height: statusSize, bottom: ring ? 1 : 0, right: ring ? 1 : 0 }}
         role="img"
-        aria-label={statusLabel ?? status}
+        aria-label={statusLabel ?? spoken[status]}
         className={`absolute rounded-full ring-2 ring-surface ${STATUS_COLOR[status]}`}
       />
     </span>

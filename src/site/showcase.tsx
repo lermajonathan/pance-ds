@@ -2114,13 +2114,13 @@ export function BadgesPage() {
           {(['online', 'away', 'busy', 'offline'] as const).map((s, i) => (
             <div key={s} className="flex flex-col items-center gap-2">
               <Avatar name={people[i].name} src={toUrl(people[i].avatar)} size={44} status={s} />
-              <span className="font-mono text-10 capitalize text-ink-muted">{s}</span>
+              <span className="font-mono text-10 text-ink-muted first-letter:uppercase">{t(`ui.status.${s}`)}</span>
             </div>
           ))}
           <span className="mx-2 h-16 w-px bg-line" />
           <div className="flex flex-col items-center gap-2">
             <Avatar name="Kai Fenwick" size={44} status="online" />
-            <span className="font-mono text-10 text-ink-muted">initials</span>
+            <span className="font-mono text-10 text-ink-muted">{t('badges.status.initials')}</span>
           </div>
         </Demo>
       </Section>
@@ -2161,7 +2161,7 @@ export function BadgesPage() {
               <div className="flex flex-wrap gap-1.5">
                 <Badge severity="secondary" size="sm" rounded={false}>{role}</Badge>
                 <Badge severity="primary" size="sm" variant="soft">{plan}</Badge>
-                <Badge severity={status === 'online' ? 'success' : status === 'away' ? 'warning' : 'secondary'} size="sm" dot>{status}</Badge>
+                <Badge severity={status === 'online' ? 'success' : status === 'away' ? 'warning' : 'secondary'} size="sm" dot>{t(`ui.status.${status}`)}</Badge>
               </div>
             </Card>
           ))}
@@ -2536,7 +2536,7 @@ export function NavigationPage() {
             <div className="space-y-1">
               <p className="font-mono text-11 font-medium uppercase tracking-wider text-ink-muted">{tr('navigation.breadcrumb.collapsing')}</p>
               <Breadcrumb
-                label={`${t('ui.breadcrumb')} · ${tr('navigation.breadcrumb.collapsing')}`}
+                label={`${t('ui.breadcrumb')} · ${t('navigation.breadcrumb.collapsing').replace(/`/g, '')}`}
                 maxItems={2}
                 items={[
                   { label: t('navigation.breadcrumb.console'), href: '#', Icon: IconHome },

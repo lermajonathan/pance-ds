@@ -8,7 +8,7 @@
 //  - the home page names the three packages, the four newest charts, the templates and the decision records
 // Usage: node tests/docs-site.mjs
 import fs from 'node:fs'
-import { englishFigures } from './english-figures.mjs'
+import { englishFigures } from './english-leftovers.mjs'
 
 const root = new URL('..', import.meta.url)
 const read = (f) => (fs.existsSync(new URL(f, root)) ? fs.readFileSync(new URL(f, root), 'utf8') : '')
@@ -91,6 +91,11 @@ const interfaceLabels = read('src/components/labels.tsx').match(/export (?:type|
 const names = [...interfaceLabels.matchAll(/^  (\w+)\??:/gm)].map((m) => m[1])
 check(names.length > 80, 'could not read the label names from src/components/labels.tsx')
 for (const n of names) check(new RegExp(`\\b${n}:`).test(siteLabels), `the docs site does not translate the label ${n}`)
+
+/* ── Names for screen readers are texts, in the page's language ── */
+for (const f of fs.readdirSync(new URL('src/components/', root)).filter((n) => n.endsWith('.tsx') && n !== 'labels.tsx'))
+  for (const [found] of read(`src/components/${f}`).matchAll(/^ {2}\w*(?:label|Label|Text)\w* = (?:'[A-Za-z]|\{[^}\n]*'[a-z]|\([^)\n]*\) => `[A-Z]).*$/gm)) check(false, `src/components/${f} names something in English ("${found.trim().slice(0, 60)}"); read it from the labels so apps can translate it`)
+for (const f of fs.readdirSync(new URL('src/site/', root)).filter((n) => n.endsWith('.tsx'))) check(!/\$\{tr\(/.test(read(`src/site/${f}`)), `src/site/${f} puts tr() inside a string, which reads "[object Object]"; use t()`)
 
 /* ── Small text reads on its background, and numbers follow the language ── */
 for (const c of showcase.match(/\btext-(?:brand|emerald|sky|amber|rose|violet)-[45]00\b/g) ?? []) check(false, `showcase.tsx uses ${c} for text or icons, under 4.5:1 on white; use the -fg colour of the intent`)

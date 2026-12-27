@@ -22,7 +22,7 @@ Source: [`src/components/feedback.tsx`](../../src/components/feedback.tsx) · Fi
 |---|---|---|---|
 | `toasts` | `ToastItem[]` | **required** |  |
 | `onDismiss` | `(id: string) => void` | **required** |  |
-| `label` | `string` | `'Notifications'` | Name of the notifications landmark. |
+| `label` | `string` |  | Name of the notifications landmark. Defaults to `notifications` of the `PanceProvider` labels. |
 
 ## Accessibility
 

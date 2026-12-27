@@ -24,7 +24,7 @@ Source: [`src/components/navigation.tsx`](../../src/components/navigation.tsx) Â
 | `current` | `number` | **required** |  |
 | `orientation` | `"horizontal" \| "vertical"` | `'horizontal'` |  |
 | `label` | `string` |  | Accessible name of the list, e.g. "Onboarding progress". |
-| `statusText` | `{ complete: string; error: string; }` | `{ complete: 'completed', error: 'has an error' }` | Screen-reader suffix for complete and error steps (translate it). |
+| `statusText` | `{ complete: string; error: string; }` |  | Screen-reader suffix for complete and error steps. Defaults to `stepCompleted` and `stepError` of the `PanceProvider` labels. |
 
 ## Accessibility
 

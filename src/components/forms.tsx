@@ -890,17 +890,18 @@ export function PinInput({
   length = 6,
   onComplete,
   error,
-  label = 'Verification code',
-  digitLabel = (n, total) => `Digit ${n} of ${total}`,
+  label,
+  digitLabel,
 }: {
   length?: number
   onComplete?: (pin: string) => void
   error?: boolean
-  /** Name of the group (translate it). */
+  /** Name of the group. Defaults to `pinCode` of the `PanceProvider` labels. */
   label?: string
-  /** Name of each box (translate it). */
+  /** Name of each box. Defaults to `pinDigit` of the `PanceProvider` labels. */
   digitLabel?: (n: number, total: number) => string
 }) {
+  const tt = useLabels()
   const [values, setValues] = useState<string[]>(Array(length).fill(''))
   const refs = useRef<(HTMLInputElement | null)[]>([])
   const a11y = useFieldControl({ error })
@@ -935,12 +936,12 @@ export function PinInput({
   }
 
   return (
-    <div role="group" aria-labelledby={labelId} aria-label={labelId ? undefined : label} aria-describedby={a11y['aria-describedby']} className="flex gap-1.5 sm:gap-2">
+    <div role="group" aria-labelledby={labelId} aria-label={labelId ? undefined : label ?? tt.pinCode} aria-describedby={a11y['aria-describedby']} className="flex gap-1.5 sm:gap-2">
       {values.map((v, i) => (
         <input
           key={i}
           id={i === 0 ? a11y.id : undefined}
-          aria-label={digitLabel(i + 1, length)}
+          aria-label={(digitLabel ?? tt.pinDigit)(i + 1, length)}
           aria-invalid={a11y['aria-invalid']}
           autoComplete={i === 0 ? 'one-time-code' : 'off'}
           ref={(el) => { refs.current[i] = el }}

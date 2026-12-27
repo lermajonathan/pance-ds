@@ -139,6 +139,17 @@ export type PanceLabels = {
   keyNames: Record<string, string>
   /** TreeView: a branch whose children failed to load. */
   treeLoadFailed: string
+  /** Steps: what a finished or failed step adds to its name. */
+  stepCompleted: string
+  stepError: string
+  /** PinInput: the name of the group and of each box. */
+  pinCode: string
+  pinDigit: (n: number, total: number) => string
+  /** Avatar: the spoken meaning of the status dot. */
+  statusOnline: string
+  statusAway: string
+  statusBusy: string
+  statusOffline: string
 }
 
 export const defaultLabels: PanceLabels = {
@@ -245,6 +256,14 @@ export const defaultLabels: PanceLabels = {
   commandHintSelect: 'to choose',
   commandHintClose: 'to close',
   treeLoadFailed: 'Could not load the contents',
+  stepCompleted: 'completed',
+  stepError: 'has an error',
+  pinCode: 'Verification code',
+  pinDigit: (n, total) => `Digit ${n} of ${total}`,
+  statusOnline: 'online',
+  statusAway: 'away',
+  statusBusy: 'busy',
+  statusOffline: 'offline',
   keyNames: { '⌘': 'Command', '⇧': 'Shift', '⌥': 'Option', '⌃': 'Control', Ctrl: 'Control', Alt: 'Alt', Shift: 'Shift', '↵': 'Enter', Esc: 'Escape', '↑': 'Up', '↓': 'Down' },
 }
 

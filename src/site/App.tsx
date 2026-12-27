@@ -377,6 +377,8 @@ function SiteLabels({ children }: { children: ReactNode }) {
     calendarKeyboardHint: t('ui.date.keyboardHint'), rangeValue: (from: string, to: string) => t('ui.date.rangeValue', { from, to }),
     opensInNewTab: t('ui.opensInNewTab'), theme: t('ui.theme'), themeLight: t('ui.theme.light'), themeDark: t('ui.theme.dark'), themeSystem: t('ui.theme.system'), skipToContent: t('ui.skipToContent'), contrastMore: t('ui.contrastMore'),
     commandPalette: t('ui.command.palette'), commandResults: (count: number) => t(count === 1 ? 'ui.command.result' : 'ui.command.results', { count }),
+    stepCompleted: t('ui.step.completed'), stepError: t('ui.step.error'), pinCode: t('ui.pin.code'), pinDigit: (n: number, total: number) => t('ui.pin.digit', { n, total }),
+    statusOnline: t('ui.status.online'), statusAway: t('ui.status.away'), statusBusy: t('ui.status.busy'), statusOffline: t('ui.status.offline'),
     treeLoadFailed: t('ui.tree.failed'), searchCleared: t('ui.search.cleared'), commandHintMove: t('ui.command.move'), commandHintSelect: t('ui.command.select'), commandHintClose: t('ui.command.close'),
     keyNames: { '⌘': t('ui.key.command'), '⇧': t('ui.key.shift'), '⌥': t('ui.key.option'), '⌃': t('ui.key.control'), Ctrl: t('ui.key.control'), Alt: 'Alt', Shift: t('ui.key.shift'), '↵': t('ui.key.enter'), Esc: t('ui.key.escape'), '↑': t('ui.key.up'), '↓': t('ui.key.down') },
   }), [t])
