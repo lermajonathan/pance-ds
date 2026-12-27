@@ -1,6 +1,7 @@
 /* Pance · Form inputs — Input, NumberField, TimeField, Field, Textarea, InputGroup, RangeSlider, FileDropzone, PinInput, InlineEdit, Combobox, Select, TagInput */
 import { createContext, createElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes, type KeyboardEvent, type ClipboardEvent } from 'react'
 import { useLabels } from './labels'
+import { numberText } from './number-text'
 import { IconAlert, IconCheck, IconCheckCircle, IconChevronDown, IconEdit, IconEye, IconEyeOff, IconMinus, IconPlus, IconSearch, IconX, type IconType } from '../icons'
 import { focus, warnDeprecated } from './shared'
 import { CloseButton } from './close-button'
@@ -867,7 +868,7 @@ export function FileDropzone({
           {files.map((f, i) => (
             <li key={i} className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
               <span className="truncate text-ink-soft">{f.name}</span>
-              <span className="ms-3 shrink-0 font-mono text-11 text-ink-muted">{(f.size / 1024).toFixed(1)} KB</span>
+              <span className="ms-3 shrink-0 font-mono text-11 text-ink-muted">{numberText(f.size / 1024, tt.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB</span>
               <button
                 type="button"
                 onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}

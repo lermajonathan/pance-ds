@@ -26,7 +26,7 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `nodes` | `SankeyNode[]` | **required** |  |
 | `links` | `SankeyLink[]` | **required** |  |
 | `height` | `number` | `320` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 ## Accessibility
 

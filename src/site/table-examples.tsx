@@ -57,13 +57,16 @@ export function TeamTable() {
   MEMBERS.forEach((m) => counts[m.status]++)
   return (
     <div className="space-y-3">
-      <SegmentedControl
-        label={t('table.team.filter')}
-        size="sm"
-        value={filter}
-        onChange={(v) => { setFilter(v); setSelected(new Set()) }}
-        options={(['all', 'active', 'invited', 'suspended'] as const).map((k) => ({ value: k, label: `${t(`table.team.tab.${k}` as Key)} · ${counts[k]}` }))}
-      />
+      {/* Scrolls inside itself on a narrow phone. The room around it is for the focus ring. */}
+      <div className="-m-1 mb-2 overflow-x-auto p-1">
+        <SegmentedControl
+          label={t('table.team.filter')}
+          size="sm"
+          value={filter}
+          onChange={(v) => { setFilter(v); setSelected(new Set()) }}
+          options={(['all', 'active', 'invited', 'suspended'] as const).map((k) => ({ value: k, label: `${t(`table.team.tab.${k}` as Key)} · ${counts[k]}` }))}
+        />
+      </div>
       <DataTable
         caption={t('table.team.caption')}
         columns={columns}
@@ -172,7 +175,7 @@ const MESSAGES: Record<Level, string[]> = {
   info: ['Consumer group rebalanced (8 partitions)', 'Schema checkout.v2 registered', 'Snapshot written to cold storage', 'Health check passed'],
   warn: ['Lag above 2s on partition 3', 'Retry 2/5 for webhook delivery', 'Disk usage at 81%'],
   error: ['Webhook endpoint returned 503', 'Schema mismatch: field "amount"'],
-  debug: ['Offset committed at 1,204,991', 'Cache warm-up completed in 412 ms'],
+  debug: ['Offset committed at 1204991', 'Cache warm-up completed in 412 ms'],
 }
 const LOGS: LogRow[] = Array.from({ length: 28 }, (_, i) => {
   const level: Level = i % 9 === 4 ? 'error' : i % 5 === 2 ? 'warn' : i % 7 === 6 ? 'debug' : 'info'

@@ -40,15 +40,16 @@ function HumanArt() {
 }
 
 function DataArt() {
+  const { fig } = useI18n()
   const bars = [38, 56, 44, 72, 63, 88, 76]
   return (
     <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
       <div className="flex items-end justify-between gap-3">
         <div>
           <p className="font-mono text-10 uppercase tracking-[0.16em] text-ink-muted">KPI</p>
-          <p className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">12,480</p>
+          <p className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{fig('12,480')}</p>
         </div>
-        <Badge severity="success" variant="soft">+12.4%</Badge>
+        <Badge severity="success" variant="soft">{fig('+12.4%')}</Badge>
       </div>
       <div className="mt-5 flex h-28 items-end gap-2">
         {bars.map((h, i) => (

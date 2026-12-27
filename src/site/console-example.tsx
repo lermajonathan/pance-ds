@@ -38,7 +38,7 @@ type Tx = { id: string; time: string; who: string; items: string; method: Method
 const TXS: Tx[] = [
   { id: 'V-20418', time: '18:42', who: 'Cliente de mostrador', items: 'Leche 1L ×2, pan tajado, huevos ×12', method: 'nequi', amount: 23_400, status: 'ok' },
   { id: 'V-20417', time: '18:37', who: 'Don Hernán Ospina', items: 'Arroz 5 lb, aceite 1L, panela', method: 'fiado', amount: 31_800, status: 'pendiente' },
-  { id: 'V-20416', time: '18:31', who: 'Domicilio · Cra 45 #67-12', items: 'Gaseosa 1.5L ×2, papas, hielo', method: 'daviplata', amount: 18_900, status: 'ok' },
+  { id: 'V-20416', time: '18:31', who: 'Domicilio · Cra 45 #67-12', items: 'Gaseosa 1,5 L ×2, papas, hielo', method: 'daviplata', amount: 18_900, status: 'ok' },
   { id: 'V-20415', time: '18:24', who: 'Cliente de mostrador', items: 'Recarga de celular', method: 'efectivo', amount: 10_000, status: 'ok' },
   { id: 'V-20414', time: '18:19', who: 'Yesenia Cardona', items: 'Mercado semanal (14 ítems)', method: 'breb', amount: 86_250, status: 'ok' },
   { id: 'V-20413', time: '18:11', who: 'Cliente de mostrador', items: 'Cerveza ×6', method: 'tarjeta', amount: 21_000, status: 'reversada' },
@@ -74,6 +74,7 @@ const METHOD_LABEL: Partial<Record<Tx['method'], Key>> = { efectivo: 'console.me
 
 /* ── KPI tile ─────────────────────────────────────────────────────────── */
 function Kpi({ label, value, sub, delta, upIsGood = true, Icon }: { label: string; value: string; sub: string; delta: number; upIsGood?: boolean; Icon: IconType }) {
+  const { fig } = useI18n()
   const good = upIsGood ? delta >= 0 : delta < 0
   return (
     <div className="rounded-2xl border border-line bg-surface p-5">
@@ -82,7 +83,7 @@ function Kpi({ label, value, sub, delta, upIsGood = true, Icon }: { label: strin
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-soft text-primary-fg"><Icon size={16} /></span>{label}
         </span>
         <span className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-mono text-11 font-semibold ${good ? 'bg-success-soft text-success-fg' : 'bg-danger-soft text-danger-fg'}`}>
-          {delta >= 0 ? <IconArrowUp size={10} weight="bold" /> : <IconArrowDown size={10} weight="bold" />}{Math.abs(delta).toFixed(1)}%
+          {delta >= 0 ? <IconArrowUp size={10} weight="bold" /> : <IconArrowDown size={10} weight="bold" />}{fig(`${Math.abs(delta).toFixed(1)}%`)}
         </span>
       </div>
       <p className="mt-4 font-display text-[28px] font-extrabold leading-none tracking-tight text-ink">{value}</p>

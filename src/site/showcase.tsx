@@ -402,7 +402,7 @@ const TYPE_SCALE: { name: string; font: string; cls: string; size: string; sampl
   { name: 'type.scale.monoLabel', font: 'JetBrains Mono', cls: 'font-mono text-11 uppercase tracking-[0.16em] text-ink-muted', size: '11 / 500', sample: 'type.sample.monoLabel' },
 ]
 export function TypographyPage() {
-  const { t } = useI18n()
+  const { t, fig } = useI18n()
   return (
     <Page
       eyebrow={t('nav.group.foundations')}
@@ -493,7 +493,7 @@ export function TypographyPage() {
             <Card className="p-6">
               <p className="font-mono text-11 uppercase tracking-[0.16em] text-ink-muted">{t('type.ctx.throughput')}</p>
               <p className="mt-2 font-display text-4xl font-extrabold tracking-tight text-ink">
-                2.9<span className="ms-1 font-mono text-lg font-semibold text-ink-muted">M/s</span>
+                {fig('2.9')}<span className="ms-1 font-mono text-lg font-semibold text-ink-muted">M/s</span>
               </p>
               <p className="mt-1 text-sm text-ink-muted">{t('type.ctx.peak')}</p>
             </Card>
@@ -633,7 +633,7 @@ export function SpacingPage() {
           </div>
           <div className="px-6 py-5">
             <p className="mb-4 font-mono text-10 uppercase tracking-wider text-ink-muted">{t('spacing.div.vertical')}</p>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-3 sm:gap-6">
               <span className="text-sm text-ink-soft">{t('spacing.div.streams')}</span>
               <div className="h-5 w-px bg-line" />
               <span className="text-sm text-ink-soft">{t('spacing.div.schemas')}</span>
@@ -1337,17 +1337,17 @@ export function FormsPage() {
               {[
                 { label: t('forms.inline.streamName'), value: streamName, set: setStreamName },
               ].map((row) => (
-                <div key={row.label} className="flex items-center justify-between py-3.5">
-                  <span className="w-40 shrink-0 text-sm text-ink-muted">{row.label}</span>
+                <div key={row.label} className="flex items-center justify-between gap-3 py-3.5">
+                  <span className="w-28 shrink-0 text-sm text-ink-muted sm:w-40">{row.label}</span>
                   <InlineEdit value={row.value} onChange={row.set} />
                 </div>
               ))}
-              <div className="flex items-center justify-between py-3.5">
-                <span className="w-40 shrink-0 text-sm text-ink-muted">{t('forms.states.notifEmail')}</span>
+              <div className="flex items-center justify-between gap-3 py-3.5">
+                <span className="w-28 shrink-0 text-sm text-ink-muted sm:w-40">{t('forms.states.notifEmail')}</span>
                 <InlineEdit value={email} onChange={setEmail} />
               </div>
-              <div className="flex items-center justify-between py-3.5">
-                <span className="w-40 shrink-0 text-sm text-ink-muted">{t('forms.inline.priceSeat')}</span>
+              <div className="flex items-center justify-between gap-3 py-3.5">
+                <span className="w-28 shrink-0 text-sm text-ink-muted sm:w-40">{t('forms.inline.priceSeat')}</span>
                 <InlineEdit value={`$${price}/mo`} onChange={(v) => setPrice(v.replace(/[^0-9]/g, ''))} />
               </div>
             </div>
@@ -1830,15 +1830,17 @@ export function SelectionPage() {
         <Card className="space-y-8 p-6">
           <div className="space-y-2">
             <p className="font-mono text-11 font-medium uppercase tracking-wider text-ink-muted">{t('selection.seg.withIcons')}</p>
-            <SegmentedControl
-              value={view}
-              onChange={setView}
-              options={[
-                { value: 'stream', label: t('selection.seg.stream'), Icon: IconStream },
-                { value: 'table', label: t('selection.seg.table'), Icon: IconDatabase },
-                { value: 'graph', label: t('selection.seg.graph'), Icon: IconChart },
-              ]}
-            />
+            <div className="-m-1 overflow-x-auto p-1">
+              <SegmentedControl
+                value={view}
+                onChange={setView}
+                options={[
+                  { value: 'stream', label: t('selection.seg.stream'), Icon: IconStream },
+                  { value: 'table', label: t('selection.seg.table'), Icon: IconDatabase },
+                  { value: 'graph', label: t('selection.seg.graph'), Icon: IconChart },
+                ]}
+              />
+            </div>
           </div>
           <div className="space-y-2">
             <p className="font-mono text-11 font-medium uppercase tracking-wider text-ink-muted">{t('selection.seg.textOnly')}</p>
@@ -1855,18 +1857,21 @@ export function SelectionPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {(['sm', 'md', 'lg'] as const).map((s) => (
-              <div key={s} className="space-y-2">
+              <div key={s} className="min-w-0 space-y-2">
                 <p className="font-mono text-11 font-medium uppercase tracking-wider text-ink-muted">{t('selection.seg.size', { s })}</p>
-                <SegmentedControl
-                  size={s}
-                  value={view}
-                  onChange={setView}
-                  options={[
-                    { value: 'stream', label: t('selection.seg.stream') },
-                    { value: 'table', label: t('selection.seg.table') },
-                    { value: 'graph', label: t('selection.seg.graph') },
-                  ]}
-                />
+                {/* The room around it is for the focus ring, which the scroll container would cut. */}
+                <div className="-m-1 overflow-x-auto p-1">
+                  <SegmentedControl
+                    size={s}
+                    value={view}
+                    onChange={setView}
+                    options={[
+                      { value: 'stream', label: t('selection.seg.stream') },
+                      { value: 'table', label: t('selection.seg.table') },
+                      { value: 'graph', label: t('selection.seg.graph') },
+                    ]}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -2923,7 +2928,7 @@ const CONTEXT_FILES = [
 /* ContextMenu (DDR-DS-036): a right-click or Shift+F10 opens the actions of a file,
    and the row's More button opens the same actions, so they can always be found. */
 function ContextMenuDemo() {
-  const { t } = useI18n()
+  const { t, fig } = useI18n()
   const [last, setLast] = useState<string | null>(null)
   const actionsFor = (name: string): DropdownItem[] => {
     const run = (action: string) => () => setLast(t('overlays.context.last', { action, name }))
@@ -2946,7 +2951,7 @@ function ContextMenuDemo() {
               <button type="button" onClick={() => setLast(t('overlays.context.opened', { name: f.name }))} className="pance-focus min-w-0 flex-1 truncate rounded-md py-2.5 text-start text-sm text-ink-soft">
                 {f.name}
               </button>
-              <span className="font-mono text-11 text-ink-muted">{f.size}</span>
+              <span className="font-mono text-11 text-ink-muted">{fig(f.size)}</span>
               <DropdownMenu align="end" label={t('overlays.context.label', { name: f.name })} trigger={<IconButton Icon={IconDots} label={t('overlays.context.more', { name: f.name })} />} items={actionsFor(f.name)} />
             </ContextMenu>
           </li>
@@ -3368,23 +3373,28 @@ function SparkFlat() { return <LibSparkline data={[1, 1]} tone="neutral" size="s
 function DeltaBadge({ delta, upIsGood = true }: { delta: number; upIsGood?: boolean }) { return <Delta value={delta} upIsGood={upIsGood} /> }
 
 export function MetricCard({ m }: { m: Metric }) {
-  return <LibMetricCard label={m.label} value={m.value} unit={m.unit} Icon={m.Icon} delta={m.delta} trend={m.spark} />
+  const { fig } = useI18n()
+  return <LibMetricCard label={m.label} value={fig(m.value)} unit={m.unit} Icon={m.Icon} delta={m.delta} trend={m.spark} />
 }
 function MetricCardCompact({ label, value, unit, delta, upIsGood = true, spark }: { label: string; value: string; unit?: string; delta: number; upIsGood?: boolean; spark: number[] }) {
-  return <LibMetricCard variant="compact" label={label} value={value} unit={unit} delta={delta} upIsGood={upIsGood} trend={spark} />
+  const { fig } = useI18n()
+  return <LibMetricCard variant="compact" label={label} value={fig(value)} unit={unit} delta={delta} upIsGood={upIsGood} trend={spark} />
 }
 function MetricCardHero({ label, value, unit, delta, sub, spark, upIsGood = true, accent = 'primary' }: { label: string; value: string; unit?: string; delta: number; sub?: string; spark: number[]; upIsGood?: boolean; accent?: Severity | 'brand' }) {
-  return <LibMetricCard variant="hero" label={label} value={value} unit={unit} delta={delta} caption={sub} trend={spark} upIsGood={upIsGood} accent={accent === 'brand' ? 'primary' : accent} />
+  const { fig } = useI18n()
+  return <LibMetricCard variant="hero" label={label} value={fig(value)} unit={unit} delta={delta} caption={sub} trend={spark} upIsGood={upIsGood} accent={accent === 'brand' ? 'primary' : accent} />
 }
 function MetricCardGoal({ label, value, unit, current, target, delta, Icon, upIsGood = true }: { label: string; value: string; unit?: string; current: number; target: number; delta: number; Icon: IconType; upIsGood?: boolean }) {
-  return <LibMetricCard variant="goal" label={label} value={value} unit={unit} Icon={Icon} delta={delta} upIsGood={upIsGood} goal={{ current, target }} />
+  const { fig } = useI18n()
+  return <LibMetricCard variant="goal" label={label} value={fig(value)} unit={unit} Icon={Icon} delta={delta} upIsGood={upIsGood} goal={{ current, target }} />
 }
 function MetricCardBreakdown({ label, value, unit, delta, Icon, items, upIsGood = true }: { label: string; value: string; unit?: string; delta: number; Icon: IconType; items: { label: string; value: string; pct: number; color?: string }[]; upIsGood?: boolean }) {
-  return <LibMetricCard variant="breakdown" label={label} value={value} unit={unit} Icon={Icon} delta={delta} upIsGood={upIsGood} breakdown={items.map((i) => ({ label: i.label, value: i.value, share: i.pct }))} />
+  const { fig } = useI18n()
+  return <LibMetricCard variant="breakdown" label={label} value={fig(value)} unit={unit} Icon={Icon} delta={delta} upIsGood={upIsGood} breakdown={items.map((i) => ({ label: i.label, value: fig(i.value), share: i.pct }))} />
 }
 function MetricCardComparison({ label, current, previous, unit, delta, Icon, periodA, periodB, upIsGood = true }: { label: string; current: string; previous: string; unit?: string; delta: number; Icon: IconType; periodA?: string; periodB?: string; upIsGood?: boolean }) {
-  const { t } = useI18n()
-  return <LibMetricCard variant="comparison" label={label} value={current} unit={unit} Icon={Icon} delta={delta} upIsGood={upIsGood} comparison={{ previous, currentLabel: periodA ?? t('metrics.thisMonth'), previousLabel: periodB ?? t('metrics.lastMonth') }} />
+  const { t, fig } = useI18n()
+  return <LibMetricCard variant="comparison" label={label} value={fig(current)} unit={unit} Icon={Icon} delta={delta} upIsGood={upIsGood} comparison={{ previous: fig(previous), currentLabel: periodA ?? t('metrics.thisMonth'), previousLabel: periodB ?? t('metrics.lastMonth') }} />
 }
 function MetricCardSkeleton() { return <LibMetricCard state="loading" label="" value="" /> }
 function MetricCardEmpty({ label, Icon }: { label: string; Icon: IconType }) { return <LibMetricCard state="empty" label={label} value="" Icon={Icon} /> }
@@ -3400,7 +3410,7 @@ const MC_SEVERITIES: { label: Key; value: string; unit: string | undefined; delt
 
 /* ── MetricsPage ────────────────────────────────────────────────────────── */
 export function MetricsPage() {
-  const { t } = useI18n()
+  const { t, fig } = useI18n()
   const [loadingDemo, setLoadingDemo] = useState(true)
   React.useEffect(() => { const id = setTimeout(() => setLoadingDemo(false), 1800); return () => clearTimeout(id) }, [])
 
@@ -3464,7 +3474,7 @@ export function MetricsPage() {
           {/* Line */}
           <div className="rounded-2xl border border-line bg-surface p-5">
             <p className="text-xs font-medium text-ink-muted">{t('metrics.m.activeStreams')}</p>
-            <p className="mt-1 font-display text-3xl font-extrabold leading-none text-ink">18,204</p>
+            <p className="mt-1 font-display text-3xl font-extrabold leading-none text-ink">{fig('18,204')}</p>
             <div className="mt-4 flex items-end justify-between">
               <DeltaBadge delta={12.4} />
               <Sparkline data={[8,12,9,14,13,18,17,22]} positive w={80} h={32} />
@@ -3474,7 +3484,7 @@ export function MetricsPage() {
           {/* Bar */}
           <div className="rounded-2xl border border-line bg-surface p-5">
             <p className="text-xs font-medium text-ink-muted">{t('metrics.m.weeklyEvents')}</p>
-            <p className="mt-1 font-display text-3xl font-extrabold leading-none text-ink">1.4M</p>
+            <p className="mt-1 font-display text-3xl font-extrabold leading-none text-ink">{fig('1.4M')}</p>
             <div className="mt-4 flex items-end justify-between">
               <DeltaBadge delta={8.2} />
               <SparkBar data={[6,7,5,8,7,9,11,13]} positive w={72} h={28} />
@@ -3499,7 +3509,7 @@ export function MetricsPage() {
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-surface p-5">
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">{t('metrics.delta.upGood')}</p>
-            <p className="mt-3 font-display text-3xl font-extrabold leading-none text-ink">18,204</p>
+            <p className="mt-3 font-display text-3xl font-extrabold leading-none text-ink">{fig('18,204')}</p>
             <p className="mt-1 text-xs text-ink-muted">{t('metrics.m.activeStreams')}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <DeltaBadge delta={12.4} upIsGood={true} />
@@ -3509,7 +3519,7 @@ export function MetricsPage() {
           </div>
           <div className="rounded-2xl border border-line bg-surface p-5">
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">{t('metrics.delta.downGood')}</p>
-            <p className="mt-3 font-display text-3xl font-extrabold leading-none text-ink">0.42%</p>
+            <p className="mt-3 font-display text-3xl font-extrabold leading-none text-ink">{fig('0.42%')}</p>
             <p className="mt-1 text-xs text-ink-muted">{t('metrics.m.errorRate')}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <DeltaBadge delta={18.6} upIsGood={false} />
@@ -3532,7 +3542,7 @@ export function MetricsPage() {
       {/* ── Severity / accent ─────────────────────────────────────── */}
       <Section title={t('metrics.sev.title')} hint={t('metrics.sev.hint')}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {MC_SEVERITIES.map(s => <LibMetricCard key={s.label} label={t(s.label)} value={s.value} unit={s.unit} delta={s.delta} upIsGood={s.upIsGood} trend={s.spark} caption={' '} />)}
+          {MC_SEVERITIES.map(s => <LibMetricCard key={s.label} label={t(s.label)} value={fig(s.value)} unit={s.unit} delta={s.delta} upIsGood={s.upIsGood} trend={s.spark} caption={' '} />)}
         </div>
       </Section>
 
@@ -3703,13 +3713,13 @@ const avatarOf = (r: Row) => photo(r.avatar)
 const speed = (s: string) => parseFloat(s) * (s.includes('M/s') ? 1000 : 1)
 
 function useStreamColumns(): Column<Row>[] {
-  const { t } = useI18n()
+  const { t, fig } = useI18n()
   return [
     { key: 'name', header: t('table.col.name'), sortable: true, render: (r) => <div className="flex flex-col"><span className="font-medium text-ink">{r.name}</span><span className="font-mono text-xs text-ink-muted">{r.id}</span></div> },
     { key: 'owner', header: t('table.col.owner'), sortable: true, render: (r) => <div className="flex items-center gap-2.5"><Avatar name={r.owner} src={avatarOf(r)} size={28} decorative /><span>{r.owner}</span></div> },
     { key: 'region', header: t('table.col.region'), sortable: true, render: (r) => <span className="font-mono text-13">{r.region}</span> },
     { key: 'status', header: t('table.col.status'), sortable: true, render: (r) => <Badge severity={rowTone[r.status]} dot>{t(STATUS_KEY[r.status])}</Badge> },
-    { key: 'throughput', header: t('table.col.throughput'), align: 'end', sortable: true, sortValue: (r) => speed(r.throughput), render: (r) => <span className="font-mono text-13 font-medium text-ink">{r.throughput}</span> },
+    { key: 'throughput', header: t('table.col.throughput'), align: 'end', sortable: true, sortValue: (r) => speed(r.throughput), render: (r) => <span className="font-mono text-13 font-medium text-ink">{fig(r.throughput)}</span> },
     { key: 'updated', header: t('table.col.updated'), render: (r) => t(r.updated) },
   ]
 }
@@ -3773,7 +3783,7 @@ const EVENTS: EventRow[] = [
 ]
 
 function ExpandableTable() {
-  const { t, lang } = useI18n()
+  const { t, lang, fig } = useI18n()
   const num = (n: number) => n.toLocaleString(lang === 'es' ? 'es-CO' : 'en-US')
   const columns: Column<EventRow>[] = [
     { key: 'event', header: t('table.ev.event'), render: (ev) => <span className="font-mono text-13 font-medium text-ink">{ev.event}</span> },
@@ -3783,7 +3793,7 @@ function ExpandableTable() {
   ]
   const detailOf = (ev: EventRow) => [
     { field: t('table.ev.schema'), value: ev.schema },
-    { field: t('table.ev.payload'), value: ev.payload },
+    { field: t('table.ev.payload'), value: fig(ev.payload) },
     { field: t('table.ev.key'), value: ev.key },
     { field: t('table.ev.retention'), value: t('table.ev.days', { n: ev.days }) },
   ]
@@ -3812,7 +3822,7 @@ function SkeletonTable() {
           <Skeleton className="h-5 w-32" />
           <Skeleton className="h-3.5 w-48" />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Skeleton className="h-9 w-44 rounded-xl" />
           <Skeleton className="h-9 w-28 rounded-xl" />
         </div>
@@ -3842,7 +3852,7 @@ function SkeletonTable() {
         </tbody>
       </table>
       </div>
-      <footer className="flex items-center justify-between border-t border-line-soft px-6 py-4">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-6 py-4">
         <Skeleton className="h-4 w-40" />
         <div className="flex gap-1"><Skeleton className="h-8 w-8 rounded-lg" />{[1,2,3].map(i=><Skeleton key={i} className="h-8 w-8 rounded-lg" />)}<Skeleton className="h-8 w-8 rounded-lg" /></div>
       </footer>
@@ -3900,7 +3910,7 @@ const REGION_DATA = [
 ]
 
 function SimpleTable() {
-  const { t } = useI18n()
+  const { t, fig } = useI18n()
   return (
     <Card className="overflow-hidden">
       <header className="border-b border-line-soft px-6 py-5">
@@ -3919,7 +3929,7 @@ function SimpleTable() {
               <span className={`font-mono text-13 font-medium ${parseInt(r.latency) < 10 ? 'text-success-fg' : parseInt(r.latency) < 20 ? 'text-warning-fg' : 'text-danger-fg'}`}>{r.latency}</span>
             </div>
             <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line-soft pt-4">
-              <CardField label={t('table.col.throughput')}><span className="font-mono text-13 font-medium text-ink">{r.throughput}</span></CardField>
+              <CardField label={t('table.col.throughput')}><span className="font-mono text-13 font-medium text-ink">{fig(r.throughput)}</span></CardField>
               <CardField label={t('table.simple.streams')}>
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-16 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-brand-400" style={{ width: `${(r.streams / r.quota) * 100}%` }} /></span>
@@ -3951,7 +3961,7 @@ function SimpleTable() {
                   <span className="font-mono text-13 text-ink-soft">{r.streams}/{r.quota}</span>
                 </div>
               </td>
-              <td className="px-6 py-3.5 text-end font-mono text-13 font-medium text-ink">{r.throughput}</td>
+              <td className="px-6 py-3.5 text-end font-mono text-13 font-medium text-ink">{fig(r.throughput)}</td>
               <td className="px-6 py-3.5 text-end">
                 <span className={`font-mono text-13 font-medium ${parseInt(r.latency) < 10 ? 'text-success-fg' : parseInt(r.latency) < 20 ? 'text-warning-fg' : 'text-danger-fg'}`}>{r.latency}</span>
               </td>
@@ -4033,7 +4043,7 @@ export function DashboardPage() {
    LAYOUT PAGE
    ═══════════════════════════════════════════════════════════════════════ */
 export function LayoutPage() {
-  const { t, tr, path } = useI18n()
+  const { t, tr, path, fig } = useI18n()
   return (
     <Page eyebrow={t('nav.group.foundations')} title={t('nav.layout')} lead={t('layout.lead')}>
 
@@ -4118,7 +4128,7 @@ export function LayoutPage() {
           <div>
             <p className="mb-2 font-mono text-10 uppercase tracking-wider text-ink-muted">{t('layout.pat.sidebarMain')}</p>
             <div className="grid grid-cols-4 gap-3">
-              <div className="rounded-xl border border-dashed border-primary-border bg-primary-soft p-4">
+              <div className="rounded-xl border border-dashed border-primary-border bg-primary-soft p-2 sm:p-4">
                 <p className="font-mono text-10 font-semibold text-primary-fg">{t('layout.pat.sidebar')}</p>
                 <div className="mt-3 space-y-2">
                   {[0, 1, 2].map((i) => <div key={i} className="h-7 rounded-lg bg-primary-soft-hover" />)}
@@ -4217,7 +4227,7 @@ export function LayoutPage() {
               <div className="mt-4 grid grid-cols-3 gap-4 rounded-xl bg-ground p-4">
                 {[['18,204', t('layout.block.activeStreams')], ['2.9 M/s', t('layout.block.throughput')], ['$420', t('layout.block.monthlyCost')]].map(([v, l]) => (
                   <div key={l} className="text-center">
-                    <p className="font-display text-xl font-extrabold text-ink">{v}</p>
+                    <p className="font-display text-xl font-extrabold text-ink">{fig(v)}</p>
                     <p className="mt-0.5 text-xs text-ink-muted">{l}</p>
                   </div>
                 ))}
@@ -4260,9 +4270,9 @@ export function LayoutPage() {
             <div className="flex flex-col gap-2">
               {[['gap-1', '4px'], ['gap-2', '8px'], ['gap-3', '12px'], ['gap-4', '16px'], ['gap-6', '24px'], ['gap-8', '32px']].map(([cls, val]) => (
                 <div key={cls} className="flex items-center gap-4">
-                  <span className="w-16 font-mono text-11 text-ink-muted">{cls}</span>
+                  <span className="w-12 shrink-0 font-mono text-11 text-ink-muted sm:w-16">{cls}</span>
                   <div className={`flex ${cls}`}>
-                    {[0, 1, 2].map((i) => <div key={i} className="h-6 w-12 rounded-md bg-primary-border" />)}
+                    {[0, 1, 2].map((i) => <div key={i} className="h-6 w-8 shrink-0 rounded-md bg-primary-border sm:w-12" />)}
                   </div>
                   <span className="font-mono text-10 text-ink-muted">{val}</span>
                 </div>
@@ -4278,7 +4288,7 @@ export function LayoutPage() {
             <Stack gap={3}>
               <p className="font-mono text-11 uppercase tracking-[0.16em] text-ink-muted">Heading</p>
               {([[2, 'h2'], [2, 'h4'], [3, 'h3']] as const).map(([level, size]) => (
-                <Stack key={`${level}-${size}`} direction="horizontal" gap={3} align="baseline">
+                <Stack key={`${level}-${size}`} direction="horizontal" gap={3} align="baseline" wrap>
                   <span className="w-28 shrink-0 font-mono text-11 text-primary-fg">level={level} size={size}</span>
                   <Heading level={level} size={size}>{t('layout.pieces.heading')}</Heading>
                 </Stack>
@@ -4316,7 +4326,7 @@ export function LayoutPage() {
    CARDS PAGE
    ═══════════════════════════════════════════════════════════════════════ */
 export function CardsPage() {
-  const { t, tr } = useI18n()
+  const { t, tr, fig } = useI18n()
   const [selectedCard, setSelectedCard] = useState<string | null>(null)
 
   return (
@@ -4424,7 +4434,7 @@ export function CardsPage() {
                   {up ? <IconArrowUp className="h-3 w-3" /> : <IconArrowDown className="h-3 w-3" />}{delta}
                 </span>
               </div>
-              <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink">{value}</p>
+              <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink">{fig(value)}</p>
               <p className="mt-1 text-xs text-ink-muted">{label}</p>
             </Card>
           ))}
@@ -4550,7 +4560,7 @@ export function CardsPage() {
    CONTENT PAGE
    ═══════════════════════════════════════════════════════════════════════ */
 export function ContentPage() {
-  const { t } = useI18n()
+  const { t, fig } = useI18n()
   return (
     <Page eyebrow={t('nav.group.components')} title={t('nav.content')} lead={t('content.lead')}>
 
@@ -4604,7 +4614,7 @@ export function ContentPage() {
           </div>
           <div>
             <p className="mb-2 font-mono text-10 uppercase tracking-wider text-ink-muted">{t('content.image.rounded')}</p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               {[48, 64, 80, 96].map((sz) => (
                 <div key={sz} className="overflow-hidden rounded-full border-2 border-line" style={{ width: sz, height: sz }}>
                   <img src={photo('photo-1438761681033-6461ffad8d80')} alt="" className="h-full w-full object-cover" />
@@ -4706,7 +4716,7 @@ export function ContentPage() {
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary-fg"><Icon className="h-3.5 w-3.5" /></span>
                   <div>
                     <p className="font-mono text-10 text-ink-muted">{label}</p>
-                    <p className="text-sm font-semibold text-ink">{value}</p>
+                    <p className="text-sm font-semibold text-ink">{fig(value)}</p>
                   </div>
                 </div>
               ))}
@@ -4755,7 +4765,7 @@ export function ContentPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Badge severity={file.severity} size="sm" rounded={false}>{file.type}</Badge>
-                    <span className="font-mono text-11 text-ink-muted">{file.size}</span>
+                    <span className="font-mono text-11 text-ink-muted">{fig(file.size)}</span>
                   </div>
                   <Button size="sm" severity="secondary" variant="outlined" Icon={IconDownload}>{t('content.dl.button')}</Button>
                 </div>
@@ -4781,7 +4791,7 @@ export function ContentPage() {
                     <div className="mt-0.5 flex items-center gap-2">
                       <span className="font-mono text-10 text-ink-muted">{file.type}</span>
                       <span className="h-1 w-1 rounded-full bg-line" />
-                      <span className="font-mono text-10 text-ink-muted">{file.size}</span>
+                      <span className="font-mono text-10 text-ink-muted">{fig(file.size)}</span>
                     </div>
                   </div>
                   <button aria-label={`${t('content.dl.title')} ${file.name}`} className="pance-focus grid h-8 w-8 shrink-0 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary-fg">
@@ -4913,19 +4923,20 @@ function VizStatTile({ label, value, delta, deltaLabel, trend, trendColor = VC[0
   label: string; value: string; delta?: string; deltaLabel?: string;
   trend?: number[]; trendColor?: string; up?: boolean
 }) {
+  const { fig } = useI18n()
   const deltaUp = delta && delta.startsWith('+')
   const isGood  = up ? deltaUp : !deltaUp
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap">
         <p className="text-sm text-ink-muted">{label}</p>
         {trend && <VizSparkline data={trend} color={trendColor} />}
       </div>
       <div>
-        <p className="text-3xl font-bold leading-none tracking-tight text-ink">{value}</p>
+        <p className="text-3xl font-bold leading-none tracking-tight text-ink">{fig(value)}</p>
         {delta && (
-          <p className={`mt-1.5 flex items-center gap-1 text-xs font-medium ${isGood ? 'text-success-fg' : 'text-danger-fg'}`}>
-            <span>{delta}</span>
+          <p className={`mt-1.5 flex flex-wrap items-center gap-x-1 text-xs font-medium ${isGood ? 'text-success-fg' : 'text-danger-fg'}`}>
+            <span>{fig(delta)}</span>
             {deltaLabel && <span className="font-normal text-ink-muted">{deltaLabel}</span>}
           </p>
         )}
@@ -4938,7 +4949,7 @@ function VizStatTile({ label, value, delta, deltaLabel, trend, trendColor = VC[0
    DATA VISUALIZATION PAGE
    ═══════════════════════════════════════════════════════════════════════ */
 export function DataVizPage() {
-  const { t, lang } = useI18n()
+  const { t, lang, fig } = useI18n()
   const chart = useTokenValues(CHART_TOKENS)
   const ratioText = useMemo(() => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), [lang])
   const locale = lang === 'es' ? 'es-CO' : 'en-US'
@@ -5081,7 +5092,7 @@ export function DataVizPage() {
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary-fg">{t('dataviz.stat.heroLabel')}</p>
           <p className="mt-2 text-4xl font-bold leading-none tracking-tight text-ink sm:text-6xl">704<span className="text-2xl font-semibold text-ink-muted sm:text-3xl"> K/s</span></p>
           <p className="mt-3 flex items-center gap-2 text-sm font-medium text-success-fg">
-            <span>+23.4%</span>
+            <span>{fig('+23.4%')}</span>
             <span className="font-normal text-ink-muted">{t('dataviz.stat.vsLastYear')}</span>
           </p>
         </div>

@@ -178,7 +178,7 @@ export const afterquake = define(
     'aq.tl.5': 'Llegan refuerzos militares a Caldas y Risaralda',
     'aq.tl.6': 'Primeros vuelos humanitarios desde Bogotá',
     'aq.tl.7': 'Equipos internacionales de USAR en camino',
-    'aq.tl.8': 'Superados los 10,000 rescatados — las operaciones continúan',
+    'aq.tl.8': 'Superados los 10.000 rescatados — las operaciones continúan',
     'aq.tl.9': '⟵ AHORA — Búsqueda y rescate activos en 3 departamentos',
 
     'aq.upd.0': 'Rescatadas 12 personas bajo los escombros en Manizales, Caldas.',
@@ -219,7 +219,7 @@ export const afterquake = define(
     'aq.badge.quake': 'Terremoto M7.2',
     'aq.badge.region': 'Eje Cafetero, Colombia',
     'aq.title': 'Panel de AfterQuake',
-    'aq.epicenter': 'Epicentro simulado: 5.07°N 75.52°O · Profundidad: 10 km · {date}',
+    'aq.epicenter': 'Epicentro simulado: 5,07°N 75,52°O · Profundidad: 10 km · {date}',
     'aq.elapsed': 'Tiempo transcurrido',
     'aq.updated': 'Última actualización: hace 2 minutos',
 
@@ -293,7 +293,7 @@ export const afterquake = define(
     'aq.urgent.med': 'Atención médica de emergencia',
     'aq.urgent.medBody': 'Hospitales de campaña desplegados en 3 municipios. Traslado de pacientes críticos a Bogotá y Medellín. Se necesitan donaciones de sangre tipo O+.',
     'aq.urgent.evac': 'Evacuación preventiva',
-    'aq.urgent.evacBody': '234,500 personas trasladadas a albergues seguros. Se evacúan las zonas de alto riesgo de deslizamiento en Nariño y Cauca.',
+    'aq.urgent.evacBody': '234.500 personas trasladadas a albergues seguros. Se evacúan las zonas de alto riesgo de deslizamiento en Nariño y Cauca.',
     'aq.urgent.svc': 'Restablecimiento de servicios',
     'aq.urgent.svcBody': 'Agua potable disponible en el 40% de Manizales. Electricidad parcial en Pereira. Gas natural suspendido en toda la región por precaución.',
     'aq.urgent.comms': 'Comunicaciones y coordinación',

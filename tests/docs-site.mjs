@@ -4,9 +4,11 @@
 //  - the template preview reloads with every choice in the View menu
 //  - one View menu holds contrast, direction, density and brand, at every width; the bars keep one of each control
 //  - the Accessibility page is registered, translated and in the browser tests
+//  - Spanish texts write 18.204 and 12,4 %, not the English way, and the line next to "Open source" is never cut
 //  - the home page names the three packages, the four newest charts, the templates and the decision records
 // Usage: node tests/docs-site.mjs
 import fs from 'node:fs'
+import { englishFigures } from './english-figures.mjs'
 
 const root = new URL('..', import.meta.url)
 const read = (f) => (fs.existsSync(new URL(f, root)) ? fs.readFileSync(new URL(f, root), 'utf8') : '')
@@ -94,6 +96,21 @@ for (const n of names) check(new RegExp(`\\b${n}:`).test(siteLabels), `the docs 
 for (const c of showcase.match(/\btext-(?:brand|emerald|sky|amber|rose|violet)-[45]00\b/g) ?? []) check(false, `showcase.tsx uses ${c} for text or icons, under 4.5:1 on white; use the -fg colour of the intent`)
 check(!/'home\.res\.figma\.body': '[^']*\d,\d{3}[^']*variantes/.test(home), 'the Spanish home writes thousands with a comma; Spanish uses a point')
 check(!/ratio: '\d+\.\d:1'/.test(read('src/site/home-sections.tsx')), 'the contrast ratios on the home page do not follow the language')
+
+for (const f of fs.readdirSync(new URL('src/i18n/', root))) {
+  // Each file calls define(english, spanish).
+  const src = read(`src/i18n/${f}`), at = src.search(/^ {2}\},\n {2}\{$/m)
+  if (!/= define\(/.test(src)) continue
+  check(at > 0, `could not find the Spanish texts of src/i18n/${f}`)
+  for (const [, k, text] of src.slice(at).matchAll(/'([\w.-]+)': (?:'((?:[^'\\]|\\.)*)'|"[^"]*")/g))
+    for (const n of englishFigures(text ?? '')) check(false, `the Spanish text ${k} writes ${n} the English way`)
+}
+const { figureText } = await import('../src/i18n/figure.ts')
+for (const [text, es] of [['18,204', '18.204'], ['+12.4%', '+12,4%'], ['1.4 M/s', '1,4 M/s'], ['$1,284.50', '$1.284,50'], ['3 of 4', '3 of 4']])
+  check(figureText(text, 'es') === es && figureText(text, 'en') === text, `figureText must write ${text} as ${es} in Spanish and leave English alone`)
+// Cut text reads as a mistake, so the note shows whole or not at all (tests/page-fit.mjs looks at every width).
+const tagline = app.slice(app.indexOf('data-pance-tagline'), app.indexOf("t('shell.openSourceNote')"))
+check(/flex-wrap/.test(tagline) && /overflow-hidden/.test(tagline) && /whitespace-nowrap/.test(tagline) && !/truncate/.test(tagline), 'the line next to "Open source" can show cut off; let it wrap out of view instead')
 
 // A fixed step stays light or dark whatever the theme, so on a themed surface the text can vanish (white on pale blue in dark).
 // Fine when the same class list also sets its own fixed background.

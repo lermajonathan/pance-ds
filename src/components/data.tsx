@@ -6,6 +6,7 @@ import { focus, SERIES_BG, TONE, type Severity } from './shared'
 import { hitArea } from './a11y'
 import { useCountUp } from './motion'
 import { Progress, Skeleton } from './feedback'
+import { numberText } from './number-text'
 
 /* ── Delta ──────────────────────────────────────────────────────────────────
    Change versus a previous period. Direction is shown by an arrow and spoken by
@@ -13,7 +14,7 @@ import { Progress, Skeleton } from './feedback'
 export function Delta({
   value,
   upIsGood = true,
-  format = (n) => `${Math.abs(n)}%`,
+  format: givenFormat,
 }: {
   /** Signed change, e.g. 12.4 or -3.8. */
   value: number
@@ -22,6 +23,7 @@ export function Delta({
   format?: (n: number) => string
 }) {
   const l = useLabels()
+  const format = givenFormat ?? ((n: number) => `${numberText(Math.abs(n), l.locale)}%`)
   const flat = value === 0
   const up = value > 0
   const good = flat ? undefined : upIsGood ? up : !up
@@ -75,7 +77,7 @@ export function Sparkline({
   const y = (v: number) => h - 3 - ((v - min) / span) * (h - 6)
   const x = (i: number) => (pts.length === 1 ? w / 2 : (i / (pts.length - 1)) * w)
   const line = pts.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
-  const name = label ?? `${l.trend}: ${pts[0]} → ${pts[pts.length - 1]}`
+  const name = label ?? `${l.trend}: ${numberText(pts[0], l.locale)} → ${numberText(pts[pts.length - 1], l.locale)}`
   const flat = max === min
   return (
     <svg role="img" aria-label={name} data-pance-plot viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={`shrink-0 overflow-visible ${box}`}>
@@ -226,7 +228,7 @@ export function MetricCard({
   }
 
   if (variant === 'goal' && goal) {
-    const fmt = goal.format ?? ((n: number) => n.toLocaleString())
+    const fmt = goal.format ?? ((n: number) => numberText(n, l.locale))
     const pct = Math.min(100, Math.round((goal.current / goal.target) * 100))
     const severity: Severity = pct >= 90 ? 'success' : pct >= 60 ? 'primary' : 'warning'
     return (

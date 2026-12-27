@@ -289,7 +289,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `labels` | `string[]` | **required** |  |
 | `series` | `Series[]` | **required** |  |
 | `height` | `number` | `260` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `mode` | `"grouped" \| "stacked"` | `'grouped'` |  |
 
 #### Accessibility
@@ -1134,7 +1134,7 @@ Source: [`src/components/data.tsx`](https://github.com/lermajonathan/pance-ds/bl
 |---|---|---|---|
 | `value` | `number` | **required** | Signed change, e.g. 12.4 or -3.8. |
 | `upIsGood` | `boolean` | `true` | Set to false when an increase is bad (error rate, churn, cost). |
-| `format` | `((n: number) => string)` | `(n) => `${Math.abs(n)}%`` |  |
+| `format` | `((n: number) => string)` |  |  |
 
 #### Accessibility
 
@@ -1175,7 +1175,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `data` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -1257,7 +1257,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `slices` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `size` | `number` | `180` |  |
 
 #### Accessibility
@@ -1598,7 +1598,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `stages` | `FunnelStage[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -1689,7 +1689,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `rows` | `string[]` | **required** |  |
 | `cols` | `string[]` | **required** |  |
 | `data` | `number[][]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -2021,7 +2021,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `labels` | `string[]` | **required** |  |
 | `series` | `Series[]` | **required** |  |
 | `height` | `number` | `260` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -2844,7 +2844,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `series` | `RadarSeries[]` | **required** |  |
 | `max` | `number` |  |  |
 | `size` | `number` | `320` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -3124,7 +3124,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `data` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `unit` | `string` |  |  |
 
 #### Accessibility
@@ -3171,7 +3171,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `nodes` | `SankeyNode[]` | **required** |  |
 | `links` | `SankeyLink[]` | **required** |  |
 | `height` | `number` | `320` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -3218,8 +3218,8 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `points` | `ScatterPoint[]` | **required** |  |
 | `xLabel` | `string` | **required** |  |
 | `yLabel` | `string` | **required** |  |
-| `formatX` | `ChartFormat` | `compact` |  |
-| `formatY` | `ChartFormat` | `compact` |  |
+| `formatX` | `ChartFormat` |  |  |
+| `formatY` | `ChartFormat` |  |  |
 | `height` | `number` | `280` |  |
 
 #### Accessibility
@@ -3752,7 +3752,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `subtitle` | `string` |  |  |
 | `stages` | `string[]` | **required** |  |
 | `rows` | `StageBarRow[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 

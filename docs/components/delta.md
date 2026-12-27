@@ -22,7 +22,7 @@ Source: [`src/components/data.tsx`](../../src/components/data.tsx) · Tokens: `m
 |---|---|---|---|
 | `value` | `number` | **required** | Signed change, e.g. 12.4 or -3.8. |
 | `upIsGood` | `boolean` | `true` | Set to false when an increase is bad (error rate, churn, cost). |
-| `format` | `((n: number) => string)` | `(n) => `${Math.abs(n)}%`` |  |
+| `format` | `((n: number) => string)` |  |  |
 
 ## Accessibility
 

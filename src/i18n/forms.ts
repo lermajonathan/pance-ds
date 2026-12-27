@@ -251,7 +251,7 @@ export const forms = define(
     'forms.states.filled': 'Con valor',
     'forms.states.filledHint': 'Valor ingresado, sin foco.',
     'forms.states.focus': 'Foco',
-    'forms.states.focusHint': 'Anillo aquatic + borde brand de 1.5px.',
+    'forms.states.focusHint': 'Anillo aquatic + borde brand de 1,5 px.',
     'forms.states.notifEmail': 'Correo de notificaciones',
     'forms.states.emailError': 'Ingresa un correo de trabajo válido.',
     'forms.states.emailOk': 'Correo confirmado',

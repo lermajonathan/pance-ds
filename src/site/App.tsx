@@ -294,12 +294,13 @@ function Shell() {
 
           <header className="sticky top-0 z-20 hidden h-20 items-center justify-between gap-6 border-b border-line bg-ground/80 px-6 backdrop-blur-md lg:flex xl:px-8">
             {isHome ? (
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1.5 font-mono text-11 font-semibold uppercase tracking-[0.12em] text-primary-fg ring-1 ring-inset ring-primary-border">
+              // One line high: when the note does not fit whole, it wraps to a second line that is out of view, so it is never cut mid-word.
+              <div data-pance-tagline className="flex h-8 min-w-0 flex-wrap items-center gap-x-3 gap-y-8 overflow-hidden px-px">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-soft px-3 py-1.5 font-mono text-11 font-semibold uppercase tracking-[0.12em] text-primary-fg ring-1 ring-inset ring-primary-border">
                   <IconCheckCircle size={14} weight="bold" />
                   {t('shell.openSource')}
                 </span>
-                <p className="hidden min-w-0 truncate text-sm text-ink-muted 2xl:block">{t('shell.openSourceNote')}</p>
+                <p className="hidden whitespace-nowrap text-sm text-ink-muted 2xl:block">{t('shell.openSourceNote')}</p>
               </div>
             ) : (
               <div className="min-w-0">
