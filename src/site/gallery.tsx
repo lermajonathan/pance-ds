@@ -123,7 +123,6 @@ function ProgressDemo() {
       </div>
       <Steps
         label={t('gallery.ui.stepFlow')} current={1}
-        statusText={{ complete: t('gallery.ui.stepDone'), error: t('gallery.ui.stepError') }}
         steps={[{ label: t('gallery.ui.stepDraft') }, { label: t('gallery.ui.stepReview') }, { label: t('gallery.ui.stepLive') }]}
       />
     </div>

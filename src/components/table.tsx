@@ -34,7 +34,7 @@ export function Pagination({
   const prev = <button type="button" aria-label={l.previousPage} disabled={page <= 1} onClick={() => onChange(page - 1)} className={btn}><IconChevron aria-hidden className="size-4 [scale:calc(-1*var(--pance-dir))_1]" /></button>
   const next = <button type="button" aria-label={l.nextPage} disabled={page >= pages} onClick={() => onChange(page + 1)} className={btn}><IconChevron aria-hidden className="size-4 [scale:var(--pance-dir)_1]" /></button>
   return (
-    <nav aria-label={label ?? l.pagination} className="flex items-center gap-1">
+    <nav aria-label={label ?? l.pagination} className="flex flex-wrap items-center gap-1">
       {prev}
       {compact ? (
         <span aria-current="page" className="px-2 font-mono text-sm text-ink-soft"><span className="font-semibold text-ink">{page}</span> / {pages}</span>

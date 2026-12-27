@@ -25,7 +25,7 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `stages` | `FunnelStage[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 ## Accessibility
 

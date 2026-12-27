@@ -82,6 +82,25 @@ if (m) {
   eq(sankeyLayout({ nodes, links: [...links, { source: 'lost', target: 'org', value: 5 }], width: 400, height: 220 }).cycle, true, 'a cycle is reported and not laid out')
 }
 
+// Numbers a component writes on its own follow the language of the labels, never the browser.
+let nt = null
+try { nt = await import('../src/components/number-text.ts') } catch (e) { check(false, `src/components/number-text.ts cannot be imported: ${e.message.split('\n')[0]}`) }
+if (nt) {
+  const { numberText, compactText } = nt
+  const plain = (s) => s.replace(/\s/g, ' ')
+  eq(numberText(4200, 'en-US'), '4,200', 'thousands in English')
+  eq(numberText(4200, 'es-CO'), '4.200', 'thousands in Spanish')
+  eq(numberText(1.5, 'es-CO', { maximumFractionDigits: 1 }), '1,5', 'decimals in Spanish')
+  eq(numberText(1234.5, 'not a locale'), '1,234.5', 'a locale that does not exist falls back to English instead of breaking the chart')
+  eq(compactText(2500, 'en-US'), '2.5K', 'short thousands in English')
+  eq(plain(compactText(2500, 'es-CO')), '2,5 K', 'short thousands in Spanish')
+  eq(plain(compactText(18200, 'es-CO')), '18,2 K', 'one axis writes thousands with the same letter')
+  eq(compactText(12, 'en-US'), '12', 'small numbers stay whole')
+}
+const src = (await import('node:fs')).readFileSync(new URL('../src/components/charts.tsx', import.meta.url), 'utf8')
+check(!/toLocaleString\(\)|toLocaleString\(undefined|NumberFormat\(undefined|NumberFormat\(\)/.test(src), 'charts.tsx formats a number with the language of the browser; use number-text.ts with labels.locale')
+check(/<div [^\n]*relative w-full min-w-0[^\n]*\n\s*<svg[^\n]*absolute/.test(src.slice(src.indexOf('export function ScatterChart'))), 'the ScatterChart drawing must not hold its column open: it starts at 600 px and a narrow page would run off the screen')
+
 if (failures.length) {
   console.error(failures.map((f) => `  ✗ ${f}`).join('\n'))
   console.error(`\n${failures.length} chart logic checks failed`)

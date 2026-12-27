@@ -18,20 +18,20 @@ const AR = {
 }
 
 function Sample({ dir }: { dir: 'ltr' | 'rtl' }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const ar = dir === 'rtl'
-  const tabs = ar ? AR.tabs : ['All', 'Active', 'Archived']
-  const [tab, setTab] = useState(tabs[0])
+  const tabs = ar ? AR.tabs : [t('rtl.try.tab.all'), t('rtl.try.tab.active'), t('rtl.try.tab.archived')]
+  const [tab, setTab] = useState(0)
   const [on, setOn] = useState(true)
   const [vol, setVol] = useState(40)
   const [page, setPage] = useState(2)
   const alerts = ar ? AR.alerts : t('rtl.try.alerts')
   const volume = ar ? AR.volume : t('rtl.try.volume')
   return (
-    <div dir={dir} lang={ar ? 'ar' : 'en'} className="flex min-w-0 flex-col gap-5 rounded-xl border border-line bg-canvas p-5">
+    <div dir={dir} lang={ar ? 'ar' : lang} className="flex min-w-0 flex-col gap-5 rounded-xl border border-line bg-canvas p-5">
       <p className="font-mono text-11 font-medium uppercase tracking-[0.18em] text-ink-muted">{t(ar ? 'rtl.try.rtl' : 'rtl.try.ltr')}</p>
       <Input Icon={IconSearch} placeholder={ar ? AR.search : t('rtl.try.search')} aria-label={ar ? AR.search : t('rtl.try.search')} />
-      <Tabs tabs={tabs} value={tab} onChange={setTab} label={ar ? AR.search : t('rtl.try.search')} />
+      <Tabs tabs={tabs} value={tabs[tab]} onChange={(v) => setTab(tabs.indexOf(v))} label={ar ? AR.search : t('rtl.try.search')} />
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm text-ink">{alerts}</span>
         <Toggle on={on} onChange={setOn} label={alerts} />

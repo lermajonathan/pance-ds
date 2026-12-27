@@ -25,7 +25,7 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `rows` | `string[]` | **required** |  |
 | `cols` | `string[]` | **required** |  |
 | `data` | `number[][]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 ## Accessibility
 

@@ -23,7 +23,7 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `slices` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `size` | `number` | `180` |  |
 
 ## Accessibility

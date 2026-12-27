@@ -151,7 +151,7 @@ Source: [`src/components/avatar.tsx`](https://github.com/lermajonathan/pance-ds/
 | `status` | `AvatarStatus` |  |  |
 | `square` | `boolean` |  |  |
 | `decorative` | `boolean` |  | Set when the name is already shown as text next to the avatar, so screen readers don't hear it twice. |
-| `statusLabel` | `string` |  | Spoken status, e.g. a translated "Online". Defaults to the status key. |
+| `statusLabel` | `string` |  | Spoken status, for a wording of your own. Defaults to `statusOnline`, `statusAway`, `statusBusy` and `statusOffline` of the `PanceProvider` labels. |
 
 #### Accessibility
 
@@ -289,7 +289,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `labels` | `string[]` | **required** |  |
 | `series` | `Series[]` | **required** |  |
 | `height` | `number` | `260` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `mode` | `"grouped" \| "stacked"` | `'grouped'` |  |
 
 #### Accessibility
@@ -1134,7 +1134,7 @@ Source: [`src/components/data.tsx`](https://github.com/lermajonathan/pance-ds/bl
 |---|---|---|---|
 | `value` | `number` | **required** | Signed change, e.g. 12.4 or -3.8. |
 | `upIsGood` | `boolean` | `true` | Set to false when an increase is bad (error rate, churn, cost). |
-| `format` | `((n: number) => string)` | `(n) => `${Math.abs(n)}%`` |  |
+| `format` | `((n: number) => string)` |  |  |
 
 #### Accessibility
 
@@ -1175,7 +1175,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `data` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -1257,7 +1257,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `slices` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `size` | `number` | `180` |  |
 
 #### Accessibility
@@ -1598,7 +1598,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `stages` | `FunnelStage[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -1689,7 +1689,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `rows` | `string[]` | **required** |  |
 | `cols` | `string[]` | **required** |  |
 | `data` | `number[][]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -2021,7 +2021,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `labels` | `string[]` | **required** |  |
 | `series` | `Series[]` | **required** |  |
 | `height` | `number` | `260` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -2710,8 +2710,8 @@ Source: [`src/components/forms.tsx`](https://github.com/lermajonathan/pance-ds/b
 | `length` | `number` | `6` |  |
 | `onComplete` | `((pin: string) => void)` |  |  |
 | `error` | `boolean` |  |  |
-| `label` | `string` | `'Verification code'` | Name of the group (translate it). |
-| `digitLabel` | `((n: number, total: number) => string)` | `(n, total) => `Digit ${n} of ${total}`` | Name of each box (translate it). |
+| `label` | `string` |  | Name of the group. Defaults to `pinCode` of the `PanceProvider` labels. |
+| `digitLabel` | `((n: number, total: number) => string)` |  | Name of each box. Defaults to `pinDigit` of the `PanceProvider` labels. |
 
 #### Accessibility
 
@@ -2844,7 +2844,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `series` | `RadarSeries[]` | **required** |  |
 | `max` | `number` |  |  |
 | `size` | `number` | `320` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -3124,7 +3124,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `title` | `string` | **required** |  |
 | `subtitle` | `string` |  |  |
 | `data` | `{ label: string; value: number; }[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 | `unit` | `string` |  |  |
 
 #### Accessibility
@@ -3171,7 +3171,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `nodes` | `SankeyNode[]` | **required** |  |
 | `links` | `SankeyLink[]` | **required** |  |
 | `height` | `number` | `320` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -3218,8 +3218,8 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `points` | `ScatterPoint[]` | **required** |  |
 | `xLabel` | `string` | **required** |  |
 | `yLabel` | `string` | **required** |  |
-| `formatX` | `ChartFormat` | `compact` |  |
-| `formatY` | `ChartFormat` | `compact` |  |
+| `formatX` | `ChartFormat` |  |  |
+| `formatY` | `ChartFormat` |  |  |
 | `height` | `number` | `280` |  |
 
 #### Accessibility
@@ -3752,7 +3752,7 @@ Source: [`src/components/charts.tsx`](https://github.com/lermajonathan/pance-ds/
 | `subtitle` | `string` |  |  |
 | `stages` | `string[]` | **required** |  |
 | `rows` | `StageBarRow[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 #### Accessibility
 
@@ -3797,7 +3797,7 @@ Source: [`src/components/navigation.tsx`](https://github.com/lermajonathan/pance
 | `current` | `number` | **required** |  |
 | `orientation` | `"horizontal" \| "vertical"` | `'horizontal'` |  |
 | `label` | `string` |  | Accessible name of the list, e.g. "Onboarding progress". |
-| `statusText` | `{ complete: string; error: string; }` | `{ complete: 'completed', error: 'has an error' }` | Screen-reader suffix for complete and error steps (translate it). |
+| `statusText` | `{ complete: string; error: string; }` |  | Screen-reader suffix for complete and error steps. Defaults to `stepCompleted` and `stepError` of the `PanceProvider` labels. |
 
 #### Accessibility
 
@@ -4255,7 +4255,7 @@ Source: [`src/components/feedback.tsx`](https://github.com/lermajonathan/pance-d
 |---|---|---|---|
 | `toasts` | `ToastItem[]` | **required** |  |
 | `onDismiss` | `(id: string) => void` | **required** |  |
-| `label` | `string` | `'Notifications'` | Name of the notifications landmark. |
+| `label` | `string` |  | Name of the notifications landmark. Defaults to `notifications` of the `PanceProvider` labels. |
 
 #### Accessibility
 

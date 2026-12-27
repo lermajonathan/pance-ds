@@ -25,7 +25,7 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `subtitle` | `string` |  |  |
 | `stages` | `string[]` | **required** |  |
 | `rows` | `StageBarRow[]` | **required** |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 ## Accessibility
 

@@ -31,6 +31,7 @@ import { modes } from './modes'
 import { contrast } from './contrast'
 import { accessibility } from './accessibility'
 import { templates } from './templates'
+import { figureText } from './figure'
 
 export type Lang = 'en' | 'es'
 export const LANGS: { code: Lang; short: string; name: string }[] = [
@@ -62,6 +63,8 @@ type Ctx = {
   t: (key: Key, vars?: Vars) => string
   /** Like t(), but `backticked` segments render as inline code. */
   tr: (key: Key, vars?: Vars) => ReactNode
+  /** A sample figure written the English way ("18,204", "+12.4%"), with the separators of the page language. */
+  fig: (text: string) => string
   setLang: (l: Lang) => void
   /** Language-prefixed path for a page key ('home' → /en). */
   path: (page: string) => string
@@ -98,7 +101,9 @@ export function LangProvider({ lang, children }: { lang: Lang; children: ReactNo
 
   const path = useCallback((page: string) => (page === 'home' ? `/${lang}` : `/${lang}/${page}`), [lang])
 
-  const value = useMemo(() => ({ lang, t, tr, setLang, path }), [lang, t, tr, setLang, path])
+  const fig = useCallback((text: string) => figureText(text, lang), [lang])
+
+  const value = useMemo(() => ({ lang, t, tr, fig, setLang, path }), [lang, t, tr, fig, setLang, path])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }
 

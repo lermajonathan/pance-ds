@@ -57,7 +57,7 @@ export const release = define(
     'release.4.body': 'Cuatro gradientes decorativos (brand, hero, surface soft y fade) como variables CSS y utilidades de Tailwind, con valores claro y oscuro. Página nueva de Gradientes y estilos de relleno en Figma.',
     'release.5.version': 'v1.4.0',
     'release.5.title': 'La librería de Figma está en Figma Community',
-    'release.5.body': '88 componentes, 878 variables y 1,027 variantes, en claro y oscuro, reflejo del código. Gratis para duplicar.',
+    'release.5.body': '88 componentes, 878 variables y 1.027 variantes, en claro y oscuro, reflejo del código. Gratis para duplicar.',
     'release.6.version': 'v1.4.0',
     'release.6.title': 'Un segundo ícono en Button',
     'release.6.body': 'TrailingIcon muestra un ícono después del texto, por ejemplo Descargar con una flecha. Los calendarios ganan la opción con borde.',

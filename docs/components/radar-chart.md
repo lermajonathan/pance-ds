@@ -27,7 +27,7 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `series` | `RadarSeries[]` | **required** |  |
 | `max` | `number` |  |  |
 | `size` | `number` | `320` |  |
-| `format` | `ChartFormat` | `compact` |  |
+| `format` | `ChartFormat` |  |  |
 
 ## Accessibility
 

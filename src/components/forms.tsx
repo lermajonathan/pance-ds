@@ -1,6 +1,7 @@
 /* Pance · Form inputs — Input, NumberField, TimeField, Field, Textarea, InputGroup, RangeSlider, FileDropzone, PinInput, InlineEdit, Combobox, Select, TagInput */
 import { createContext, createElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes, type KeyboardEvent, type ClipboardEvent } from 'react'
 import { useLabels } from './labels'
+import { numberText } from './number-text'
 import { IconAlert, IconCheck, IconCheckCircle, IconChevronDown, IconEdit, IconEye, IconEyeOff, IconMinus, IconPlus, IconSearch, IconX, type IconType } from '../icons'
 import { focus, warnDeprecated } from './shared'
 import { CloseButton } from './close-button'
@@ -867,7 +868,7 @@ export function FileDropzone({
           {files.map((f, i) => (
             <li key={i} className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
               <span className="truncate text-ink-soft">{f.name}</span>
-              <span className="ms-3 shrink-0 font-mono text-11 text-ink-muted">{(f.size / 1024).toFixed(1)} KB</span>
+              <span className="ms-3 shrink-0 font-mono text-11 text-ink-muted">{numberText(f.size / 1024, tt.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB</span>
               <button
                 type="button"
                 onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
@@ -889,17 +890,18 @@ export function PinInput({
   length = 6,
   onComplete,
   error,
-  label = 'Verification code',
-  digitLabel = (n, total) => `Digit ${n} of ${total}`,
+  label,
+  digitLabel,
 }: {
   length?: number
   onComplete?: (pin: string) => void
   error?: boolean
-  /** Name of the group (translate it). */
+  /** Name of the group. Defaults to `pinCode` of the `PanceProvider` labels. */
   label?: string
-  /** Name of each box (translate it). */
+  /** Name of each box. Defaults to `pinDigit` of the `PanceProvider` labels. */
   digitLabel?: (n: number, total: number) => string
 }) {
+  const tt = useLabels()
   const [values, setValues] = useState<string[]>(Array(length).fill(''))
   const refs = useRef<(HTMLInputElement | null)[]>([])
   const a11y = useFieldControl({ error })
@@ -934,12 +936,12 @@ export function PinInput({
   }
 
   return (
-    <div role="group" aria-labelledby={labelId} aria-label={labelId ? undefined : label} aria-describedby={a11y['aria-describedby']} className="flex gap-1.5 sm:gap-2">
+    <div role="group" aria-labelledby={labelId} aria-label={labelId ? undefined : label ?? tt.pinCode} aria-describedby={a11y['aria-describedby']} className="flex gap-1.5 sm:gap-2">
       {values.map((v, i) => (
         <input
           key={i}
           id={i === 0 ? a11y.id : undefined}
-          aria-label={digitLabel(i + 1, length)}
+          aria-label={(digitLabel ?? tt.pinDigit)(i + 1, length)}
           aria-invalid={a11y['aria-invalid']}
           autoComplete={i === 0 ? 'one-time-code' : 'off'}
           ref={(el) => { refs.current[i] = el }}

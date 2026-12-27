@@ -10,6 +10,7 @@ import { useLabels } from './labels'
 import { focus, SERIES_BG, SERIES_FILL, SERIES_MARKERS, SERIES_STROKE, warnDev, type SeriesMarker } from './shared'
 import { axisLabels, funnelSteps, radarIssues, radarPoint, sankeyLayout, stageShares, type FunnelStage, type FunnelStep, type SankeyLink, type SankeyNode, type SankeyNodeBox } from './chart-logic'
 import { hitArea } from './a11y'
+import { compactText, numberText } from './number-text'
 
 /* ── helpers ────────────────────────────────────────────────────────────── */
 const M = { t: 16, r: 16, b: 36, l: 48 }
@@ -39,7 +40,11 @@ function useWidth<T extends HTMLElement>(fallback = 600) {
 }
 
 export type ChartFormat = (n: number) => string
-const compact: ChartFormat = (n) => new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(n)
+/** Charts write their values in the language of the page (`labels.locale`), unless they get a `format`. */
+function useFormat(format?: ChartFormat): ChartFormat {
+  const { locale } = useLabels()
+  return format ?? ((n) => compactText(n, locale))
+}
 
 /** Roving index for arrow-key navigation across `count` points. */
 function useActive(count: number, step = 1, vertical = false) {
@@ -196,7 +201,8 @@ function Axes({ ticks, yMax, format, labels, xAt, plotW, plotH, minGap = 64 }: {
 }
 
 /* ── LineChart ──────────────────────────────────────────────────────────── */
-export function LineChart({ title, subtitle, labels, series, height = 260, format = compact }: CartesianProps) {
+export function LineChart({ title, subtitle, labels, series, height = 260, format: givenFormat }: CartesianProps) {
+  const format = useFormat(givenFormat)
   const [ref, w] = useWidth<HTMLDivElement>()
   const { active, setActive, onKeyDown } = useActive(labels.length)
   const plotW = w - M.l - M.r, plotH = height - M.t - M.b
@@ -241,7 +247,8 @@ export function LineChart({ title, subtitle, labels, series, height = 260, forma
 }
 
 /* ── BarChart: vertical, grouped or stacked ─────────────────────────────── */
-export function BarChart({ title, subtitle, labels, series, height = 260, format = compact, mode = 'grouped' }: CartesianProps & { mode?: 'grouped' | 'stacked' }) {
+export function BarChart({ title, subtitle, labels, series, height = 260, format: givenFormat, mode = 'grouped' }: CartesianProps & { mode?: 'grouped' | 'stacked' }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const [ref, w] = useWidth<HTMLDivElement>()
   const pid = useId().replace(/:/g, '')
@@ -296,7 +303,8 @@ export function BarChart({ title, subtitle, labels, series, height = 260, format
 }
 
 /* ── RankedBarChart: horizontal, one series, value written on each bar ──── */
-export function RankedBarChart({ title, subtitle, data, format = compact, unit }: { title: string; subtitle?: string; data: { label: string; value: number }[]; format?: ChartFormat; unit?: string }) {
+export function RankedBarChart({ title, subtitle, data, format: givenFormat, unit }: { title: string; subtitle?: string; data: { label: string; value: number }[]; format?: ChartFormat; unit?: string }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const { active, setActive, onKeyDown } = useActive(data.length)
   const max = Math.max(...data.map((d) => d.value)) || 1
@@ -321,7 +329,8 @@ export function RankedBarChart({ title, subtitle, data, format = compact, unit }
 }
 
 /* ── DivergingBarChart: positive and negative around a zero line ────────── */
-export function DivergingBarChart({ title, subtitle, data, format = compact }: { title: string; subtitle?: string; data: { label: string; value: number }[]; format?: ChartFormat }) {
+export function DivergingBarChart({ title, subtitle, data, format: givenFormat }: { title: string; subtitle?: string; data: { label: string; value: number }[]; format?: ChartFormat }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const { active, setActive, onKeyDown } = useActive(data.length)
   const max = Math.max(...data.map((d) => Math.abs(d.value))) || 1
@@ -352,7 +361,8 @@ export function DivergingBarChart({ title, subtitle, data, format = compact }: {
 }
 
 /* ── Heatmap: intensity of one series across rows × columns ─────────────── */
-export function Heatmap({ title, subtitle, rows, cols, data, format = compact }: { title: string; subtitle?: string; rows: string[]; cols: string[]; data: number[][]; format?: ChartFormat }) {
+export function Heatmap({ title, subtitle, rows, cols, data, format: givenFormat }: { title: string; subtitle?: string; rows: string[]; cols: string[]; data: number[][]; format?: ChartFormat }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const [pos, setPos] = useState<[number, number] | null>(null)
   const flat = data.flat(), lo = Math.min(...flat), hi = Math.max(...flat)
@@ -395,7 +405,8 @@ export function Heatmap({ title, subtitle, rows, cols, data, format = compact }:
 }
 
 /* ── DonutChart: parts of a whole; every slice is named with its share ─── */
-export function DonutChart({ title, subtitle, slices, format = compact, size = 180 }: { title: string; subtitle?: string; slices: { label: string; value: number }[]; format?: ChartFormat; size?: number }) {
+export function DonutChart({ title, subtitle, slices, format: givenFormat, size = 180 }: { title: string; subtitle?: string; slices: { label: string; value: number }[]; format?: ChartFormat; size?: number }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const { active, setActive, onKeyDown } = useActive(slices.length)
   const total = slices.reduce((a, s) => a + s.value, 0) || 1
@@ -432,9 +443,10 @@ export function DonutChart({ title, subtitle, slices, format = compact, size = 1
 /* ── ScatterChart ───────────────────────────────────────────────────────── */
 export type ScatterPoint = { label: string; x: number; y: number }
 
-export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX = compact, formatY = compact, height = 280 }: {
+export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX: givenX, formatY: givenY, height = 280 }: {
   title: string; subtitle?: string; points: ScatterPoint[]; xLabel: string; yLabel: string; formatX?: ChartFormat; formatY?: ChartFormat; height?: number
 }) {
+  const formatX = useFormat(givenX), formatY = useFormat(givenY)
   const l = useLabels()
   const [ref, width] = useWidth<HTMLDivElement>()
   const { active, setActive, onKeyDown } = useActive(points.length)
@@ -450,8 +462,9 @@ export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX 
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={points[active].label} items={[{ i: 0, name: xLabel, value: formatX(points[active].x) }, { i: 1, name: yLabel, value: formatY(points[active].y) }]} />}
     >
-      <div ref={ref} dir="ltr" data-pance-plot="surface">
-        <svg width={width} height={height} aria-hidden role="presentation">
+      {/* Out of the flow, like the other plots: a drawing in the flow would hold its column open and push the page sideways on a phone. */}
+      <div ref={ref} dir="ltr" data-pance-plot="surface" className="relative w-full min-w-0" style={{ height }}>
+        <svg width={width} height={height} className="absolute start-0 top-0" aria-hidden role="presentation">
           <g transform={`translate(${M.l},${M.t})`}>
             {yTicks.map((t) => (
               <g key={`y${t}`}>
@@ -478,7 +491,7 @@ export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX 
 }
 
 /* ── shared by the block 3 charts (DDR-DS-039) ──────────────────────────── */
-const percentOf = (locale: string) => (r: number) => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: r > 0 && r < 0.1 ? 1 : 0 }).format(r)
+const percentOf = (locale: string) => (r: number) => numberText(r, locale, { style: 'percent', maximumFractionDigits: r > 0 && r < 0.1 ? 1 : 0 })
 
 function TextReadout({ heading, parts }: { heading: string; parts: string[] }) {
   return (
@@ -494,7 +507,8 @@ export type FunnelChartStage = FunnelStage
 
 /** Centred bars joined by bands, one per stage, with each stage's share of the first stage and of the stage before it
  *  written out. Use it for 3 stages or more, where each stage is part of the one before (DDR-DS-039). */
-export function FunnelChart({ title, subtitle, stages, format = compact }: { title: string; subtitle?: string; stages: FunnelChartStage[]; format?: ChartFormat }) {
+export function FunnelChart({ title, subtitle, stages, format: givenFormat }: { title: string; subtitle?: string; stages: FunnelChartStage[]; format?: ChartFormat }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const pct = percentOf(l.locale)
   const steps = funnelSteps(stages)
@@ -549,9 +563,10 @@ export type RadarSeries = { name: string; values: number[] }
 
 /** One polygon per series over 3 to 8 axes that share a scale. At most 3 series; with more, or when exact
  *  comparison matters, use grouped bars (DDR-DS-039). */
-export function RadarChart({ title, subtitle, axes, series, max, size = 320, format = compact }: {
+export function RadarChart({ title, subtitle, axes, series, max, size = 320, format: givenFormat }: {
   title: string; subtitle?: string; axes: string[]; series: RadarSeries[]; max?: number; size?: number; format?: ChartFormat
 }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const issues = radarIssues(axes.length, series.length)
   useEffect(() => { if (issues.length) warnDev(`RadarChart:${issues.join(',')}`, `RadarChart works with 3 to 8 axes and at most 3 series (got ${axes.length} axes and ${series.length} series). Use grouped bars instead.`) }, [issues.join(','), axes.length, series.length])
@@ -613,9 +628,10 @@ export type { SankeyNode, SankeyLink }
 
 /** Flows from left to right between named nodes, with link thickness proportional to value. No cycles: a flow that
  *  comes back to a node it left cannot be drawn left to right (DDR-DS-039). */
-export function SankeyChart({ title, subtitle, nodes, links, height = 320, format = compact }: {
+export function SankeyChart({ title, subtitle, nodes, links, height = 320, format: givenFormat }: {
   title: string; subtitle?: string; nodes: SankeyNode[]; links: SankeyLink[]; height?: number; format?: ChartFormat
 }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const [ref, w] = useWidth<HTMLDivElement>()
   const nodeW = 12
@@ -684,7 +700,8 @@ export type StageBarRow = { label: string; values: number[] }
 
 /** One bar per row, split into the share of each stage (100% stacked). Each stage has its colour and a pattern,
  *  so stages are never told apart by colour alone (DDR-DS-039). */
-export function StageBarChart({ title, subtitle, stages, rows, format = compact }: { title: string; subtitle?: string; stages: string[]; rows: StageBarRow[]; format?: ChartFormat }) {
+export function StageBarChart({ title, subtitle, stages, rows, format: givenFormat }: { title: string; subtitle?: string; stages: string[]; rows: StageBarRow[]; format?: ChartFormat }) {
+  const format = useFormat(givenFormat)
   const l = useLabels()
   const pid = useId().replace(/:/g, '')
   const [ref, w] = useWidth<HTMLUListElement>()
@@ -710,7 +727,7 @@ export function StageBarChart({ title, subtitle, stages, rows, format = compact 
         {rows.map((r, i) => {
           let acc = 0
           return (
-            <li key={r.label} className={`grid grid-cols-[7rem_1fr] items-center gap-3 ${pos === null || pos[0] === i ? '' : 'opacity-60'}`}>
+            <li key={r.label} className={`grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-3 ${pos === null || pos[0] === i ? '' : 'opacity-60'}`}>
               <span className="truncate text-xs text-(--pance-color-dataviz-ink-muted)">{r.label}</span>
               <svg data-pance-plot aria-hidden role="presentation" width={barW} height={24} className="block">
                 <Patterns id={`${pid}-${i}`} count={stages.length} />
@@ -744,7 +761,7 @@ export function Meter({ label, value, max = 100, unit = '', severity = 'default'
   label: string; value: number; max?: number; unit?: string; severity?: MeterSeverity; format?: (n: number) => string
 }) {
   const l = useLabels()
-  const fmt = format ?? ((n: number) => n.toLocaleString())
+  const fmt = format ?? ((n: number) => numberText(n, l.locale))
   const pct = Math.max(0, Math.min(100, (value / max) * 100))
   const status = severity === 'danger' ? l.meterStatusDanger : severity === 'warning' ? l.meterStatusWarning : null
   return (
@@ -759,7 +776,7 @@ export function Meter({ label, value, max = 100, unit = '', severity = 'default'
       </div>
       <p className="mt-1.5 flex items-center justify-end gap-2 font-mono text-xs tabular-nums text-ink-muted">
         {status && <span className="font-sans font-semibold text-ink">{status}</span>}
-        <span>{pct.toFixed(1)}%</span>
+        <span>{numberText(pct, l.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
       </p>
     </div>
   )

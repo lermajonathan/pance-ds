@@ -95,7 +95,9 @@ function MonthGrid(p: GridProps) {
   const b = p.mode === 'range' ? (open && p.preview ? (p.preview < start! ? start : p.preview) : end) : null
 
   return (
-    <div className="min-w-0">
+    // Seven days wide, and narrower when the column is: the days share what there is. A track from 0 to seven days, not a
+    // width, because a width would still hold the column around it open.
+    <div className="grid min-w-0 grid-cols-[minmax(0,calc(7*var(--pance-calendar-day-size)))]">
       <div className="mb-(--pance-calendar-header-gap) flex items-center justify-between">
         {p.prev ? (
           <button type="button" aria-label={tt.previousMonth} onClick={p.prev} className={`${focus} grid size-(--pance-calendar-day-size) place-items-center rounded-(--pance-calendar-day-radius) text-ink-soft hover:bg-(--pance-calendar-day-bg-hover)`}>
@@ -109,11 +111,11 @@ function MonthGrid(p: GridProps) {
           </button>
         ) : <span className="size-(--pance-calendar-day-size)" />}
       </div>
-      <table role="grid" aria-labelledby={titleId} onKeyDown={p.onKeyDown} className="border-separate border-spacing-y-(--pance-calendar-gap)">
+      <table role="grid" aria-labelledby={titleId} onKeyDown={p.onKeyDown} className="w-full table-fixed border-separate border-spacing-y-(--pance-calendar-gap)">
         <thead>
           <tr>
             {heads.map((h) => (
-              <th key={h.long} scope="col" abbr={h.long} className="size-(--pance-calendar-day-size) text-center font-medium text-xs text-(--pance-calendar-weekday-text)">{h.short.slice(0, 2)}</th>
+              <th key={h.long} scope="col" abbr={h.long} className="h-(--pance-calendar-day-size) text-center font-medium text-xs text-(--pance-calendar-weekday-text)">{h.short.slice(0, 2)}</th>
             ))}
           </tr>
         </thead>
@@ -147,7 +149,7 @@ function MonthGrid(p: GridProps) {
                       onClick={() => { if (!disabled) p.onPick(d) }}
                       onFocus={() => p.onFocusDay(d)}
                       onMouseEnter={() => p.onHover(d)}
-                      className={`${focus} size-(--pance-calendar-day-size) rounded-(--pance-calendar-day-radius) text-sm ${face} ${today} ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                      className={`${focus} h-(--pance-calendar-day-size) w-full rounded-(--pance-calendar-day-radius) text-sm ${face} ${today} ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                     >
                       {Number(d.slice(8))}
                     </button>

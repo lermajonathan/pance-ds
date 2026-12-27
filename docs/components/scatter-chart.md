@@ -26,8 +26,8 @@ Source: [`src/components/charts.tsx`](../../src/components/charts.tsx) · Figma:
 | `points` | `ScatterPoint[]` | **required** |  |
 | `xLabel` | `string` | **required** |  |
 | `yLabel` | `string` | **required** |  |
-| `formatX` | `ChartFormat` | `compact` |  |
-| `formatY` | `ChartFormat` | `compact` |  |
+| `formatX` | `ChartFormat` |  |  |
+| `formatY` | `ChartFormat` |  |  |
 | `height` | `number` | `280` |  |
 
 ## Accessibility

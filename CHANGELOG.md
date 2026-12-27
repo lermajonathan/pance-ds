@@ -9,10 +9,13 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - **Docs: Accessibility page**: a new page under Foundations (EN/ES) with the visible focus ring and its contrast in the four modes, `SkipLink`, `VisuallyHidden`, `useAnnounce`, `CloseButton` and forced colours, each with a live sample.
 - **Docs: one View menu**: density, brand, more contrast and text direction are laid out in one menu in the header, at every width. On narrow screens the menu also holds theme and language, and the bar gains search.
 - **`pnpm test:docssite`**: fails when a page section is missing from the search, when the Color page or the chart palette repeat a colour by hand, or when the template preview ignores a choice of the View menu.
+- **`pnpm test:fit`**: opens every page of the docs in English and Spanish at 360 and 390 px and fails when something runs off the screen, when a Spanish page writes a number the English way, keeps a built-in text of the library in English, when a name reads "[object Object]", or when the line next to "Open source" is cut at any width from 1280 to 1920 px.
+- **More names for screen readers can be translated** in the `PanceProvider` labels: `stepCompleted` and `stepError` (`Steps`), `pinCode` and `pinDigit` (`PinInput`), and `statusOnline`, `statusAway`, `statusBusy` and `statusOffline` (`Avatar`). They were fixed in English unless each use passed its own, which still wins. `ToastStack` now takes its name from `notifications`.
 - **Chart summaries can be translated**: seven new strings in `PanceProvider` labels (`chartCategories`, `chartHighest`, `chartPolarity`, `chartPoints`, `chartAxes`, `chartFlows`, `chartRows`) hold what a chart tells screen readers before its values. They were fixed in English.
 - **`pnpm lint:tokens`** fails when a colour class does not exist in the theme, which Tailwind skips without a warning.
 
 ### Changed
+- **Numbers that components write follow `labels.locale`**, like dates already did, and no longer the language of the browser: chart axes, legends, tables and summaries, `Meter`, `MetricCard`, `Delta`, `Sparkline` and the file sizes of `FileDropzone`. With the default labels they read in English; set `locale` in the `PanceProvider` labels for any other language. Your own `format` still wins.
 - **Docs: Color and Data visualization read the tokens**: roles, surfaces, contrast ratios, chart series and status colours show the values of the current theme, contrast and brand. The Color page gains the indigo ramp and the Secondary role, and the chart form guide the funnel, radar, Sankey and stage bars.
 - **Docs: Contrast page** shows the ratios of the brand you have chosen.
 - **Docs: home** names the three npm packages, high contrast, the newest charts and the templates, and links the MCP server and the decision records.
@@ -20,6 +23,12 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - `docs/figma.md` and `docs/figma-community.md` describe the 1.7.0 library, and `pnpm test:figures` checks their counts.
 
 ### Fixed
+- **`ScatterChart`** takes the width of its column. It held 600 px open while it was measured, so on a phone it pushed the page past the edge of the screen.
+- **`StageBarChart`**: a long stage no longer widens its row past the card.
+- **`Calendar` and the date pickers**: when there is less room than seven full days, the days share it instead of running out of their box. With room, nothing changes.
+- **`Pagination`** wraps onto a second line when its buttons do not fit.
+- **Docs: names for screen readers** on Spanish pages are in Spanish (steps, PIN boxes, avatar status, notifications), and the collapsing breadcrumb no longer reads "[object Object]".
+- **Docs: phones**: the live cards, and the examples of selection, tables, layout, spacing, content, forms and charts that did not fit at 360 px, now do.
 - **`Link` and the Today and Clear buttons of the date pickers** use the link colour. They named a class that does not exist, so they kept the colour of the text around them.
 - **`MetricCard`**: on a narrow card the trend line shrinks instead of running past the padding.
 - **`LineChart` and `BarChart`**: on a narrow chart the last label no longer touches the one before it.
@@ -27,7 +36,7 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - **Docs: release notes** stay readable under the pointer in dark, and the version label follows the theme. Other hovers and focus rings of the docs that used a fixed step of the palette follow it too.
 - **Docs: header search** has the same border as the other controls of the header.
 - **Docs: contrast** of the main figure's label in Data visualization, the inline message icons and the anti-pattern marks.
-- **Docs: Spanish** numbers on the home page follow the language, and the line next to "Open source" no longer shows cut off.
+- **Docs: Spanish** pages write every number the Spanish way, release notes, charts and metric cards included, and the line next to "Open source" shows whole or not at all.
 - **`Tooltip`** stays hidden while the menu or popover opened by its button is showing, instead of sitting on top of it.
 - **Docs: header** no longer runs off the screen at 1280 and 1024 px, and each page has one `h1`.
 - **Docs: template preview** follows density, brand and text direction without a reload.
