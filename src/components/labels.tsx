@@ -71,6 +71,14 @@ export type PanceLabels = {
   viewAsTable: string
   viewAsChart: string
   chartKeyboardHint: string
+  /** What a chart says about itself before its values: how much it holds. */
+  chartCategories: (count: number) => string
+  chartHighest: (count: number, name: string) => string
+  chartPolarity: (positive: number, negative: number) => string
+  chartPoints: (count: number) => string
+  chartAxes: (count: number) => string
+  chartFlows: (nodes: number, flows: number, columns: number) => string
+  chartRows: (count: number) => string
   /** "40% of the start": a funnel stage as a share of the first stage. */
   ofFirst: (percent: string) => string
   /** "25% of the previous stage" */
@@ -187,6 +195,13 @@ export const defaultLabels: PanceLabels = {
   viewAsTable: 'View as table',
   viewAsChart: 'View as chart',
   chartKeyboardHint: 'Use the arrow keys to move between data points.',
+  chartCategories: (n) => `${n} categories`,
+  chartHighest: (n, name) => `${n} items, highest ${name}`,
+  chartPolarity: (up, down) => `${up} positive, ${down} negative`,
+  chartPoints: (n) => `${n} points`,
+  chartAxes: (n) => `${n} axes`,
+  chartFlows: (nodes, flows, columns) => `${nodes} nodes, ${flows} flows, ${columns} columns`,
+  chartRows: (n) => `${n} rows, by stage`,
   ofFirst: (p) => `${p} of the start`,
   ofPrevious: (p) => `${p} of the previous stage`,
   flowIn: 'In',

@@ -108,7 +108,7 @@ export function GetStartedSection() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 shadow-sm transition-colors hover:border-brand-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+              className="group flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 shadow-sm transition-colors hover:border-primary-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
             >
               <div className="flex items-center justify-between">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary-fg"><Icon size={22} /></span>

@@ -9,7 +9,7 @@
 import { createElement, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLabels } from './labels'
 import { IconSearch, type IconType } from '../icons'
-import { listKeyNav, useDialogFocus } from './a11y'
+import { listKeyNav, pointerMoved, useDialogFocus } from './a11y'
 import { ariaKeyShortcut, filterCommandGroups, flattenCommandItems, isMacPlatform, matchesShortcut, shortcutKeys, spokenShortcut } from './command-palette-logic'
 
 export type CommandItem = {
@@ -190,7 +190,7 @@ export function CommandPalette({
                       aria-selected={on}
                       aria-disabled={item.disabled || undefined}
                       onMouseDown={(e) => e.preventDefault()}
-                      onMouseMove={() => !item.disabled && i !== current && setActive(i)}
+                      onMouseMove={(e) => pointerMoved(e) && !item.disabled && i !== current && setActive(i)}
                       onClick={() => run(item)}
                       className={`flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 text-sm ${item.disabled ? 'cursor-not-allowed opacity-(--pance-opacity-disabled)' : 'cursor-pointer'} ${on ? 'bg-ground text-ink ring-2 ring-inset ring-line-focus' : 'text-ink-soft'}`}
                     >

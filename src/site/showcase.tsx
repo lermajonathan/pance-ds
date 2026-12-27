@@ -2239,7 +2239,7 @@ export function FeedbackPage() {
               danger: 'bg-danger-soft border-danger-border text-danger-fg',
             }
             const iconColors: Record<string, string> = {
-              primary: 'text-brand-500', success: 'text-emerald-500', info: 'text-sky-500', warning: 'text-amber-500', danger: 'text-rose-500',
+              primary: 'text-primary-fg', success: 'text-success-fg', info: 'text-info-fg', warning: 'text-warning-fg', danger: 'text-danger-fg',
             }
             return (
               <div key={severity} className={`flex gap-3 rounded-xl border px-4 py-3 ${colors[severity]}`}>
@@ -5078,7 +5078,7 @@ export function DataVizPage() {
       <Section title={t('dataviz.stat.title')} hint={t('dataviz.stat.hint')}>
         {/* Hero figure */}
         <div className="mb-4 rounded-2xl border border-line bg-gradient-surface-soft p-6 sm:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-brand-500">{t('dataviz.stat.heroLabel')}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary-fg">{t('dataviz.stat.heroLabel')}</p>
           <p className="mt-2 text-4xl font-bold leading-none tracking-tight text-ink sm:text-6xl">704<span className="text-2xl font-semibold text-ink-muted sm:text-3xl"> K/s</span></p>
           <p className="mt-3 flex items-center gap-2 text-sm font-medium text-success-fg">
             <span>+23.4%</span>
@@ -5342,7 +5342,7 @@ export function DataVizPage() {
           {Array.from({ length: 12 }, (_, i) => i).map(i => (
             <div key={i} className="rounded-xl border border-line bg-surface p-4">
               <div className="flex items-start gap-2">
-                <span className="mt-0.5 shrink-0 font-mono text-xs text-rose-500">✗</span>
+                <span className="mt-0.5 shrink-0 font-mono text-xs text-danger-fg">✗</span>
                 <div>
                   <p className="text-sm font-semibold text-ink">{t(`dataviz.anti.${i}.bad` as Key)}</p>
                   <p className="mt-1 text-xs text-ink-muted">{t(`dataviz.anti.${i}.fix` as Key)}</p>
@@ -5923,7 +5923,7 @@ export function AfterQuakePage() {
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`shrink-0 whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${
                 activeTab === tab.id
-                  ? 'border-brand-500 text-primary-fg'
+                  ? 'border-primary-fg text-primary-fg'
                   : 'border-transparent text-ink-soft hover:text-ink'
               }`}>
               {tab.label}
@@ -6047,7 +6047,7 @@ export function AfterQuakePage() {
               <div className="flex max-w-full overflow-x-auto rounded-lg border border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {(['all','critical','severe','moderate','minor','unaffected'] as const).map(s => (
                   <button key={s} onClick={() => setSevFilter(s)}
-                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${sevFilter === s ? 'bg-brand-500 text-white' : 'text-ink-soft hover:bg-ground'}`}>
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${sevFilter === s ? 'bg-primary-solid text-primary-on-solid' : 'text-ink-soft hover:bg-ground'}`}>
                     {s === 'all' ? t('aq.all') : t(AQ_SEV[s].key)}
                   </button>
                 ))}

@@ -78,6 +78,40 @@ twice(/'home\.start\.body': '[^']*(?:six templates|seis plantillas)/g, 'the clos
 const dict = fs.readdirSync(new URL('src/i18n/', root)).map((f) => read(`src/i18n/${f}`)).join('\n')
 for (const old of ['validate_palette', 'Pance 1.6', 'WCAG 2.1 contrast', 'Contraste WCAG 2.1', 'four semantic ramps', 'cuatro rampas semánticas', 'two npm packages', 'dos paquetes de npm']) check(!dict.includes(old), `a docs text still says "${old}"`)
 
+/* ── Chart summaries speak the page's language ── */
+const charts = read('src/components/charts.tsx')
+// What is left of each summary once the ${values} are out must hold no words.
+const fixedWords = [...charts.matchAll(/summary=\{(.*)$/gm)].map((m) => m[1].split(/\}\s+(?:table|legend)=|\}$/)[0]).flatMap((s) => [...s.matchAll(/`([^`]*)`/g)].map((m) => m[1].replace(/\$\{[^}]*\}/g, ''))).flatMap((s) => s.match(/[a-z]{3,}/gi) ?? [])
+check(fixedWords.length === 0, `a chart summary writes ${fixedWords.join(', ')} in English; take it from the labels so apps can translate it`)
+check(!/name: 'Total'/.test(charts), 'the stacked bars read "Total" in English; use the label')
+const siteLabels = app.slice(app.indexOf('function SiteLabels'), app.indexOf('function LangRoute'))
+const interfaceLabels = read('src/components/labels.tsx').match(/export (?:type|interface) PanceLabels[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? ''
+const names = [...interfaceLabels.matchAll(/^  (\w+)\??:/gm)].map((m) => m[1])
+check(names.length > 80, 'could not read the label names from src/components/labels.tsx')
+for (const n of names) check(new RegExp(`\\b${n}:`).test(siteLabels), `the docs site does not translate the label ${n}`)
+
+/* ── Small text reads on its background, and numbers follow the language ── */
+for (const c of showcase.match(/\btext-(?:brand|emerald|sky|amber|rose|violet)-[45]00\b/g) ?? []) check(false, `showcase.tsx uses ${c} for text or icons, under 4.5:1 on white; use the -fg colour of the intent`)
+check(!/'home\.res\.figma\.body': '[^']*\d,\d{3}[^']*variantes/.test(home), 'the Spanish home writes thousands with a comma; Spanish uses a point')
+check(!/ratio: '\d+\.\d:1'/.test(read('src/site/home-sections.tsx')), 'the contrast ratios on the home page do not follow the language')
+
+// A fixed step stays light or dark whatever the theme, so on a themed surface the text can vanish (white on pale blue in dark).
+// Fine when the same class list also sets its own fixed background.
+const STEP = '(?:brand|slate|emerald|sky|amber|rose|violet)-\\d+(?:\\/\\d+)?'
+const tsx = (d) => fs.readdirSync(new URL(d, root), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? tsx(`${d}${e.name}/`) : e.name.endsWith('.tsx') ? [d + e.name] : []))
+for (const f of tsx('src/site/')) for (const [list] of read(f).matchAll(/(["'`])(?:(?!\1)[^\n])*\1/g)) {
+  if (new RegExp(`(?<![\\w:-])bg-(?:${STEP}|white|black)`).test(list)) continue
+  for (const m of list.match(new RegExp(`(?<![\\w-])(?:hover:(?:bg|text|border)|(?:focus-visible:)(?:ring|outline)|text)-${STEP}`, 'g')) ?? []) check(false, `${f} uses ${m}, which does not follow the theme; use a role from theme.css`)
+}
+const field = read('src/site/header-search.tsx').match(/rounded-xl border (\S+) bg-surface ps-3/)?.[1]
+check(field === 'border-line', `the header search has the border ${field}; the other controls of the header use border-line`)
+
+/* ── A pointer that is not moving never takes the active option ── */
+for (const f of ['overlays', 'forms', 'command-palette']) {
+  const src = read(`src/components/${f}.tsx`)
+  check(!/onMouseEnter=\{[^\n]*setActive/.test(src) && !/onMouseMove=\{\(\)/.test(src), `${f}.tsx makes an option active when the list opens under a resting pointer, which takes it from the keyboard; use onMouseMove with pointerMoved`)
+}
+
 if (failures.length) {
   console.error(`✗ docs site: ${failures.length} of ${checked} checks failed`)
   for (const f of failures) console.error('  ✗ ' + f)

@@ -282,7 +282,8 @@ export function MetricCard({
       {header}
       <div className="mt-6 flex items-end justify-between gap-3">
         <Value value={shown} srValue={srValue} unit={unit} className="text-4xl" />
-        {trend && <Sparkline data={trend} tone={sparkTone} label={trendLabel} />}
+        {/* On a narrow card the line gives way, not the number. */}
+        {trend && <div className="flex min-w-0 shrink-999 justify-end [&>svg]:max-w-full"><Sparkline data={trend} tone={sparkTone} label={trendLabel} /></div>}
       </div>
       {(caption ?? (delta !== undefined ? l.vsPrevious : undefined)) && <p className="mt-3 text-xs text-ink-muted">{caption ?? l.vsPrevious}</p>}
     </article>

@@ -9,6 +9,8 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - **Docs: Accessibility page**: a new page under Foundations (EN/ES) with the visible focus ring and its contrast in the four modes, `SkipLink`, `VisuallyHidden`, `useAnnounce`, `CloseButton` and forced colours, each with a live sample.
 - **Docs: one View menu**: density, brand, more contrast and text direction are laid out in one menu in the header, at every width. On narrow screens the menu also holds theme and language, and the bar gains search.
 - **`pnpm test:docssite`**: fails when a page section is missing from the search, when the Color page or the chart palette repeat a colour by hand, or when the template preview ignores a choice of the View menu.
+- **Chart summaries can be translated**: seven new strings in `PanceProvider` labels (`chartCategories`, `chartHighest`, `chartPolarity`, `chartPoints`, `chartAxes`, `chartFlows`, `chartRows`) hold what a chart tells screen readers before its values. They were fixed in English.
+- **`pnpm lint:tokens`** fails when a colour class does not exist in the theme, which Tailwind skips without a warning.
 
 ### Changed
 - **Docs: Color and Data visualization read the tokens**: roles, surfaces, contrast ratios, chart series and status colours show the values of the current theme, contrast and brand. The Color page gains the indigo ramp and the Secondary role, and the chart form guide the funnel, radar, Sankey and stage bars.
@@ -18,6 +20,14 @@ All notable changes to Pance are documented here. The format follows [Keep a Cha
 - `docs/figma.md` and `docs/figma-community.md` describe the 1.7.0 library, and `pnpm test:figures` checks their counts.
 
 ### Fixed
+- **`Link` and the Today and Clear buttons of the date pickers** use the link colour. They named a class that does not exist, so they kept the colour of the text around them.
+- **`MetricCard`**: on a narrow card the trend line shrinks instead of running past the padding.
+- **`LineChart` and `BarChart`**: on a narrow chart the last label no longer touches the one before it.
+- **`DropdownMenu`, `ContextMenu`, `Select`, `Combobox`, `TagInput` and `CommandPalette`**: a pointer resting where the list opens no longer takes the active option from the keyboard. Moving it still does.
+- **Docs: release notes** stay readable under the pointer in dark, and the version label follows the theme. Other hovers and focus rings of the docs that used a fixed step of the palette follow it too.
+- **Docs: header search** has the same border as the other controls of the header.
+- **Docs: contrast** of the main figure's label in Data visualization, the inline message icons and the anti-pattern marks.
+- **Docs: Spanish** numbers on the home page follow the language, and the line next to "Open source" no longer shows cut off.
 - **`Tooltip`** stays hidden while the menu or popover opened by its button is showing, instead of sitting on top of it.
 - **Docs: header** no longer runs off the screen at 1280 and 1024 px, and each page has one `h1`.
 - **Docs: template preview** follows density, brand and text direction without a reload.

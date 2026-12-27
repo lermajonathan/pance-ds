@@ -10,7 +10,18 @@ let m = null
 try { m = await import('../src/components/chart-logic.ts') } catch (e) { check(false, `src/components/chart-logic.ts cannot be imported: ${e.message.split('\n')[0]}`) }
 
 if (m) {
-  const { funnelSteps, radarPoint, radarIssues, stageShares, hasCycle, sankeyLayout } = m
+  const { funnelSteps, radarPoint, radarIssues, stageShares, hasCycle, sankeyLayout, axisLabels } = m
+
+  // axisLabels: which category labels fit under the axis without touching
+  check(typeof axisLabels === 'function', 'chart-logic must export axisLabels')
+  if (axisLabels) {
+    eq(axisLabels(6, 60, 44), [0, 1, 2, 3, 4, 5], 'with room, every label shows')
+    eq(axisLabels(6, 28, 44), [0, 2, 5], 'the last label takes the place of the one it would touch')
+    eq(axisLabels(7, 28, 44), [0, 2, 4, 6], 'when the last label is on the step, nothing changes')
+    eq(axisLabels(12, 20, 64), [0, 4, 11], 'labels never sit closer than the gap')
+    eq(axisLabels(1, 0, 44), [0], 'one label')
+    for (let n = 1; n < 30; n++) for (const s of [9, 17, 28, 43, 70]) { const at = axisLabels(n, s, 44); check(at[0] === 0 && at.every((x, i) => i === 0 || (x - at[i - 1]) * s >= 44), `labels ${at} at ${s}px are closer than 44px`) }
+  }
 
   // funnelSteps: each stage as a share of the first one and of the one before it
   const f = funnelSteps([{ label: 'Visits', value: 1000 }, { label: 'Sign-ups', value: 400 }, { label: 'Paid', value: 100 }])

@@ -17,10 +17,12 @@ function Frame({ children, className = '' }: { children: ReactNode; className?: 
 }
 
 function HumanArt() {
+  const { t } = useI18n()
+  const ratio = new Intl.NumberFormat(t('ui.date.locale'), { minimumFractionDigits: 1 })
   const tiles = [
-    { cls: 'bg-brand-700 text-white', ratio: '5.4:1', grade: 'AA' },
-    { cls: 'bg-slate-900 text-white ring-1 ring-slate-700', ratio: '17.9:1', grade: 'AAA' },
-    { cls: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200', ratio: '5.1:1', grade: 'AA' },
+    { cls: 'bg-brand-700 text-white', ratio: 5.4, grade: 'AA' },
+    { cls: 'bg-slate-900 text-white ring-1 ring-slate-700', ratio: 17.9, grade: 'AAA' },
+    { cls: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200', ratio: 5.1, grade: 'AA' },
   ]
   return (
     <div className="grid grid-cols-3 gap-3">
@@ -28,7 +30,7 @@ function HumanArt() {
         <div key={i} className={`pance-rise flex aspect-[4/5] flex-col justify-between rounded-2xl p-3 shadow-sm sm:p-4 ${x.cls}`} style={{ animationDelay: `${i * 90}ms` }}>
           <span className="font-display text-3xl font-extrabold leading-none sm:text-5xl">Aa</span>
           <div>
-            <p className="font-mono text-11">{x.ratio}</p>
+            <p className="font-mono text-11">{ratio.format(x.ratio)}:1</p>
             <p className="mt-1 inline-block rounded-full ring-1 ring-current px-2 py-0.5 font-mono text-10 font-bold">{x.grade}</p>
           </div>
         </div>
@@ -138,7 +140,7 @@ export function PillarsSection() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => { setManual(true); setActive(i) }}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`relative flex min-w-0 items-center gap-3 overflow-hidden rounded-[1.25rem] px-3 py-3 text-start transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-4 ${on ? 'bg-surface shadow-[0_8px_24px_-12px_color-mix(in_srgb,var(--color-slate-950)_35%,transparent)] ring-1 ring-line' : 'text-ink-muted hover:bg-surface/60 hover:text-ink'}`}
+                className={`relative flex min-w-0 items-center gap-3 overflow-hidden rounded-[1.25rem] px-3 py-3 text-start transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus sm:px-4 ${on ? 'bg-surface shadow-[0_8px_24px_-12px_color-mix(in_srgb,var(--color-slate-950)_35%,transparent)] ring-1 ring-line' : 'text-ink-muted hover:bg-surface/60 hover:text-ink'}`}
               >
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors ${on ? 'bg-primary-solid text-primary-on-solid' : 'bg-primary-soft text-primary-fg'}`}>
                   <p.Icon size={18} weight="duotone" />
@@ -273,7 +275,7 @@ export function CoverageSection({ onOpen }: { onOpen: () => void }) {
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
-                className={`relative flex min-w-0 cursor-default flex-col overflow-hidden rounded-[28px] bg-surface/80 p-6 ring-1 outline-none backdrop-blur-sm transition-[flex-grow,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-brand-500 lg:basis-0 ${on ? 'ring-line shadow-[0_1px_2px_color-mix(in_srgb,var(--color-slate-950)_4%,transparent),0_24px_48px_-28px_color-mix(in_srgb,var(--color-slate-950)_28%,transparent)] lg:flex-[3.2]' : 'ring-line lg:flex-1'}`}
+                className={`relative flex min-w-0 cursor-default flex-col overflow-hidden rounded-[28px] bg-surface/80 p-6 ring-1 outline-none backdrop-blur-sm transition-[flex-grow,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-line-focus lg:basis-0 ${on ? 'ring-line shadow-[0_1px_2px_color-mix(in_srgb,var(--color-slate-950)_4%,transparent),0_24px_48px_-28px_color-mix(in_srgb,var(--color-slate-950)_28%,transparent)] lg:flex-[3.2]' : 'ring-line lg:flex-1'}`}
               >
                 <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t ${c.glow} to-transparent transition-opacity duration-500 ${on ? 'opacity-100' : 'opacity-0'}`} />
 

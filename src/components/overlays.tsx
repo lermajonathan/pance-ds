@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { useLabels } from './labels'
 import { type IconType } from '../icons'
 import { CloseButton } from './close-button'
-import { focusableIn, isRtl, listKeyNav, mergeTriggerProps, useDialogFocus, useKeepInView } from './a11y'
+import { focusableIn, isRtl, listKeyNav, mergeTriggerProps, pointerMoved, useDialogFocus, useKeepInView } from './a11y'
 import { isContextMenuKey, placeMenu, wantsNativeMenu } from './context-menu-logic'
 import { type Severity, TONE } from './shared'
 
@@ -401,7 +401,7 @@ function MenuList({ items, label, id, active, setActive, onClose, menuRef, class
               tabIndex={idx === active ? 0 : -1}
               disabled={item.disabled}
               aria-disabled={item.disabled || undefined}
-              onMouseEnter={() => !item.disabled && setActive(idx)}
+              onMouseMove={(e) => pointerMoved(e) && !item.disabled && idx !== active && setActive(idx)}
               onClick={() => { item.onClick?.(); onClose(true) }}
               className={`pance-focus flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-(--pance-opacity-disabled) ${item.danger ? 'text-danger hover:bg-danger-soft focus-visible:bg-danger-soft' : 'text-ink-soft hover:bg-ground hover:text-ink focus-visible:bg-ground'}`}
             >

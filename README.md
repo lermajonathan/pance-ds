@@ -166,7 +166,7 @@ Target: **WCAG 2.2 AA**.
 - **Contrast:** semantic text tokens reach 4.5:1 on the backgrounds they're meant for (each ratio is in the token description); solid fills with white text use step 700; control fills and the focus ring reach 3:1.
 - **Keyboard and ARIA:** interactive components follow the WAI-ARIA Authoring Practices (dialog, menu button, combobox, tabs, radio group, tooltip, disclosure). See the [keyboard contract](docs/components.md#keyboard-and-screen-reader-contract).
 - **Forms:** `Field` connects its label, hint, error and required state to the control automatically.
-- **Evidence:** `pnpm test:keyboard` (70 behaviour checks) and `pnpm test:axe` (axe-core on 38 pages at desktop and mobile) run in CI. axe went from 975 violations to 36; the remaining 36 are disabled-state text, which WCAG exempts, and colour swatch labels. Details in [docs/audit.md](docs/audit.md).
+- **Evidence:** `pnpm test:keyboard` (71 behaviour checks) and `pnpm test:axe` (axe-core on 38 pages at desktop and mobile) run in CI. axe went from 975 violations to 36; the remaining 36 are disabled-state text, which WCAG exempts, and colour swatch labels. Details in [docs/audit.md](docs/audit.md).
 
 Automated checks don't replace testing with a screen reader; NVDA and VoiceOver passes are on the roadmap.
 

@@ -29,15 +29,15 @@ export function NotificationsBell() {
     >
       <ul className="-mx-1 max-h-[min(22rem,60vh)] space-y-1 overflow-y-auto">
         {NOTES.map((n) => (
-          <li key={n} className="rounded-lg px-2 py-2 hover:bg-brand-50/60">
-            <p className="font-mono text-10 tracking-[0.1em] text-brand-700">{t(`release.${n}.version` as Key)}</p>
+          <li key={n} className="rounded-lg px-2 py-2 transition-colors hover:bg-ground">
+            <p className="font-mono text-10 tracking-[0.1em] text-primary-fg">{t(`release.${n}.version` as Key)}</p>
             <p className="mt-0.5 text-sm font-semibold text-ink">{t(`release.${n}.title` as Key)}</p>
             <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{t(`release.${n}.body` as Key)}</p>
           </li>
         ))}
       </ul>
     </Popover>
-      {!seen && <span role="status" aria-label={t('release.unread')} className="pointer-events-none absolute end-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-brand-500 ring-2 ring-surface" />}
+      {!seen && <span role="status" aria-label={t('release.unread')} className="pointer-events-none absolute end-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-primary-dot ring-2 ring-surface" />}
     </span>
   )
 }

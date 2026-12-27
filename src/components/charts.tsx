@@ -8,7 +8,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useLabels } from './labels'
 import { focus, SERIES_BG, SERIES_FILL, SERIES_MARKERS, SERIES_STROKE, warnDev, type SeriesMarker } from './shared'
-import { funnelSteps, radarIssues, radarPoint, sankeyLayout, stageShares, type FunnelStage, type FunnelStep, type SankeyLink, type SankeyNode, type SankeyNodeBox } from './chart-logic'
+import { axisLabels, funnelSteps, radarIssues, radarPoint, sankeyLayout, stageShares, type FunnelStage, type FunnelStep, type SankeyLink, type SankeyNode, type SankeyNodeBox } from './chart-logic'
 import { hitArea } from './a11y'
 
 /* ── helpers ────────────────────────────────────────────────────────────── */
@@ -177,7 +177,7 @@ type Series = { name: string; data: number[] }
 type CartesianProps = { title: string; subtitle?: string; labels: string[]; series: Series[]; height?: number; format?: ChartFormat }
 
 function Axes({ ticks, yMax, format, labels, xAt, plotW, plotH, minGap = 64 }: { ticks: number[]; yMax: number; format: ChartFormat; labels: string[]; xAt: (i: number) => number; plotW: number; plotH: number; minGap?: number }) {
-  const step = Math.max(1, Math.ceil(minGap / (plotW / Math.max(1, labels.length - 1))))
+  const shown = axisLabels(labels.length, plotW / Math.max(1, labels.length - 1), minGap)
   return (
     <>
       {ticks.map((t) => {
@@ -190,7 +190,7 @@ function Axes({ ticks, yMax, format, labels, xAt, plotW, plotH, minGap = 64 }: {
         )
       })}
       <line x1={0} x2={plotW} y1={plotH} y2={plotH} className="stroke-(--pance-color-dataviz-baseline)" strokeWidth={1} />
-      {labels.map((lb, i) => (i % step === 0 || (i === labels.length - 1 && (i % step) >= Math.ceil(step / 2)) ? <text key={i} x={xAt(i)} y={plotH + 20} textAnchor="middle" className={TEXT}>{lb}</text> : null))}
+      {shown.map((i) => <text key={i} x={xAt(i)} y={plotH + 20} textAnchor="middle" className={TEXT}>{labels[i]}</text>)}
     </>
   )
 }
@@ -242,6 +242,7 @@ export function LineChart({ title, subtitle, labels, series, height = 260, forma
 
 /* ── BarChart: vertical, grouped or stacked ─────────────────────────────── */
 export function BarChart({ title, subtitle, labels, series, height = 260, format = compact, mode = 'grouped' }: CartesianProps & { mode?: 'grouped' | 'stacked' }) {
+  const l = useLabels()
   const [ref, w] = useWidth<HTMLDivElement>()
   const pid = useId().replace(/:/g, '')
   const { active, setActive, onKeyDown } = useActive(labels.length)
@@ -257,10 +258,10 @@ export function BarChart({ title, subtitle, labels, series, height = 260, format
   return (
     <Frame
       title={title} subtitle={subtitle} legend={<Legend names={series.map((s) => s.name)} kind="box" />}
-      summary={`${labels.length} categories, ${series.map((s) => s.name).join(', ')}`}
+      summary={`${l.chartCategories(labels.length)}, ${series.map((s) => s.name).join(', ')}`}
       table={{ head: ['', ...series.map((s) => s.name)], rows: labels.map((lb, i) => [lb, ...series.map((s) => format(s.data[i]))]) }}
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
-      status={active !== null && <Readout heading={labels[active]} items={[...series.map((s, i) => ({ i, name: s.name, value: format(s.data[active]) })), ...(mode === 'stacked' ? [{ i: 0, name: 'Total', value: format(totals[active]) }] : [])]} />}
+      status={active !== null && <Readout heading={labels[active]} items={[...series.map((s, i) => ({ i, name: s.name, value: format(s.data[active]) })), ...(mode === 'stacked' ? [{ i: 0, name: l.total, value: format(totals[active]) }] : [])]} />}
     >
       <div ref={ref} dir="ltr" data-pance-plot="surface" className="relative w-full min-w-0" style={{ height }}>
         <svg width={w} height={height} className="absolute start-0 top-0" role="presentation" aria-hidden onMouseLeave={() => setActive(null)}>
@@ -296,11 +297,12 @@ export function BarChart({ title, subtitle, labels, series, height = 260, format
 
 /* ── RankedBarChart: horizontal, one series, value written on each bar ──── */
 export function RankedBarChart({ title, subtitle, data, format = compact, unit }: { title: string; subtitle?: string; data: { label: string; value: number }[]; format?: ChartFormat; unit?: string }) {
+  const l = useLabels()
   const { active, setActive, onKeyDown } = useActive(data.length)
   const max = Math.max(...data.map((d) => d.value)) || 1
   return (
     <Frame
-      title={title} subtitle={subtitle} summary={`${data.length} items, highest ${data.reduce((a, b) => (b.value > a.value ? b : a)).label}`}
+      title={title} subtitle={subtitle} summary={l.chartHighest(data.length, data.reduce((a, b) => (b.value > a.value ? b : a)).label)}
       table={{ head: ['', unit ?? ''], rows: data.map((d) => [d.label, format(d.value)]) }}
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={data[active].label} items={[{ i: 0, name: unit ?? '', value: format(data[active].value) }]} />}
@@ -325,7 +327,7 @@ export function DivergingBarChart({ title, subtitle, data, format = compact }: {
   const max = Math.max(...data.map((d) => Math.abs(d.value))) || 1
   return (
     <Frame
-      title={title} subtitle={subtitle} summary={`${data.filter((d) => d.value >= 0).length} positive, ${data.filter((d) => d.value < 0).length} negative`}
+      title={title} subtitle={subtitle} summary={l.chartPolarity(data.filter((d) => d.value >= 0).length, data.filter((d) => d.value < 0).length)}
       table={{ head: ['', ''], rows: data.map((d) => [d.label, `${d.value > 0 ? '+' : ''}${format(d.value)}`]) }}
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={data[active].label} items={[{ i: data[active].value >= 0 ? 0 : 7, name: '', value: `${data[active].value > 0 ? '+' : ''}${format(data[active].value)}` }]} />}
@@ -433,6 +435,7 @@ export type ScatterPoint = { label: string; x: number; y: number }
 export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX = compact, formatY = compact, height = 280 }: {
   title: string; subtitle?: string; points: ScatterPoint[]; xLabel: string; yLabel: string; formatX?: ChartFormat; formatY?: ChartFormat; height?: number
 }) {
+  const l = useLabels()
   const [ref, width] = useWidth<HTMLDivElement>()
   const { active, setActive, onKeyDown } = useActive(points.length)
   const plotW = Math.max(100, width - M.l - M.r), plotH = height - M.t - M.b - 14
@@ -442,7 +445,7 @@ export function ScatterChart({ title, subtitle, points, xLabel, yLabel, formatX 
   const px = (v: number) => (v / xTop) * plotW, py = (v: number) => plotH - (v / yTop) * plotH
   return (
     <Frame
-      title={title} subtitle={subtitle} summary={`${points.length}. ${xLabel}, ${yLabel}.`}
+      title={title} subtitle={subtitle} summary={`${l.chartPoints(points.length)}. ${xLabel}, ${yLabel}.`}
       table={{ head: ['', xLabel, yLabel], rows: points.map((p) => [p.label, formatX(p.x), formatY(p.y)]) }}
       onKeyDown={onKeyDown} onBlur={() => setActive(null)}
       status={active !== null && <Readout heading={points[active].label} items={[{ i: 0, name: xLabel, value: formatX(points[active].x) }, { i: 1, name: yLabel, value: formatY(points[active].y) }]} />}
@@ -549,6 +552,7 @@ export type RadarSeries = { name: string; values: number[] }
 export function RadarChart({ title, subtitle, axes, series, max, size = 320, format = compact }: {
   title: string; subtitle?: string; axes: string[]; series: RadarSeries[]; max?: number; size?: number; format?: ChartFormat
 }) {
+  const l = useLabels()
   const issues = radarIssues(axes.length, series.length)
   useEffect(() => { if (issues.length) warnDev(`RadarChart:${issues.join(',')}`, `RadarChart works with 3 to 8 axes and at most 3 series (got ${axes.length} axes and ${series.length} series). Use grouped bars instead.`) }, [issues.join(','), axes.length, series.length])
   const [pos, setPos] = useState<[number, number] | null>(null)
@@ -573,7 +577,7 @@ export function RadarChart({ title, subtitle, axes, series, max, size = 320, for
   return (
     <Frame
       kind="radar" title={title} subtitle={subtitle} legend={<Legend names={series.map((s) => s.name)} kind="line" />}
-      summary={`${n} axes: ${axes.join(', ')}. ${series.map((s) => s.name).join(', ')}`}
+      summary={`${l.chartAxes(n)}: ${axes.join(', ')}. ${series.map((s) => s.name).join(', ')}`}
       table={{ head: ['', ...series.map((s) => s.name)], rows: axes.map((a, j) => [a, ...series.map((s) => format(s.values[j] ?? 0))]) }}
       onKeyDown={onKeyDown} onBlur={() => setPos(null)}
       status={pos && <Readout heading={`${series[pos[0]].name} · ${axes[pos[1]]}`} items={[{ i: pos[0], name: '', value: format(series[pos[0]].values[pos[1]] ?? 0) }]} />}
@@ -643,7 +647,7 @@ export function SankeyChart({ title, subtitle, nodes, links, height = 320, forma
   return (
     <Frame
       kind="sankey" title={title} subtitle={subtitle}
-      summary={`${nodes.length} nodes, ${links.length} flows, ${layout.columns} columns`}
+      summary={l.chartFlows(nodes.length, links.length, layout.columns)}
       table={{ head: [l.flowFrom, l.flowTo, l.total], rows: links.map((k) => [label.get(k.source) ?? k.source, label.get(k.target) ?? k.target, format(k.value)]) }}
       onKeyDown={onKeyDown} onBlur={() => setPos(null)}
       status={activeNode && <TextReadout heading={activeNode.label} parts={parts(activeNode)} />}
@@ -681,6 +685,7 @@ export type StageBarRow = { label: string; values: number[] }
 /** One bar per row, split into the share of each stage (100% stacked). Each stage has its colour and a pattern,
  *  so stages are never told apart by colour alone (DDR-DS-039). */
 export function StageBarChart({ title, subtitle, stages, rows, format = compact }: { title: string; subtitle?: string; stages: string[]; rows: StageBarRow[]; format?: ChartFormat }) {
+  const l = useLabels()
   const pid = useId().replace(/:/g, '')
   const [ref, w] = useWidth<HTMLUListElement>()
   const barW = Math.max(40, w - 124)
@@ -696,7 +701,7 @@ export function StageBarChart({ title, subtitle, stages, rows, format = compact 
   return (
     <Frame
       kind="stage-bars" title={title} subtitle={subtitle} legend={<Legend names={stages} kind="box" />}
-      summary={`${rows.length} rows, stages ${stages.join(', ')}`}
+      summary={`${l.chartRows(rows.length)}: ${stages.join(', ')}`}
       table={{ head: ['', ...stages], rows: rows.map((r, i) => [r.label, ...r.values.map((v, j) => `${format(v)} (${shares[i][j]}%)`)]) }}
       onKeyDown={onKeyDown} onBlur={() => setPos(null)}
       status={pos && <Readout heading={`${rows[pos[0]].label} · ${stages[pos[1]]}`} items={[{ i: pos[1], name: '', value: `${shares[pos[0]][pos[1]]}% · ${format(rows[pos[0]].values[pos[1]] ?? 0)}` }]} />}

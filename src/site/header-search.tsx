@@ -100,7 +100,7 @@ export function SearchButton({ variant, className = '' }: { variant: 'field' | '
     )
   }
   return (
-    <button {...aria} className={`pance-focus h-10 shrink-0 items-center gap-2.5 rounded-xl border border-line-control bg-surface ps-3 pe-2 text-start text-sm text-ink-muted transition-colors hover:border-line-strong ${className}`}>
+    <button {...aria} className={`pance-focus h-10 shrink-0 items-center gap-2.5 rounded-xl border border-line bg-surface ps-3 pe-2 text-start text-sm text-ink-muted transition-colors hover:border-line-strong ${className}`}>
       <IconSearch size={16} aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">{t('shell.search')}</span>
       <span aria-hidden="true" className="flex shrink-0 gap-1">
